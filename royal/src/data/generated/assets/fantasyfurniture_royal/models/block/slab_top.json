@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "fantasyfurniture_royal:block/bricks",
-    "side": "fantasyfurniture_royal:block/bricks",
-    "top": "fantasyfurniture_royal:block/bricks"
-  }
-}

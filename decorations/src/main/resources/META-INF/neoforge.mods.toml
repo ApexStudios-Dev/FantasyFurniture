@@ -40,5 +40,5 @@ versionRange = "[26.4-alpha,27.1)"
 modrinth = "A0nfCqYw"
 curseforge = "579564"
 
-[[accessTransformers]]
-file="META-INF/accesstransformer.cfg"
+#[[accessTransformers]]
+#file="META-INF/accesstransformer.cfg"

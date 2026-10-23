@@ -24,7 +24,6 @@ neoForge {
 dependencies {
     implementation(libs.bundles.apexcore)
     "dataImplementation"(libs.bundles.apexcore)
-    accessTransformers(libs.apexcore)
 
     implementation(rootProject)
     "dataImplementation"(rootProject)

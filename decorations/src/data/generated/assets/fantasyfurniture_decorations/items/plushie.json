@@ -1,9 +1,0 @@
-{
-  "model": {
-    "type": "minecraft:special",
-    "base": "fantasyfurniture_decorations:block/plushie",
-    "model": {
-      "type": "fantasyfurniture_decorations:plushie"
-    }
-  }
-}
