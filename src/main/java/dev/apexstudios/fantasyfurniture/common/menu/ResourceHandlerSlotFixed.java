@@ -13,8 +13,8 @@ public class ResourceHandlerSlotFixed extends StackCopySlotFixed {
     private final ResourceHandler<ItemResource> handler;
     private final IndexModifier<ItemResource> slotModifier;
 
-    public ResourceHandlerSlotFixed(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> slotModifier, int handlerSlot, int xPosition, int yPosition) {
-        super(handlerSlot, xPosition, yPosition);
+    public ResourceHandlerSlotFixed(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> slotModifier, int handlerSlot, int xPosition, int yPosition, Section section) {
+        super(handlerSlot, xPosition, yPosition, section);
 
         this.handler = handler;
         this.slotModifier = slotModifier;

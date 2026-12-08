@@ -5,6 +5,7 @@ import dev.apexstudios.fantasyfurniture.decorations.common.DecorationsFurnitureM
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.IndexModifier;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -18,7 +19,7 @@ public final class CookieJarMenu extends AbstractContainerMenu {
 
         for(var i = 0; i < 3; i++) {
             for(var j = 0; j < 3; j++) {
-                addSlot(new ResourceHandlerSlotFixed(itemHandler, indexModifier, j + i * 3, 62 + j * 18, 17 + i * 18));
+                addSlot(new ResourceHandlerSlotFixed(itemHandler, indexModifier, j + i * 3, 62 + j * 18, 17 + i * 18, Slot.Section.CONTAINER));
             }
         }
 

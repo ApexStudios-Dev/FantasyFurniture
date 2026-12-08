@@ -14,8 +14,8 @@ public abstract class StackCopySlotFixed extends Slot {
     private ItemStack cachedReturnStack = ItemStack.EMPTY;
     private ItemStack lastHandlerStack = ItemStack.EMPTY;
 
-    public StackCopySlotFixed(int slot, int x, int y) {
-        super(emptyInventory, slot, x, y);
+    public StackCopySlotFixed(int slot, int x, int y, Section section) {
+        super(emptyInventory, slot, x, y, section);
     }
 
     protected abstract ItemStack getStackCopy();

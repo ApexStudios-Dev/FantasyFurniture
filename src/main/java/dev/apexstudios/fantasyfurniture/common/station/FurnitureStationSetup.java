@@ -23,13 +23,12 @@ import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
@@ -40,7 +39,7 @@ public interface FurnitureStationSetup {
             .mapColor(MapColor.WOOD)
             .instrument(NoteBlockInstrument.BASS)
             .strength(2F, 3F)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .ignitedByLava()
     );
 
@@ -91,8 +90,6 @@ public interface FurnitureStationSetup {
     }
 
     static void register(IEventBus modBus) {
-        modBus.addListener(RegisterMenuScreensEvent.class, event -> event.register(MENU.value(), FurnitureStationScreen::new));
-
         modBus.addListener(BuildCreativeModeTabContentsEvent.class, event -> {
             if(event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS)
                 event.accept(BLOCK_ITEM.value());

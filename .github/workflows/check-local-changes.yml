@@ -50,7 +50,7 @@ jobs:
     with:
       java-version: 25
       java-vendor: temurin
-      use-self-runner: false
+      use-self-runner: true
       data-task: ':runData'
       unmark-gradlew-exec: false
 
@@ -63,7 +63,7 @@ jobs:
     with:
       java-version: 25
       java-vendor: temurin
-      use-self-runner: false
+      use-self-runner: true
       data-task: ':fantasyfurniture_nordic:runData'
       unmark-gradlew-exec: false
 
@@ -76,7 +76,7 @@ jobs:
     with:
       java-version: 25
       java-vendor: temurin
-      use-self-runner: false
+      use-self-runner: true
       data-task: ':fantasyfurniture_venthyr:runData'
       unmark-gradlew-exec: false
 
@@ -89,7 +89,7 @@ jobs:
     with:
       java-version: 25
       java-vendor: temurin
-      use-self-runner: false
+      use-self-runner: true
       data-task: ':fantasyfurniture_bone:runData'
       unmark-gradlew-exec: false
 
@@ -102,7 +102,7 @@ jobs:
     with:
       java-version: 25
       java-vendor: temurin
-      use-self-runner: false
+      use-self-runner: true
       data-task: ':fantasyfurniture_dunmer:runData'
       unmark-gradlew-exec: false
 
@@ -115,7 +115,7 @@ jobs:
     with:
       java-version: 25
       java-vendor: temurin
-      use-self-runner: false
+      use-self-runner: true
       data-task: ':fantasyfurniture_necrolord:runData'
       unmark-gradlew-exec: false
 
@@ -128,7 +128,7 @@ jobs:
     with:
       java-version: 25
       java-vendor: temurin
-      use-self-runner: false
+      use-self-runner: true
       data-task: ':fantasyfurniture_royal:runData'
       unmark-gradlew-exec: false
 
@@ -141,6 +141,6 @@ jobs:
     with:
       java-version: 25
       java-vendor: temurin
-      use-self-runner: false
+      use-self-runner: true
       data-task: ':fantasyfurniture_decorations:runData'
       unmark-gradlew-exec: false

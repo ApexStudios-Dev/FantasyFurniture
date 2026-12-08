@@ -15,27 +15,27 @@ displayURL = "https://modrinth.com/project/fantasys-furniture-dunmer"
 [[dependencies.fantasyfurniture_dunmer]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4,27.1)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.fantasyfurniture_dunmer]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.64-beta,26.4)"
+versionRange = "[26.4-alpha,27.1)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.fantasyfurniture_dunmer]]
 modId = "apexcore"
 type = "required"
-versionRange = "[26.3.4,26.4)"
+versionRange = "[26.4-alpha,27.1)"
 [dependencies.fantasyfurniture_dunmer.mc-publish]
 modrinth = "xl3myxch"
 curseforge = "550778"
 [[dependencies.fantasyfurniture_dunmer]]
 modId = "fantasyfurniture"
 type = "required"
-versionRange = "[26.3-alpha,26.4)"
+versionRange = "[26.4-alpha,27.1)"
 [dependencies.fantasyfurniture_dunmer.mc-publish]
 modrinth = "A0nfCqYw"
 curseforge = "579564"

@@ -45,7 +45,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu {
         addSlot(new InputSlot(FurnitureStationSetup.SLOT_WOOL, slotX + 8 + SLOT_SIZE * 2, recipe -> recipe.wool().orElse(null)));
         addSlot(new InputSlot(FurnitureStationSetup.SLOT_BINDING_AGENT, slotX, FurnitureStationRecipe::bindingAgent));
 
-        addSlot(new Slot(resultContainer, 0, 150, 8) {
+        addSlot(new Slot(resultContainer, 0, 150, 8, Slot.Section.RESULT) {
             @Override
             public void onTake(Player player, ItemStack stack) {
                 stack.onCraftedBy(player, stack.getCount());
@@ -216,7 +216,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu {
         private final Function<FurnitureStationRecipe, @Nullable Ingredient> ingredientGetter;
 
         private InputSlot(int index, int x, Function<FurnitureStationRecipe, @Nullable Ingredient> ingredientGetter) {
-            super(inputContainer, index, x, 8);
+            super(inputContainer, index, x, 8, Section.INPUT);
 
             this.ingredientGetter = ingredientGetter;
         }

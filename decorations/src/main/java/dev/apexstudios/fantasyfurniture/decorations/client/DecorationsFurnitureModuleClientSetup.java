@@ -5,20 +5,22 @@ import dev.apexstudios.fantasyfurniture.decorations.common.DecorationsFurnitureM
 import dev.apexstudios.fantasyfurniture.decorations.common.ber.DecorLayerDefinitions;
 import dev.apexstudios.fantasyfurniture.decorations.common.ber.SimpleBlockEntityRenderer;
 import dev.apexstudios.fantasyfurniture.decorations.common.ber.SimpleBlockEntitySpecialRenderer;
+import dev.apexstudios.fantasyfurniture.decorations.common.cookie.CookieJarMenuScreen;
 import dev.apexstudios.fantasyfurniture.decorations.common.grave.GravestoneBlockEntity;
 import dev.apexstudios.fantasyfurniture.decorations.common.grave.GravestoneBlockEntityRenderer;
 import dev.apexstudios.fantasyfurniture.decorations.common.grave.GravestoneEditScreen;
 import dev.apexstudios.fantasyfurniture.decorations.common.plushie.PlushieBlockEntityRenderer;
 import dev.apexstudios.fantasyfurniture.decorations.common.plushie.PlushieSpecialModelRenderer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = DecorationsFurnitureModule.ID, dist = Dist.CLIENT)
@@ -26,22 +28,25 @@ public final class DecorationsFurnitureModuleClientSetup {
     public DecorationsFurnitureModuleClientSetup(IEventBus modBus) {
         modBus.addListener(RegisterColorHandlersEvent.BlockTintSources.class, event -> Dyeable.registerBlockColor(DecorationsFurnitureModule.REGISTREE, event));
 
-        modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
-            event.registerBlockEntityRenderer(DecorationsFurnitureModule.GRAVESTONE_BLOCK_ENTITY.value(), GravestoneBlockEntityRenderer::new);
-            event.registerBlockEntityRenderer(DecorationsFurnitureModule.WIDOW_BLOOM_BLOCK_ENTITY.value(), SimpleBlockEntityRenderer.create(DecorLayerDefinitions.WIDOW_BLOOM, blockEntity -> DecorLayerDefinitions.WIDOW_BLOOM_TEXTURE));
-            event.registerBlockEntityRenderer(DecorationsFurnitureModule.PLUSHIE_BLOCK_ENTITY.value(), PlushieBlockEntityRenderer::new);
+        var blockEntityRenderers = new DeferredClientRegister.BlockEntityRenderers(DecorationsFurnitureModule.ID);
+        blockEntityRenderers.registerRenderer(DecorationsFurnitureModule.GRAVESTONE_BLOCK_ENTITY, GravestoneBlockEntityRenderer::new);
+        blockEntityRenderers.registerRenderer(DecorationsFurnitureModule.WIDOW_BLOOM_BLOCK_ENTITY, SimpleBlockEntityRenderer.create(DecorLayerDefinitions.WIDOW_BLOOM, blockEntity -> DecorLayerDefinitions.WIDOW_BLOOM_TEXTURE));
+        blockEntityRenderers.registerRenderer(DecorationsFurnitureModule.PLUSHIE_BLOCK_ENTITY, PlushieBlockEntityRenderer::new);
+        blockEntityRenderers.registerRenderer(DecorationsFurnitureModule.SKULL_BLOSSOM_BLOCK_ENTITY, SimpleBlockEntityRenderer.create(
+                DecorLayerDefinitions.SKULL_BLOSSOM,
+                blockEntity -> DecorationsFurnitureModule.SKULL_BLOSSOM_SKELETON_BLOCK.is(blockEntity.getBlockState()) ? DecorLayerDefinitions.SKULL_BLOSSOM_SKELETON_TEXTURE : DecorLayerDefinitions.SKULL_BLOSSOM_WITHER_TEXTURE
+        ));
+        blockEntityRenderers.register(modBus);
 
-            event.registerBlockEntityRenderer(DecorationsFurnitureModule.SKULL_BLOSSOM_BLOCK_ENTITY.value(), SimpleBlockEntityRenderer.create(
-                    DecorLayerDefinitions.SKULL_BLOSSOM,
-                    blockEntity -> DecorationsFurnitureModule.SKULL_BLOSSOM_SKELETON_BLOCK.is(blockEntity.getBlockState()) ? DecorLayerDefinitions.SKULL_BLOSSOM_SKELETON_TEXTURE : DecorLayerDefinitions.SKULL_BLOSSOM_WITHER_TEXTURE
-            ));
-        });
+        var specialModelRenderers = new DeferredClientRegister<>(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, DecorationsFurnitureModule.ID);
+        specialModelRenderers.register("widow_bloom", () -> SimpleBlockEntitySpecialRenderer.WidowBloom.MAP_CODEC);
+        specialModelRenderers.register("skull_blossom", () -> SimpleBlockEntitySpecialRenderer.SkullBlossom.MAP_CODEC);
+        specialModelRenderers.register("plushie", () -> PlushieSpecialModelRenderer.Unbaked.MAP_CODEC);
+        specialModelRenderers.register(modBus);
 
-        modBus.addListener(RegisterSpecialModelRendererEvent.class, event -> {
-            event.register(DecorationsFurnitureModule.identifier("widow_bloom"), SimpleBlockEntitySpecialRenderer.WidowBloom.MAP_CODEC);
-            event.register(DecorationsFurnitureModule.identifier("skull_blossom"), SimpleBlockEntitySpecialRenderer.SkullBlossom.MAP_CODEC);
-            event.register(DecorationsFurnitureModule.identifier("plushie"), PlushieSpecialModelRenderer.Unbaked.MAP_CODEC);
-        });
+        var screens = new DeferredClientRegister.MenuScreen(DecorationsFurnitureModule.ID);
+        screens.registerScreen(DecorationsFurnitureModule.COOKIE_JAR_MENU, CookieJarMenuScreen::new);
+        screens.register(modBus);
 
         modBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> {
             event.registerLayerDefinition(DecorLayerDefinitions.WIDOW_BLOOM, DecorLayerDefinitions::createWidowBloom);

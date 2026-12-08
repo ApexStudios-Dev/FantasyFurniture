@@ -43,7 +43,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
@@ -182,15 +182,15 @@ public interface FurnitureUtil {
         return simpleBlock(registree, Names.BED_DOUBLE, factory, BED_PROPERTIES);
     }
 
-    static <TBlock extends FurnitureDoorBlock> DeferredBlock<TBlock> door(Registree registree, String identifier, Supplier<BlockSetType> blockSet, BiFunction<BlockBehaviour.Properties, BlockSetType, TBlock> factory) {
-        return simpleBlock(registree, identifier, properties -> factory.apply(properties, blockSet.get()), DOOR_PROPERTIES);
+    static <TBlock extends FurnitureDoorBlock> DeferredBlock<TBlock> door(Registree registree, String identifier, BlockSetType blockSet, BiFunction<BlockBehaviour.Properties, BlockSetType, TBlock> factory) {
+        return simpleBlock(registree, identifier, properties -> factory.apply(properties, blockSet), DOOR_PROPERTIES);
     }
 
-    static <TBlock extends FurnitureDoorBlock> DeferredBlock<TBlock> doorSingle(Registree registree, Supplier<BlockSetType> blockSet, BiFunction<BlockBehaviour.Properties, BlockSetType, TBlock> factory) {
+    static <TBlock extends FurnitureDoorBlock> DeferredBlock<TBlock> doorSingle(Registree registree, BlockSetType blockSet, BiFunction<BlockBehaviour.Properties, BlockSetType, TBlock> factory) {
         return door(registree, Names.DOOR_SINGLE, blockSet, factory);
     }
 
-    static <TBlock extends FurnitureDoorBlock> DeferredBlock<TBlock> doorDouble(Registree registree, Supplier<BlockSetType> blockSet, BiFunction<BlockBehaviour.Properties, BlockSetType, TBlock> factory) {
+    static <TBlock extends FurnitureDoorBlock> DeferredBlock<TBlock> doorDouble(Registree registree, BlockSetType blockSet, BiFunction<BlockBehaviour.Properties, BlockSetType, TBlock> factory) {
         return door(registree, Names.DOOR_DOUBLE, blockSet, factory);
     }
 
@@ -262,28 +262,28 @@ public interface FurnitureUtil {
         return simpleBlock(registree, Names.FENCE, FenceBlock::new, FENCE_PROPERTIES);
     }
 
-    static DeferredBlock<FenceGateBlock> fenceGate(Registree registree, Supplier<WoodType> woodType) {
-        return simpleBlock(registree, Names.FENCE_GATE, properties -> new FenceGateBlock(woodType.get(), properties), FENCE_GATE_PROPERTIES);
+    static DeferredBlock<FenceGateBlock> fenceGate(Registree registree, WoodType woodType) {
+        return simpleBlock(registree, Names.FENCE_GATE, properties -> new FenceGateBlock(woodType, properties), FENCE_GATE_PROPERTIES);
     }
 
-    static DeferredBlock<TrapDoorBlock> trapdoor(Registree registree, Supplier<BlockSetType> blockSet) {
-        return simpleBlock(registree, Names.TRAPDOOR, properties -> new TrapDoorBlock(blockSet.get(), properties), TRAPDOOR_PROPERTIES);
+    static DeferredBlock<TrapDoorBlock> trapdoor(Registree registree, BlockSetType blockSet) {
+        return simpleBlock(registree, Names.TRAPDOOR, properties -> new TrapDoorBlock(blockSet, properties), TRAPDOOR_PROPERTIES);
     }
 
-    static DeferredBlock<PressurePlateBlock> pressurePlate(Registree registree, Supplier<BlockSetType> blockSet) {
-        return simpleBlock(registree, Names.PRESSURE_PLATE, properties -> new PressurePlateBlock(blockSet.get(), properties), PRESSURE_PLATE_PROPERTIES);
+    static DeferredBlock<PressurePlateBlock> pressurePlate(Registree registree, BlockSetType blockSet) {
+        return simpleBlock(registree, Names.PRESSURE_PLATE, properties -> new PressurePlateBlock(blockSet, properties), PRESSURE_PLATE_PROPERTIES);
     }
 
-    static SignPair<CeilingHangingSignBlock, WallHangingSignBlock> hangingSign(Registree registree, Supplier<WoodType> woodType) {
-        var ceilingSign = registree.registerBlock(Names.HANGING_SIGN, properties -> new CeilingHangingSignBlock(woodType.get(), properties), HANGING_SIGN_BLOCK_PROPERTIES);
-        var wallSign = registree.registerBlock(Names.WALL_HANGING_SIGN, properties -> new WallHangingSignBlock(woodType.get(), properties), mutating(WALL_HANGING_SIGN_BLOCK_PROPERTIES, properties -> properties.overrideLootTable(ceilingSign.value().getLootTable())));
+    static SignPair<CeilingHangingSignBlock, WallHangingSignBlock> hangingSign(Registree registree, WoodType woodType) {
+        var ceilingSign = registree.registerBlock(Names.HANGING_SIGN, properties -> new CeilingHangingSignBlock(woodType, properties), HANGING_SIGN_BLOCK_PROPERTIES);
+        var wallSign = registree.registerBlock(Names.WALL_HANGING_SIGN, properties -> new WallHangingSignBlock(woodType, properties), mutating(WALL_HANGING_SIGN_BLOCK_PROPERTIES, properties -> properties.overrideLootTable(ceilingSign.value().getLootTable())));
         registree.registerItem(Names.HANGING_SIGN, properties -> new HangingSignItem(ceilingSign.value(), wallSign.value(), properties), SIGN_ITEM_PROPERTIES);
         return new SignPair<>(ceilingSign, wallSign);
     }
 
-    static SignPair<StandingSignBlock, WallSignBlock> sign(Registree registree, Supplier<WoodType> woodType) {
-        var standingSign = registree.registerBlock(Names.SIGN, properties -> new StandingSignBlock(woodType.get(), properties), SIGN_BLOCK_PROPERTIES);
-        var wallSign = registree.registerBlock(Names.WALL_SIGN, properties -> new WallSignBlock(woodType.get(), properties), mutating(WALL_SIGN_BLOCK_PROPERTIES, properties -> properties.overrideLootTable(standingSign.value().getLootTable())));
+    static SignPair<StandingSignBlock, WallSignBlock> sign(Registree registree, WoodType woodType) {
+        var standingSign = registree.registerBlock(Names.SIGN, properties -> new StandingSignBlock(woodType, properties), SIGN_BLOCK_PROPERTIES);
+        var wallSign = registree.registerBlock(Names.WALL_SIGN, properties -> new WallSignBlock(woodType, properties), mutating(WALL_SIGN_BLOCK_PROPERTIES, properties -> properties.overrideLootTable(standingSign.value().getLootTable())));
         registree.registerItem(Names.SIGN, properties -> new StandingAndWallBlockItem(standingSign.value(), wallSign.value(), Direction.DOWN, properties), SIGN_ITEM_PROPERTIES);
         return new SignPair<>(standingSign, wallSign);
     }
@@ -307,7 +307,7 @@ public interface FurnitureUtil {
         };
     }
 
-    static void registerEvents(IEventBus modBus, Registree registree, Supplier<WoodType> woodType) {
+    static void registerEvents(IEventBus modBus, Registree registree, WoodType woodType) {
         FantasyFurniture.FURNITURE_MODS.add(registree.namespace());
 
         modBus.addListener(BlockEntityTypeAddBlocksEvent.class, event -> {
@@ -325,7 +325,7 @@ public interface FurnitureUtil {
         modBus.addListener(ExtendPoiTypesEvent.class, event -> {
             registerHomePoi(event, registree, Names.BED_SINGLE);
             registerHomePoi(event, registree, Names.BED_DOUBLE);
-            Names.block(registree, Names.OVEN, block -> event.addBlockToPoi(PoiTypes.BUTCHER, block));
+            Names.block(registree, Names.OVEN, block -> event.addBlockToPoi(PoiTypeIds.BUTCHER, block));
         });
 
         modBus.addListener(RegisterCapabilitiesEvent.class, event -> Names.block(
@@ -361,7 +361,7 @@ public interface FurnitureUtil {
     }
 
     private static void registerHomePoi(ExtendPoiTypesEvent event, Registree registree, String name) {
-        Names.block(registree, name, block -> event.addStatesToPoi(PoiTypes.HOME, block.getStateDefinition()
+        Names.block(registree, name, block -> event.addStatesToPoi(PoiTypeIds.HOME, block.getStateDefinition()
                 .getPossibleStates()
                 .stream()
                 .filter(blockState -> blockState.getValue(BedBlock.PART) == BedPart.HEAD)
@@ -443,7 +443,7 @@ public interface FurnitureUtil {
         }
 
         static void creativeModeTab(Registree registree, Consumer<ResourceKey<CreativeModeTab>> action) {
-            registree.get(Registries.CREATIVE_MODE_TAB, CREATIVE_MODE_TAB).ifPresent(holder -> action.accept(holder.getKey()));
+            registree.get(Registries.CREATIVE_MODE_TAB, CREATIVE_MODE_TAB).ifPresent(holder -> action.accept(holder.key()));
         }
 
         static Block[] blocks(Registree registree, String... names) {
