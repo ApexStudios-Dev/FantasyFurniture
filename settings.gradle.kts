@@ -19,7 +19,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     versionCatalogs.create("libs") {
-        version("neoforge", "26.4.0.0-beta")
+        version("neoforge", "26.4.0.13-beta-pr-3799-pr-fix-client-defreg")
 
         library("registree", "dev.apexstudios", "registree").version("26.4.2-beta-pr-48")
         library("apexcore", "dev.apexstudios", "apexcore").version("26.4.3-beta-pr-108")
@@ -46,12 +46,12 @@ gradle.beforeProject {
             }
         }
 
-        /*maven("https://prmaven.neoforged.net/NeoForge/pr3611") {
+        maven("https://prmaven.neoforged.net/NeoForge/pr3799") {
             content {
                 includeModule("net.neoforged", "neoforge")
                 includeModule("net.neoforged", "testframework")
             }
-        }*/
+        }
 
         maven("https://maven.apexmodder.com/prs/Registree/pr48") {
             content {

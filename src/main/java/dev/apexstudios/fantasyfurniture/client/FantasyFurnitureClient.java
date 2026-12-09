@@ -11,12 +11,12 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 @Mod(value = FantasyFurniture.ID, dist = Dist.CLIENT)
 public final class FantasyFurnitureClient {
     public FantasyFurnitureClient(IEventBus modBus) {
-        var menuScreens = new DeferredClientRegister.MenuScreen(FantasyFurniture.ID);
+        var menuScreens = DependentDeferredRegister.createMenus(FantasyFurniture.ID);
         menuScreens.<MenuScreens.ScreenConstructor<SimpleMenu, SimpleMenuScreen>>register(FurnitureMenus.INVENTORY.getId().getPath(), () -> SimpleMenuScreen::new);
         menuScreens.registerScreen(FurnitureStationSetup.MENU, FurnitureStationScreen::new);
         menuScreens.register(modBus);
