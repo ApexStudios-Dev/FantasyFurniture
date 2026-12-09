@@ -1,7 +1,6 @@
 package dev.apexstudios.fantasyfurniture.decorations.client;
 
 import dev.apexstudios.apexcore.api.block.Dyeable;
-import dev.apexstudios.apexcore.common.ApexCore;
 import dev.apexstudios.fantasyfurniture.decorations.common.DecorationsFurnitureModule;
 import dev.apexstudios.fantasyfurniture.decorations.common.ber.DecorLayerDefinitions;
 import dev.apexstudios.fantasyfurniture.decorations.common.ber.SimpleBlockEntityRenderer;
@@ -27,19 +26,19 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = DecorationsFurnitureModule.ID, dist = Dist.CLIENT)
 public final class DecorationsFurnitureModuleClientSetup {
     static {
-        ApexCore.REGISTREE.register(
+        DecorationsFurnitureModule.REGISTREE.register(
                 ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                 "widow_bloom",
                 () -> SimpleBlockEntitySpecialRenderer.WidowBloom.MAP_CODEC
         );
 
-        ApexCore.REGISTREE.register(
+        DecorationsFurnitureModule.REGISTREE.register(
                 ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                 "skull_blossom",
                 () -> SimpleBlockEntitySpecialRenderer.SkullBlossom.MAP_CODEC
         );
 
-        ApexCore.REGISTREE.register(
+        DecorationsFurnitureModule.REGISTREE.register(
                 ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                 "plushie",
                 () -> PlushieSpecialModelRenderer.Unbaked.MAP_CODEC
