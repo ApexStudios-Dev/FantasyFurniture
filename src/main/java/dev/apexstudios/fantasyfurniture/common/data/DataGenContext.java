@@ -464,7 +464,7 @@ public final class DataGenContext {
             @Override
             protected void addTags(HolderLookup.Provider registries) {
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.PLANKS, block -> FurnitureBlockTags.tag(this, block, mineableTag, BlockTags.PLANKS));
-                block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.BRICKS, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.STONES));
+                block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.BRICKS, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.BlockItems.STONES));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.WOOL, block -> FurnitureBlockTags.tag(this, block, BlockTags.WOOL));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.CARPET, block -> FurnitureBlockTags.tag(this, block, BlockTags.WOOL_CARPETS));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.DRESSER, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
@@ -480,7 +480,7 @@ public final class DataGenContext {
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.DESK_RIGHT, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.PAINTING_WIDE, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.PAINTING_SMALL, block -> FurnitureBlockTags.tag(this, block, mineableTag));
-                block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.OVEN, block -> FurnitureBlockTags.tag(this, block, BlockTags.MINEABLE_WITH_PICKAXE, Tags.Blocks.PLAYER_WORKSTATIONS_FURNACES));
+                block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.OVEN, block -> FurnitureBlockTags.tag(this, block, BlockTags.MINEABLE_WITH_PICKAXE, Tags.BlockItems.PLAYER_WORKSTATIONS_FURNACES));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.CHEST, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.FLOOR_LIGHT, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.CHANDELIER, block -> FurnitureBlockTags.tag(this, block, mineableTag));
@@ -503,7 +503,7 @@ public final class DataGenContext {
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.SIGN, block -> FurnitureBlockTags.tag(this, block, mineableTag, BlockTags.STANDING_SIGNS));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.WALL_SIGN, block -> FurnitureBlockTags.tag(this, block, mineableTag, BlockTags.WALL_SIGNS));
 
-                Dyeable.dyeableBlocks(registree).forEach(item -> tag(Tags.Blocks.DYEABLE_REDYEABLE_SIMPLE).add(item.builtInRegistryHolder().key()));
+                Dyeable.dyeableBlocks(registree).forEach(item -> tag(Tags.BlockItems.DYEABLE_REDYEABLE_SIMPLE.block()).add(item.builtInRegistryHolder().key()));
 
                 extraBlockTags.accept(this, DataGenContext.this);
             }
@@ -520,7 +520,7 @@ public final class DataGenContext {
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.BED_DOUBLE, item -> FurnitureItemTags.tag(this, item, ItemTags.BEDS));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.DOOR_SINGLE, item -> FurnitureItemTags.tag(this, item, doorTag));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.DOOR_DOUBLE, item -> FurnitureItemTags.tag(this, item, doorTag));
-                item(DataGenType.ITEM_TAG, FurnitureUtil.Names.OVEN, item -> FurnitureItemTags.tag(this, item, Tags.Items.PLAYER_WORKSTATIONS_FURNACES));
+                item(DataGenType.ITEM_TAG, FurnitureUtil.Names.OVEN, item -> FurnitureItemTags.tag(this, item, Tags.BlockItems.PLAYER_WORKSTATIONS_FURNACES));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.STAIRS, item -> FurnitureItemTags.tag(this, item, stairsTag));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.SLAB, item -> FurnitureItemTags.tag(this, item, slabTag));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.FENCE, item -> FurnitureItemTags.tag(this, item, fenceTag));
@@ -531,7 +531,7 @@ public final class DataGenContext {
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.WALL_HANGING_SIGN, item -> FurnitureItemTags.tag(this, item, ItemTags.HANGING_SIGNS));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.SIGN, item -> FurnitureItemTags.tag(this, item, ItemTags.SIGNS));
 
-                Dyeable.dyeableItems(registree).forEach(item -> tag(Tags.Items.DYEABLE_REDYEABLE_SIMPLE).add(item.builtInRegistryHolder().key()));
+                Dyeable.dyeableItems(registree).forEach(item -> tag(Tags.BlockItems.DYEABLE_REDYEABLE_SIMPLE.item()).add(item.builtInRegistryHolder().key()));
 
                 extraItemTags.accept(this, DataGenContext.this);
             }
@@ -567,8 +567,8 @@ public final class DataGenContext {
                 .buttonTag(BlockItemTags.STONE_BUTTONS)
                 .pressurePlateTag(BlockTags.PRESSURE_PLATES, null)
                 .trapdoorTag(BlockItemTags.TRAPDOORS)
-                .fenceTag(new BlockItemTagId(Tags.Blocks.FENCES, Tags.Items.FENCES))
-                .fenceGateTag(new BlockItemTagId(Tags.Blocks.FENCE_GATES, Tags.Items.FENCE_GATES))
+                .fenceTag(Tags.BlockItems.FENCES)
+                .fenceGateTag(Tags.BlockItems.FENCE_GATES)
                 .slabTag(BlockItemTags.SLABS);
     }
 
@@ -587,8 +587,8 @@ public final class DataGenContext {
         private @Nullable BlockItemTagId buttonTag = BlockItemTags.WOODEN_BUTTONS;
         private @Nullable BlockItemTagId pressurePlateTag = BlockItemTags.WOODEN_PRESSURE_PLATES;
         private @Nullable BlockItemTagId trapdoorTag = BlockItemTags.WOODEN_TRAPDOORS;
-        private @Nullable BlockItemTagId fenceTag = new BlockItemTagId(Tags.Blocks.FENCES_WOODEN, Tags.Items.FENCES_WOODEN);
-        private @Nullable BlockItemTagId fenceGateTag = new BlockItemTagId(Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN);
+        private @Nullable BlockItemTagId fenceTag = Tags.BlockItems.FENCES_WOODEN;
+        private @Nullable BlockItemTagId fenceGateTag = Tags.BlockItems.FENCE_GATES_WOODEN;
         private @Nullable BlockItemTagId slabTag = BlockItemTags.WOODEN_SLABS;
         private BiConsumer<GatherDataEvent, DataGenContext> extraData = (event, context) -> { };
         private TriConsumer<BlockModelGenerators, ItemModelGenerators, DataGenContext> extraModels = (blockModels, itemModels, context) -> { };

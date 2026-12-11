@@ -58,7 +58,7 @@ public final class DecorationsFurnitureModuleClientSetup {
         ));
         blockEntityRenderers.register(modBus);
 
-        var screens = DependentDeferredRegister.createMenus(DecorationsFurnitureModule.ID);
+        var screens = DependentDeferredRegister.createMenuScreens(DecorationsFurnitureModule.ID);
         screens.registerScreen(DecorationsFurnitureModule.COOKIE_JAR_MENU, CookieJarMenuScreen::new);
         screens.register(modBus);
 

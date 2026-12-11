@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 @Mod(value = FantasyFurniture.ID, dist = Dist.CLIENT)
 public final class FantasyFurnitureClient {
     public FantasyFurnitureClient(IEventBus modBus) {
-        var menuScreens = DependentDeferredRegister.createMenus(FantasyFurniture.ID);
+        var menuScreens = DependentDeferredRegister.createMenuScreens(FantasyFurniture.ID);
         menuScreens.<MenuScreens.ScreenConstructor<SimpleMenu, SimpleMenuScreen>>register(FurnitureMenus.INVENTORY.getId().getPath(), () -> SimpleMenuScreen::new);
         menuScreens.registerScreen(FurnitureStationSetup.MENU, FurnitureStationScreen::new);
         menuScreens.register(modBus);

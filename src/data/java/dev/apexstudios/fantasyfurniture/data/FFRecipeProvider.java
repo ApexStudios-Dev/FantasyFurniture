@@ -16,9 +16,9 @@ final class FFRecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes() {
         shapeless(RecipeCategory.MISC, FurnitureStationSetup.BLOCK.value())
-                .requires(Tags.Items.PLAYER_WORKSTATIONS_CRAFTING_TABLES)
+                .requires(Tags.BlockItems.PLAYER_WORKSTATIONS_CRAFTING_TABLES.item())
                 .requires(Tags.Items.LEATHERS)
-                .unlockedBy("has_crafting_table", has(Tags.Items.PLAYER_WORKSTATIONS_CRAFTING_TABLES))
+                .unlockedBy("has_crafting_table", has(Tags.BlockItems.PLAYER_WORKSTATIONS_CRAFTING_TABLES.item()))
                 .save(output);
     }
 }

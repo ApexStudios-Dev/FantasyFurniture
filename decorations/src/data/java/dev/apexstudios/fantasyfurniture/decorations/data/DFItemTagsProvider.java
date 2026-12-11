@@ -15,7 +15,7 @@ final class DFItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        copy(Tags.Blocks.DYED, Tags.Items.DYED);
-        copy(Tags.Blocks.CHAINS, Tags.Items.CHAINS);
+        copy(Tags.BlockItems.DYED);
+        copy(Tags.BlockItems.CHAINS);
     }
 }

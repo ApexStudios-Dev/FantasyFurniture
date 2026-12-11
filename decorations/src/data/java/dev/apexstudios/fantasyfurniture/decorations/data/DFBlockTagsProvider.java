@@ -24,7 +24,7 @@ final class DFBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.MINEABLE_WITH_AXE).add(block.builtInRegistryHolder().key());
 
             if(block instanceof Dyeable) {
-                tag(Tags.Blocks.DYED).add(block.builtInRegistryHolder().key());
+                tag(Tags.BlockItems.DYED.block()).add(block.builtInRegistryHolder().key());
             }
 
             if(block instanceof MultiBlock) {
@@ -32,7 +32,7 @@ final class DFBlockTagsProvider extends BlockTagsProvider {
             }
         });
 
-        tag(Tags.Blocks.CHAINS).add(DecorationsFurnitureModule.BRONZE_CHAIN.key());
+        tag(Tags.BlockItems.CHAINS.block()).add(DecorationsFurnitureModule.BRONZE_CHAIN.key());
         tag(BlockTags.SHEARS_MAJOR_BREAKING_SPEED).add(DecorationsFurnitureModule.PLUSHIE_BLOCK.key());
     }
 }
