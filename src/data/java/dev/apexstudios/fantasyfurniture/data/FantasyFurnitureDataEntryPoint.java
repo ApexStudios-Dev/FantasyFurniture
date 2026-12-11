@@ -32,10 +32,11 @@ public final class FantasyFurnitureDataEntryPoint {
 
     public FantasyFurnitureDataEntryPoint(IEventBus modBus) {
         modBus.addListener(GatherDataEvent.Client.class, event -> {
-            event.createProvider(FFLanguageProvider::new);
-            event.createProvider(FFModelProvider::new);
-            event.createBlockAndItemTags(FFBlockTagsProvider::new, FFItemTagsProvider::new);
-            event.createProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("Fantasy's Furniture resources"), PackType.SERVER_DATA));
+            event.addProvider(FFLanguageProvider::new);
+            event.addProvider(FFModelProvider::new);
+            event.addProvider(FFBlockTagsProvider::new);
+            event.addProvider(FFItemTagsProvider::new);
+            event.addProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("Fantasy's Furniture resources"), PackType.SERVER_DATA));
 
             pack(
                     event,

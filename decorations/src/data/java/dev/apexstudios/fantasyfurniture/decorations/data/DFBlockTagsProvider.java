@@ -1,6 +1,5 @@
 package dev.apexstudios.fantasyfurniture.decorations.data;
 
-import dev.apexstudios.apexcore.api.block.Dyeable;
 import dev.apexstudios.apexcore.api.data.BlockTagsProvider;
 import dev.apexstudios.apexcore.api.multiblock.MultiBlock;
 import dev.apexstudios.fantasyfurniture.decorations.common.DecorationsFurnitureModule;
@@ -9,6 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.Tags;
 
@@ -20,19 +20,16 @@ final class DFBlockTagsProvider extends BlockTagsProvider {
     @SuppressWarnings("deprecation")
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        new DFBlockItemTagsProvider(tagId -> BlockItemTagsProvider.wrapForBlocks(tag(tagId.block()))).run();
+
         DecorationsFurnitureModule.REGISTREE.listElements(Registries.BLOCK).map(Holder::value).forEach(block -> {
             tag(BlockTags.MINEABLE_WITH_AXE).add(block.builtInRegistryHolder().key());
-
-            if(block instanceof Dyeable) {
-                tag(Tags.BlockItems.DYED.block()).add(block.builtInRegistryHolder().key());
-            }
 
             if(block instanceof MultiBlock) {
                 tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED).add(block.builtInRegistryHolder().key());
             }
         });
 
-        tag(Tags.BlockItems.CHAINS.block()).add(DecorationsFurnitureModule.BRONZE_CHAIN.key());
         tag(BlockTags.SHEARS_MAJOR_BREAKING_SPEED).add(DecorationsFurnitureModule.PLUSHIE_BLOCK.key());
     }
 }

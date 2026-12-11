@@ -15,10 +15,11 @@ import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 public final class DecorationsFurnitureModuleDataEntryPoint {
     public DecorationsFurnitureModuleDataEntryPoint(IEventBus modBus) {
         modBus.addListener(GatherDataEvent.Client.class, event -> {
-            event.createProvider(DFLanguageProvider::new);
-            event.createProvider(DFModelProvider::new);
-            event.createBlockAndItemTags(DFBlockTagsProvider::new, DFItemTagsProvider::new);
-            event.createProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("Decorations Furniture Set resources"), PackType.SERVER_DATA));
+            event.addProvider(DFLanguageProvider::new);
+            event.addProvider(DFModelProvider::new);
+            event.addProvider(DFBlockTagsProvider::new);
+            event.addProvider(DFItemTagsProvider::new);
+            event.addProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("Decorations Furniture Set resources"), PackType.SERVER_DATA));
         });
 
         modBus.addListener(GatherDataRegistryEntriesEvent.class, event -> event
