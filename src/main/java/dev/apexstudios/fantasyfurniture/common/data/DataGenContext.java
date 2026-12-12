@@ -284,7 +284,7 @@ public final class DataGenContext {
     private void gatherPack(GatherDataEvent event, @Nullable Pair<String, String> packInfo) {
         var pack = packInfo == null ? event : event.subpack(packInfo.getSecond(), this::gatherRegistryEntries);
 
-        pack.addProvider(output -> new LanguageProvider(output, registree.namespace(), "en_us") {
+        pack.addProvider(output -> new LanguageProvider(output, "en_us") {
             @Override
             protected void addTranslations() {
                 FurnitureUtil.Names.creativeModeTab(registree, key -> addKey(key, "itemGroup", "Fantasy's Furniture - " + englishName));
@@ -335,7 +335,7 @@ public final class DataGenContext {
             }
         });
 
-        pack.addProvider(output -> new ModelProvider(output, registree.namespace()) {
+        pack.addProvider(output -> new ModelProvider(output) {
             @Override
             protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
                 block(DataGenType.MODEL, FurnitureUtil.Names.PLANKS, blockModels::createTrivialCube);
@@ -462,7 +462,7 @@ public final class DataGenContext {
             }
         });
 
-        pack.addProvider((output, registries) -> new BlockTagsProvider(output, registries, registree.namespace()) {
+        pack.addProvider((output, registries) -> new BlockTagsProvider(output, registries) {
             @Override
             protected void addTags(HolderLookup.Provider registries) {
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.PLANKS, block -> FurnitureBlockTags.tag(this, block, mineableTag, BlockTags.PLANKS));
@@ -511,7 +511,7 @@ public final class DataGenContext {
             }
         });
 
-        pack.addProvider((output, registries) -> new ItemTagsProvider(output, registries, registree.namespace()) {
+        pack.addProvider((output, registries) -> new ItemTagsProvider(output, registries) {
             @Override
             protected void addTags(HolderLookup.Provider registries) {
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.PLANKS, item -> FurnitureItemTags.tag(this, item, FantasyFurniture.FURNITURE_PLANKS));

@@ -1,6 +1,5 @@
 package dev.apexstudios.fantasyfurniture.data;
 
-import dev.apexstudios.fantasyfurniture.common.FantasyFurniture;
 import dev.apexstudios.fantasyfurniture.common.station.FurnitureStationSetup;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -9,7 +8,7 @@ import net.minecraft.data.PackOutput;
 
 final class FFModelProvider extends ModelProvider {
     FFModelProvider(PackOutput output) {
-        super(output, FantasyFurniture.ID);
+        super(output);
     }
 
     @Override

@@ -45,7 +45,7 @@ import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemp
 
 final class DFModelProvider extends ModelProvider {
     DFModelProvider(PackOutput output) {
-        super(output, DecorationsFurnitureModule.ID);
+        super(output);
     }
 
     @Override

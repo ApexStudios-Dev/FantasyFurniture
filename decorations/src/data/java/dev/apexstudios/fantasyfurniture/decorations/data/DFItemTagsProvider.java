@@ -1,6 +1,5 @@
 package dev.apexstudios.fantasyfurniture.decorations.data;
 
-import dev.apexstudios.fantasyfurniture.decorations.common.DecorationsFurnitureModule;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -11,7 +10,7 @@ import net.minecraft.world.item.Item;
 
 final class DFItemTagsProvider extends TagsProvider<Item> {
     DFItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.ITEM, lookupProvider, DecorationsFurnitureModule.ID);
+        super(output, Registries.ITEM, lookupProvider);
     }
 
     @Override

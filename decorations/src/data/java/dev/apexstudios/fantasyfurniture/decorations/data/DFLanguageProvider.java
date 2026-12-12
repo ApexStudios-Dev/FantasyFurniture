@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 
 final class DFLanguageProvider extends LanguageProvider {
     DFLanguageProvider(PackOutput output) {
-        super(output, DecorationsFurnitureModule.ID, "en_us");
+        super(output, "en_us");
     }
 
     @Override

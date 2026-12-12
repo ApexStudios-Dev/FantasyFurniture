@@ -14,7 +14,7 @@ import net.neoforged.neoforge.common.Tags;
 
 final class DFBlockTagsProvider extends BlockTagsProvider {
     DFBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, DecorationsFurnitureModule.ID);
+        super(output, lookupProvider);
     }
 
     @SuppressWarnings("deprecation")

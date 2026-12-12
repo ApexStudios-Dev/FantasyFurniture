@@ -13,7 +13,7 @@ import net.minecraft.world.item.Item;
 
 class FFItemTagsProvider extends TagsProvider<Item> {
     FFItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.ITEM, lookupProvider, FantasyFurniture.ID);
+        super(output, Registries.ITEM, lookupProvider);
     }
 
     @Override
