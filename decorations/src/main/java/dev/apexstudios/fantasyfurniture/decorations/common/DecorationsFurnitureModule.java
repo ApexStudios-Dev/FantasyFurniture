@@ -46,7 +46,6 @@ import dev.apexstudios.fantasyfurniture.decorations.common.block.WallMirrorSmall
 import dev.apexstudios.fantasyfurniture.decorations.common.cookie.CookieJarBlock;
 import dev.apexstudios.fantasyfurniture.decorations.common.cookie.CookieJarBlockEntity;
 import dev.apexstudios.fantasyfurniture.decorations.common.cookie.CookieJarMenu;
-import dev.apexstudios.fantasyfurniture.decorations.common.cookie.CookieJarMenuScreen;
 import dev.apexstudios.fantasyfurniture.decorations.common.grave.GravestoneBlock;
 import dev.apexstudios.fantasyfurniture.decorations.common.grave.GravestoneBlockEntity;
 import dev.apexstudios.fantasyfurniture.decorations.common.plushie.PlushieBlock;
@@ -159,7 +158,7 @@ public class DecorationsFurnitureModule {
 
     public static final DeferredBlock<CookieJarBlock> COOKIE_JAR_BLOCK = FurnitureUtil.simpleBlock(REGISTREE, "cookie_jar", CookieJarBlock::new, FurnitureUtil.PLANK_PROPERTIES);
     public static final DeferredBlockEntity<CookieJarBlockEntity> COOKIE_JAR_BLOCK_ENTITY = REGISTREE.registerBlockEntity(COOKIE_JAR_BLOCK, CookieJarBlockEntity::new);
-    public static final DeferredMenu<CookieJarMenu> COOKIE_JAR_MENU = REGISTREE.registerMenu("cookie_jar", CookieJarMenu::new, () -> () -> CookieJarMenuScreen::new);
+    public static final DeferredMenu<CookieJarMenu> COOKIE_JAR_MENU = REGISTREE.registerMenu("cookie_jar", CookieJarMenu::new);
 
     public static final DeferredBlock<PlushieBlock> PLUSHIE_BLOCK = REGISTREE.registerBlock("plushie", PlushieBlock::new, FurnitureUtil.mutating(FurnitureUtil.WOOL_PROPERTIES, BlockBehaviour.Properties::noOcclusion));
     public static final DeferredItem<PlushieBlockItem> PLUSHIE_BLOCK_ITEM = REGISTREE.registerBlockItem(PLUSHIE_BLOCK, PlushieBlockItem::new, properties -> properties.equippable(EquipmentSlot.HEAD));

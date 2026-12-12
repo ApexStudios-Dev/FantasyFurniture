@@ -1,7 +1,6 @@
 package dev.apexstudios.fantasyfurniture.data;
 
 import dev.apexstudios.apexcore.api.data.BlockTagsProvider;
-import dev.apexstudios.fantasyfurniture.common.FantasyFurniture;
 import dev.apexstudios.fantasyfurniture.common.station.FurnitureStationSetup;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -10,7 +9,7 @@ import net.minecraft.tags.BlockTags;
 
 final class FFBlockTagsProvider extends BlockTagsProvider {
     FFBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, FantasyFurniture.ID);
+        super(output, lookupProvider);
     }
 
     @Override

@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 
 final class FFLanguageProvider extends LanguageProvider {
     FFLanguageProvider(PackOutput output) {
-        super(output, FantasyFurniture.ID, "en_us");
+        super(output, "en_us");
     }
 
     @Override

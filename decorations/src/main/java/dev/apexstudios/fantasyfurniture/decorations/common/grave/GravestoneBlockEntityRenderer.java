@@ -75,7 +75,6 @@ public final class GravestoneBlockEntityRenderer implements BlockEntityRenderer<
     }
 
     private void submitSignText(SignRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, SignText signText) {
-        var darkColor = AbstractSignRenderer.getDarkColor(signText);
         var signMidpoint = 4 * renderState.textLineHeight / 2;
         var formattedLines = signText.getRenderMessages(renderState.isTextFilteringEnabled, (input) -> {
             List<FormattedCharSequence> components = this.font.split(input, renderState.maxTextLineWidth);
@@ -83,23 +82,29 @@ public final class GravestoneBlockEntityRenderer implements BlockEntityRenderer<
         });
 
         int textColor;
-        boolean drawOutline;
+        int outlineColor;
         int lightVal;
 
         if (signText.hasGlowingText()) {
-            textColor = signText.getColor().getTextColor();
-            drawOutline = textColor == DyeColor.BLACK.getTextColor() || renderState.drawOutline;
+            textColor = AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(signText.getColor());
             lightVal = 15728880;
+
+            if(signText.getColor() == DyeColor.BLACK) {
+                outlineColor = -988212;
+            } else {
+                outlineColor = renderState.drawOutline ? AbstractSignRenderer.DARK_TEXT_COLORS.pick(signText.getColor()) : 0;
+            }
+
         } else {
-            textColor = darkColor;
-            drawOutline = false;
+            textColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(signText.getColor());
             lightVal = renderState.lightCoords;
+            outlineColor = 0;
         }
 
         for(var i = 0; i < 4; ++i) {
             var actualLine = formattedLines[i];
-            var x1 = (float)(-this.font.width(actualLine) / 2);
-            submitNodeCollector.submitText(poseStack, x1, (float)(i * renderState.textLineHeight - signMidpoint), actualLine, false, Font.DisplayMode.POLYGON_OFFSET, lightVal, textColor, 0, drawOutline ? darkColor : 0);
+            var x1 = -this.font.width(actualLine) / 2;
+            submitNodeCollector.submitText(poseStack, x1, i * renderState.textLineHeight - signMidpoint, actualLine, false, Font.DisplayMode.POLYGON_OFFSET, lightVal, textColor, 0, outlineColor);
         }
     }
 

@@ -9,7 +9,7 @@ import net.neoforged.fml.common.Mod;
 public final class NecrolordFurnitureSetDataEntryPoint {
     public NecrolordFurnitureSetDataEntryPoint(IEventBus modBus) {
         DataGenContext.stone(NecrolordFurnitureSet.REGISTREE, "necrolord")
-                .extraData((event, context) -> event.createProvider(NFParticleProvider::new))
+                .extraData((event, _) -> event.addProvider(NFParticleProvider::new))
                 .build(modBus);
     }
 }

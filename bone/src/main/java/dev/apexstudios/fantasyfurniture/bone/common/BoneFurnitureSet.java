@@ -30,7 +30,6 @@ import dev.apexstudios.fantasyfurniture.common.block.FurnitureDoorBlock;
 import dev.apexstudios.fantasyfurniture.common.util.FurnitureUtil;
 import dev.apexstudios.registree.api.Registree;
 import dev.apexstudios.registree.api.holder.DeferredBlock;
-import java.util.function.Supplier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
@@ -60,8 +59,8 @@ public final class BoneFurnitureSet {
 
     public final String id;
     public final Registree registree;
-    public final Supplier<WoodType> woodType;
-    public final Supplier<BlockSetType> blockSetType;
+    public final WoodType woodType;
+    public final BlockSetType blockSetType;
     public final DeferredBlock<Block> bricks;
     public final DeferredBlock<Block> wool;
     public final DeferredBlock<CarpetBlock> carpet;
@@ -113,7 +112,7 @@ public final class BoneFurnitureSet {
                 )
                 .build(registree.registryIdentifier(id));
 
-        blockSetType = () -> woodType.get().setType();
+        blockSetType = woodType.setType();
 
         bricks = FurnitureUtil.bricks(registree, Block::new);
         wool = FurnitureUtil.wool(registree, Block::new);

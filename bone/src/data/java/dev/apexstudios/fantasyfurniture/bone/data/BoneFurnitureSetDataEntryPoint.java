@@ -12,7 +12,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 @Mod(BoneFurnitureSet.ID)
 public final class BoneFurnitureSetDataEntryPoint {
     public BoneFurnitureSetDataEntryPoint(IEventBus modBus) {
-        modBus.addListener(GatherDataEvent.Client.class, event -> event.createProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("Bone Furniture Set resources"), PackType.SERVER_DATA)));
+        modBus.addListener(GatherDataEvent.Client.class, event -> event.addProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("Bone Furniture Set resources"), PackType.SERVER_DATA)));
     }
 
     public static DataGenContext register(IEventBus modBus, BoneFurnitureSet furnitureSet) {

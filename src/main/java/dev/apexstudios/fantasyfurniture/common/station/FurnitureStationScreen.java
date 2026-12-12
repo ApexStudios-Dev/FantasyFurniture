@@ -3,9 +3,9 @@ package dev.apexstudios.fantasyfurniture.common.station;
 import dev.apexstudios.apexcore.api.menu.SimpleMenuScreen;
 import dev.apexstudios.fantasyfurniture.common.FantasyFurniture;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -46,7 +46,7 @@ public final class FurnitureStationScreen extends AbstractContainerScreen<Furnit
     private int scrollBarBackgroundHeight;
     private int scrollBarFullHeight;
 
-    FurnitureStationScreen(FurnitureStationMenu menu, Inventory inventory, Component title) {
+    public FurnitureStationScreen(FurnitureStationMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, DEFAULT_IMAGE_WIDTH, 166 + AbstractContainerMenu.SLOT_SIZE + 12);
 
         menu.registerListener(this::containerChanged);
@@ -59,32 +59,33 @@ public final class FurnitureStationScreen extends AbstractContainerScreen<Furnit
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         renderWindow(graphics);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITE_ARROW, recipeX + (18 * 3) + 15, recipeY - 18 - 7, 60, 16);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITE_RECIPE_BACKGROUND, recipeBackgroundX, recipeBackgroundY, recipeBackgroundWidth, recipeBackgroundHeight);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITE_SCROLLER_BACKGROUND, scrollBarX, scrollBarY, scrollBarBackgroundWidth, scrollBarBackgroundHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SPRITE_ARROW, recipeX + (18 * 3) + 15, recipeY - 18 - 7, 60, 16);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SPRITE_RECIPE_BACKGROUND, recipeBackgroundX, recipeBackgroundY, recipeBackgroundWidth, recipeBackgroundHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SPRITE_SCROLLER_BACKGROUND, scrollBarX, scrollBarY, scrollBarBackgroundWidth, scrollBarBackgroundHeight);
 
-        renderButtons(graphics, mouseX, mouseY, false);
+        renderButtons(graphics, false);
 
         var k = (int) (57F * scrollOffs);
         var scrollerSprite = isScrollBarActive() ? SPRITE_SCROLLER : SPRITE_SCROLLER_DISABLED;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, scrollerSprite, scrollBarX + 1, scrollBarY + 1 + k, scrollBarWidth, scrollBarHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, scrollerSprite, scrollBarX + 1, scrollBarY + 1 + k, scrollBarWidth, scrollBarHeight);
 
-        renderButtons(graphics, mouseX, mouseY, true);
+        renderButtons(graphics, true);
+
+        extractTooltip(graphics);
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractTooltip(guiGraphics, mouseX, mouseY);
+    private void extractTooltip(GuiGraphicsExtractor guiGraphics) {
+        var hoveredSlot = getRawHoveredSlot();
 
         if (menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem())
             return;
@@ -93,6 +94,8 @@ public final class FurnitureStationScreen extends AbstractContainerScreen<Furnit
             var maxSlots = recipeColumns * recipeRows;
             var lastIndex = startIndex + maxSlots;
             var recipes = menu.recipes();
+            var mouseX = guiGraphics.mouseX();
+            var mouseY = guiGraphics.mouseY();
 
             for (var index = startIndex; index < lastIndex && index < recipes.size(); index++) {
                 var slotIndex = index - startIndex;
@@ -128,7 +131,7 @@ public final class FurnitureStationScreen extends AbstractContainerScreen<Furnit
                     if (!menu.clickMenuButton(minecraft.player, index))
                         continue;
 
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1F));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1F, .25F));
                     minecraft.gameMode.handleInventoryButtonClick(menu.containerId, index);
                     return true;
                 }
@@ -196,19 +199,21 @@ public final class FurnitureStationScreen extends AbstractContainerScreen<Furnit
     private void renderWindow(GuiGraphicsExtractor graphics) {
         graphics.pose().pushMatrix();
         graphics.pose().translate(leftPos, topPos);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SimpleMenuScreen.WINDOW_SPRITE, 0, 0, imageWidth, imageHeight + 1);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SimpleMenuScreen.WINDOW_SPRITE, 0, 0, imageWidth, imageHeight + 1);
 
         for(var slot : menu.slots) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SimpleMenuScreen.SLOT_SPRITE, slot.x - 1, slot.y - 1, AbstractContainerMenu.SLOT_SIZE, AbstractContainerMenu.SLOT_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SimpleMenuScreen.SLOT_SPRITE, slot.x - 1, slot.y - 1, AbstractContainerMenu.SLOT_SIZE, AbstractContainerMenu.SLOT_SIZE);
         }
 
         graphics.pose().popMatrix();
     }
 
-    private void renderButtons(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean drawItem) {
+    private void renderButtons(GuiGraphicsExtractor graphics, boolean drawItem) {
         var maxSlots = recipeColumns * recipeRows;
         var lastIndex = startIndex + maxSlots;
         var recipes = menu.recipes();
+        var mouseX = graphics.mouseX();
+        var mouseY = graphics.mouseY();
 
         for (var index = startIndex; index < lastIndex && index < recipes.size(); index++) {
             var slotIndex = index - startIndex;
@@ -225,7 +230,7 @@ public final class FurnitureStationScreen extends AbstractContainerScreen<Furnit
                 else if (mouseX >= slotX && mouseY >= slotY && mouseX < slotX + AbstractContainerMenu.SLOT_SIZE && mouseY < slotY + AbstractContainerMenu.SLOT_SIZE)
                     slotSprite = SPRITE_RECIPE_HIGHLIGHTED;
 
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, slotSprite, slotX, slotY, AbstractContainerMenu.SLOT_SIZE, AbstractContainerMenu.SLOT_SIZE);
+                graphics.blitSprite(GuiPipeline.TEXTURED, slotSprite, slotX, slotY, AbstractContainerMenu.SLOT_SIZE, AbstractContainerMenu.SLOT_SIZE);
             }
         }
     }

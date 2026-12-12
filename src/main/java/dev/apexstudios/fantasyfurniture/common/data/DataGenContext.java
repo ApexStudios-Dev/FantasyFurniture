@@ -19,8 +19,6 @@ import dev.apexstudios.fantasyfurniture.common.block.property.ShelfConnection;
 import dev.apexstudios.fantasyfurniture.common.block.property.SofaConnection;
 import dev.apexstudios.fantasyfurniture.common.util.FurnitureUtil;
 import dev.apexstudios.registree.api.Registree;
-import java.util.List;
-import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -32,11 +30,11 @@ import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.tags.BlockItemTagId;
@@ -53,6 +51,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
+import net.neoforged.neoforge.data.event.GlobalDatapackRegistryGatherer;
 import org.apache.commons.lang3.function.TriConsumer;
 import org.jspecify.annotations.Nullable;
 
@@ -172,69 +172,68 @@ public final class DataGenContext {
     private void registerEvents(IEventBus modBus, @Nullable Pair<String, String> packInfo) {
         modBus.addListener(GatherDataEvent.Client.class, event -> gatherPack(event, packInfo));
         modBus.addListener(GatherDataEvent.Server.class, event -> gatherPack(event, packInfo));
+
+        modBus.addListener(GatherDataRegistryEntriesEvent.class, event -> {
+            if(packInfo == null) {
+                gatherRegistryEntries(event);
+            }
+        });
     }
 
-    private void gatherPack(GatherDataEvent event, @Nullable Pair<String, String> packInfo) {
-        // TODO: Validate sub packs dont throw duplicate provider issues
-        // var pack = packInfo == null ? event.getDefaultPackGenerator() : event.getPackGenerator(event.getGenerator().getPackOutput());
-        var pack = packInfo == null ? event.getDefaultPackGenerator() : event.getPackGenerator(event.getGenerator().getPackOutput(packInfo.getSecond()));
+    private void gatherRegistryEntries(GlobalDatapackRegistryGatherer gatherer) {
+        gatherer.gatherFor(Identifier.DEFAULT_NAMESPACE, registree.namespace())
+                .lootTable(new LootTableProvider.SubProviderEntry(context -> new BlockLootProvider(context) {
+                    @Override
+                    protected void generate() {
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.PLANKS, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BRICKS, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.WOOL, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CARPET, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DRESSER, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.STOOL, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CUSHION, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.LOCKBOX, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DRAWER, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CHAIR, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BOOKSHELF, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BED_SINGLE, block -> add(block, $ -> createSinglePropConditionTable($, BedBlock.PART, BedPart.HEAD)));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BED_DOUBLE, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DOOR_SINGLE, block -> add(block, this::createDoorTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DOOR_DOUBLE, block -> add(block, this::createDoorTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DESK_LEFT, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DESK_RIGHT, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.PAINTING_WIDE, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.PAINTING_SMALL, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.OVEN, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CHEST, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.FLOOR_LIGHT, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CHANDELIER, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.SHELF, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.SOFA, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.COUNTER, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.WALL_LIGHT, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BENCH, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.WARDROBE, block -> add(block, this::createNameableBlockEntityTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.TABLE, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.STAIRS, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.SLAB, block -> add(block, this::createSlabItemTable));
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.FENCE, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.FENCE_GATE, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.TRAPDOOR, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.PRESSURE_PLATE, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BUTTON, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.HANGING_SIGN, this::dropSelf);
+                        block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.SIGN, this::dropSelf);
 
-        pack.createReloadableRegistryObjects(new RegistrySetBuilder()
-                .add(Registries.LOOT_TABLE, new LootTableProvider(Set.of(), List.of(new LootTableProvider.SubProviderEntry(
-                        output -> new BlockLootProvider(output) {
-                            @Override
-                            protected void generate() {
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.PLANKS, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BRICKS, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.WOOL, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CARPET, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DRESSER, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.STOOL, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CUSHION, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.LOCKBOX, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DRAWER, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CHAIR, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BOOKSHELF, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BED_SINGLE, block -> add(block, $ -> createSinglePropConditionTable($, BedBlock.PART, BedPart.HEAD)));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BED_DOUBLE, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DOOR_SINGLE, block -> add(block, this::createDoorTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DOOR_DOUBLE, block -> add(block, this::createDoorTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DESK_LEFT, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.DESK_RIGHT, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.PAINTING_WIDE, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.PAINTING_SMALL, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.OVEN, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CHEST, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.FLOOR_LIGHT, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.CHANDELIER, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.SHELF, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.SOFA, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.COUNTER, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.WALL_LIGHT, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BENCH, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.WARDROBE, block -> add(block, this::createNameableBlockEntityTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.TABLE, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.STAIRS, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.SLAB, block -> add(block, this::createSlabItemTable));
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.FENCE, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.FENCE_GATE, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.TRAPDOOR, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.PRESSURE_PLATE, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.BUTTON, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.HANGING_SIGN, this::dropSelf);
-                                block(DataGenType.LOOT_TABLE, FurnitureUtil.Names.SIGN, this::dropSelf);
+                        extraBlockLoot.accept(this, DataGenContext.this);
+                    }
 
-                                extraBlockLoot.accept(this, DataGenContext.this);
-                            }
-
-                            @Override
-                            public Iterable<Block> getKnownBlocks() {
-                                return registree.listElements(Registries.BLOCK).map(Holder::value).toList();
-                            }
-                        },
-                        LootContextParamSets.BLOCK
-                ))))
-                .add(RecipeProvider.asBootstrap((recipeContext, advancementContext) -> new RecipeProvider(recipeContext, advancementContext) {
+                    @Override
+                    public Iterable<Block> getKnownBlocks() {
+                        return registree.listElements(Registries.BLOCK).map(Holder::value).toList();
+                    }
+                }, LootContextParamSets.BLOCK))
+                .recipe((recipeContext, advancementContext) -> new RecipeProvider(recipeContext, advancementContext) {
                     @Override
                     protected void buildRecipes() {
                         block(DataGenType.RECIPE, FurnitureUtil.Names.PLANKS, block -> FurnitureRecipes.conversionRecipe(this, DataGenContext.this, ItemTags.PLANKS, FantasyFurniture.FURNITURE_PLANKS, "has_" + FurnitureUtil.Names.PLANKS, block));
@@ -279,10 +278,13 @@ public final class DataGenContext {
 
                         extraRecipes.accept(this, DataGenContext.this);
                     }
-                }))
-        );
+                });
+    }
 
-        pack.createProvider(output -> new LanguageProvider(output, registree.namespace(), "en_us") {
+    private void gatherPack(GatherDataEvent event, @Nullable Pair<String, String> packInfo) {
+        var pack = packInfo == null ? event : event.subpack(packInfo.getSecond(), this::gatherRegistryEntries);
+
+        pack.addProvider(output -> new LanguageProvider(output, "en_us") {
             @Override
             protected void addTranslations() {
                 FurnitureUtil.Names.creativeModeTab(registree, key -> addKey(key, "itemGroup", "Fantasy's Furniture - " + englishName));
@@ -333,7 +335,7 @@ public final class DataGenContext {
             }
         });
 
-        pack.createProvider(output -> new ModelProvider(output, registree.namespace()) {
+        pack.addProvider(output -> new ModelProvider(output) {
             @Override
             protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
                 block(DataGenType.MODEL, FurnitureUtil.Names.PLANKS, blockModels::createTrivialCube);
@@ -460,11 +462,11 @@ public final class DataGenContext {
             }
         });
 
-        var blockTags = pack.createProvider((output, registries) -> new BlockTagsProvider(output, registries, registree.namespace()) {
+        pack.addProvider((output, registries) -> new BlockTagsProvider(output, registries) {
             @Override
             protected void addTags(HolderLookup.Provider registries) {
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.PLANKS, block -> FurnitureBlockTags.tag(this, block, mineableTag, BlockTags.PLANKS));
-                block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.BRICKS, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.STONES));
+                block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.BRICKS, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.BlockItems.STONES));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.WOOL, block -> FurnitureBlockTags.tag(this, block, BlockTags.WOOL));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.CARPET, block -> FurnitureBlockTags.tag(this, block, BlockTags.WOOL_CARPETS));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.DRESSER, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
@@ -480,7 +482,7 @@ public final class DataGenContext {
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.DESK_RIGHT, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.PAINTING_WIDE, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.PAINTING_SMALL, block -> FurnitureBlockTags.tag(this, block, mineableTag));
-                block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.OVEN, block -> FurnitureBlockTags.tag(this, block, BlockTags.MINEABLE_WITH_PICKAXE, Tags.Blocks.PLAYER_WORKSTATIONS_FURNACES));
+                block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.OVEN, block -> FurnitureBlockTags.tag(this, block, BlockTags.MINEABLE_WITH_PICKAXE, Tags.BlockItems.PLAYER_WORKSTATIONS_FURNACES));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.CHEST, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.FLOOR_LIGHT, block -> FurnitureBlockTags.tag(this, block, mineableTag, Tags.Blocks.RELOCATION_NOT_SUPPORTED));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.CHANDELIER, block -> FurnitureBlockTags.tag(this, block, mineableTag));
@@ -503,13 +505,13 @@ public final class DataGenContext {
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.SIGN, block -> FurnitureBlockTags.tag(this, block, mineableTag, BlockTags.STANDING_SIGNS));
                 block(DataGenType.BLOCK_TAG, FurnitureUtil.Names.WALL_SIGN, block -> FurnitureBlockTags.tag(this, block, mineableTag, BlockTags.WALL_SIGNS));
 
-                Dyeable.dyeableBlocks(registree).forEach(item -> tag(Tags.Blocks.DYEABLE_REDYEABLE_SIMPLE).add(item.builtInRegistryHolder().key()));
+                Dyeable.dyeableBlocks(registree).forEach(item -> tag(Tags.BlockItems.DYEABLE_REDYEABLE_SIMPLE.block()).add(item.builtInRegistryHolder().key()));
 
                 extraBlockTags.accept(this, DataGenContext.this);
             }
         });
 
-        pack.createProvider((output, registries) -> new ItemTagsProvider(output, registries, blockTags.contentsGetter(), registree.namespace()) {
+        pack.addProvider((output, registries) -> new ItemTagsProvider(output, registries) {
             @Override
             protected void addTags(HolderLookup.Provider registries) {
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.PLANKS, item -> FurnitureItemTags.tag(this, item, FantasyFurniture.FURNITURE_PLANKS));
@@ -520,7 +522,7 @@ public final class DataGenContext {
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.BED_DOUBLE, item -> FurnitureItemTags.tag(this, item, ItemTags.BEDS));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.DOOR_SINGLE, item -> FurnitureItemTags.tag(this, item, doorTag));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.DOOR_DOUBLE, item -> FurnitureItemTags.tag(this, item, doorTag));
-                item(DataGenType.ITEM_TAG, FurnitureUtil.Names.OVEN, item -> FurnitureItemTags.tag(this, item, Tags.Items.PLAYER_WORKSTATIONS_FURNACES));
+                item(DataGenType.ITEM_TAG, FurnitureUtil.Names.OVEN, item -> FurnitureItemTags.tag(this, item, Tags.BlockItems.PLAYER_WORKSTATIONS_FURNACES));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.STAIRS, item -> FurnitureItemTags.tag(this, item, stairsTag));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.SLAB, item -> FurnitureItemTags.tag(this, item, slabTag));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.FENCE, item -> FurnitureItemTags.tag(this, item, fenceTag));
@@ -531,13 +533,13 @@ public final class DataGenContext {
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.WALL_HANGING_SIGN, item -> FurnitureItemTags.tag(this, item, ItemTags.HANGING_SIGNS));
                 item(DataGenType.ITEM_TAG, FurnitureUtil.Names.SIGN, item -> FurnitureItemTags.tag(this, item, ItemTags.SIGNS));
 
-                Dyeable.dyeableItems(registree).forEach(item -> tag(Tags.Items.DYEABLE_REDYEABLE_SIMPLE).add(item.builtInRegistryHolder().key()));
+                Dyeable.dyeableItems(registree).forEach(item -> tag(Tags.BlockItems.DYEABLE_REDYEABLE_SIMPLE.item()).add(item.builtInRegistryHolder().key()));
 
                 extraItemTags.accept(this, DataGenContext.this);
             }
         });
 
-        pack.createProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal(englishName + " Furniture Set resources"), PackType.SERVER_DATA));
+        pack.addProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal(englishName + " Furniture Set resources"), PackType.SERVER_DATA));
 
         extraData.accept(event, this);
     }
@@ -567,8 +569,8 @@ public final class DataGenContext {
                 .buttonTag(BlockItemTags.STONE_BUTTONS)
                 .pressurePlateTag(BlockTags.PRESSURE_PLATES, null)
                 .trapdoorTag(BlockItemTags.TRAPDOORS)
-                .fenceTag(new BlockItemTagId(Tags.Blocks.FENCES, Tags.Items.FENCES))
-                .fenceGateTag(new BlockItemTagId(Tags.Blocks.FENCE_GATES, Tags.Items.FENCE_GATES))
+                .fenceTag(Tags.BlockItems.FENCES)
+                .fenceGateTag(Tags.BlockItems.FENCE_GATES)
                 .slabTag(BlockItemTags.SLABS);
     }
 
@@ -587,8 +589,8 @@ public final class DataGenContext {
         private @Nullable BlockItemTagId buttonTag = BlockItemTags.WOODEN_BUTTONS;
         private @Nullable BlockItemTagId pressurePlateTag = BlockItemTags.WOODEN_PRESSURE_PLATES;
         private @Nullable BlockItemTagId trapdoorTag = BlockItemTags.WOODEN_TRAPDOORS;
-        private @Nullable BlockItemTagId fenceTag = new BlockItemTagId(Tags.Blocks.FENCES_WOODEN, Tags.Items.FENCES_WOODEN);
-        private @Nullable BlockItemTagId fenceGateTag = new BlockItemTagId(Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN);
+        private @Nullable BlockItemTagId fenceTag = Tags.BlockItems.FENCES_WOODEN;
+        private @Nullable BlockItemTagId fenceGateTag = Tags.BlockItems.FENCE_GATES_WOODEN;
         private @Nullable BlockItemTagId slabTag = BlockItemTags.WOODEN_SLABS;
         private BiConsumer<GatherDataEvent, DataGenContext> extraData = (event, context) -> { };
         private TriConsumer<BlockModelGenerators, ItemModelGenerators, DataGenContext> extraModels = (blockModels, itemModels, context) -> { };
