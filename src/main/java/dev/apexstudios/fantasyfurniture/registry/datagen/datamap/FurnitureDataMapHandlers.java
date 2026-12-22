@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.Flammable;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public final class FurnitureDataMapHandlers {
     private static final Map<FurnitureKey<?>, List<FurnitureDataMapHandler<?>>> HANDLERS = new ConcurrentHashMap<>();

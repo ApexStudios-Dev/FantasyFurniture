@@ -11,7 +11,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public final class FurnitureModelHandlers {
     private static final Map<FurnitureKey<?>, FurnitureBlockModelHandler<?>> HANDLERS = new ConcurrentHashMap<>();

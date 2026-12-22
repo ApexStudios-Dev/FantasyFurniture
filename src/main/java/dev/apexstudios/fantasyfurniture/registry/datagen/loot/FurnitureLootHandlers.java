@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public final class FurnitureLootHandlers {
     private static final Map<FurnitureKey<?>, FurnitureBlockLootHandler<?>> HANDLERS = new ConcurrentHashMap<>();
