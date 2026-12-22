@@ -12,7 +12,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 public final class VenthyrFurnitureSetDataEntryPoint {
     public VenthyrFurnitureSetDataEntryPoint(IEventBus modBus) {
         modBus.addListener(GatherDataEvent.Client.class, event -> {
-            event.createProvider(output -> PackMetadataGenerator.forFeaturePack(output, Component.literal("Venthyr Furniture Set resources")));
+            event.addProvider(output -> PackMetadataGenerator.forFeaturePack(output, Component.literal("Venthyr Furniture Set resources")));
         });
     }
 }

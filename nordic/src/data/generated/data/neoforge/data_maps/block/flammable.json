@@ -1,0 +1,100 @@
+{
+  "values": {
+    "fantasyfurniture_nordic:bed_double": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:bed_single": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:bench": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:bookshelf": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:carpet": {
+      "burn_odds": 20,
+      "ignite_odds": 60
+    },
+    "fantasyfurniture_nordic:chair": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:chest": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:counter": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:cushion": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:desk": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:drawer": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:dresser": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:fence": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:lockbox": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:planks": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:shelf": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:slab": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:sofa": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:stairs": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:stool": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:table": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:wardrobe": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_nordic:wool": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    }
+  }
+}

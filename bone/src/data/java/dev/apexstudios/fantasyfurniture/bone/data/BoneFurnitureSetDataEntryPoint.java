@@ -12,7 +12,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 public final class BoneFurnitureSetDataEntryPoint {
     public BoneFurnitureSetDataEntryPoint(IEventBus modBus) {
         modBus.addListener(GatherDataEvent.Client.class, event -> {
-            event.createProvider(output -> PackMetadataGenerator.forFeaturePack(output, Component.literal("Bone Furniture Set resources")));
+            event.addProvider(output -> PackMetadataGenerator.forFeaturePack(output, Component.literal("Bone Furniture Set resources")));
         });
     }
 }
