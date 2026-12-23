@@ -21,6 +21,6 @@ public class FurnitureDataMapProvider extends DataMapProvider {
     }
 
     protected final void gatherFurniture(HolderLookup.Provider registries) {
-        FurnitureDataMapHandlers.generate(this, registries, config);
+        config.generateDataMaps(new FurnitureDataMapProviderContext(this, registries));
     }
 }

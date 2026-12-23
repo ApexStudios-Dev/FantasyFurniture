@@ -22,6 +22,6 @@ public class FurnitureModelProvider extends ModelProvider {
     }
 
     protected final void registerFurnitureModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        FurnitureModelHandlers.generate(blockModels, itemModels, config);
+        config.generateModels(new ModelProviderContext(blockModels, itemModels));
     }
 }

@@ -52,7 +52,7 @@ public class FurnitureBlockLootProvider extends BlockLootProvider {
     }
 
     protected final void generateFurniture() {
-        FurnitureLootHandlers.generate(this, config);
+        config.generateLooTables(this);
     }
 
     // @formatter:off

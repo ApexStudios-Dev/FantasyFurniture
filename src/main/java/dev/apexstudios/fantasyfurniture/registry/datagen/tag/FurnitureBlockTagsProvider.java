@@ -25,7 +25,6 @@ public class FurnitureBlockTagsProvider extends TagsProvider<Block> {
 
     protected final void addFurnitureTags(HolderLookup.Provider registries) {
         new FurnitureBlockItemTagsProvider(tagId -> BlockItemTagsProvider.wrapForBlocks(tag(tagId.block())), config).run();
-        config.set().forEach(blocks -> blocks.forEach(entry -> tag(config.mineableTag()).add(entry.blockId())));
-        FurnitureTagHandlers.BLOCK.generate(this, registries, config);
+        config.generateBlockTags(new FurnitureTagProviderContext<>(this, registries));
     }
 }

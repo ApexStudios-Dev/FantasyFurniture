@@ -16,6 +16,6 @@ final class FurnitureBlockItemTagsProvider extends BlockItemTagsProvider {
 
     @Override
     protected void run() {
-        FurnitureTagHandlers.generateBlockItems(config, this::tag);
+        config.generateBlockItemTags(new FurnitureBlockItemTagProviderContext(this::tag));
     }
 }
