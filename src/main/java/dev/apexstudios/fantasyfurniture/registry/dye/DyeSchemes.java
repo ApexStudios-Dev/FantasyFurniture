@@ -1,13 +1,12 @@
 package dev.apexstudios.fantasyfurniture.registry.dye;
 
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKey;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureRegistrationContext;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureType;
 import dev.apexstudios.registree.api.Registree;
-import java.util.Optional;
 import java.util.function.Function;
-import java.util.function.Supplier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -22,7 +21,7 @@ import net.minecraft.world.level.material.MapColor;
 public interface DyeSchemes {
     DyeScheme PER_BLOCK = new DyeScheme() {
         @Override
-        public <TBlock extends Block> DyeableFurniture<TBlock> register(
+        public <TBlock extends Block & IFurnitureBlock> DyeableFurniture<TBlock> register(
                 Registree registree,
                 FurnitureRegistrationContext context,
                 FurnitureKey<TBlock> key,
@@ -36,7 +35,7 @@ public interface DyeSchemes {
 
     DyeScheme PER_BLOCK_UNCOLORED = new DyeScheme() {
         @Override
-        public <TBlock extends Block> DyeableFurniture<TBlock> register(
+        public <TBlock extends Block & IFurnitureBlock> DyeableFurniture<TBlock> register(
                 Registree registree,
                 FurnitureRegistrationContext context,
                 FurnitureKey<TBlock> key,
@@ -54,7 +53,7 @@ public interface DyeSchemes {
     static DyeScheme blockState(EnumProperty<DyeColor> property) {
         return new DyeScheme() {
             @Override
-            public <TBlock extends Block> DyeableFurniture<TBlock> register(
+            public <TBlock extends Block & IFurnitureBlock> DyeableFurniture<TBlock> register(
                     Registree registree,
                     FurnitureRegistrationContext context,
                     FurnitureKey<TBlock> key,
@@ -76,7 +75,7 @@ public interface DyeSchemes {
     ) {
         return new DyeScheme() {
             @Override
-            public <TBlock extends Block> DyeableFurniture<TBlock> register(
+            public <TBlock extends Block & IFurnitureBlock> DyeableFurniture<TBlock> register(
                     Registree registree,
                     FurnitureRegistrationContext context,
                     FurnitureKey<TBlock> key,
@@ -91,7 +90,7 @@ public interface DyeSchemes {
         };
     }
 
-    static <TBlock extends Block> ColorCollection<FurnitureEntry<TBlock>> registerBlocks(
+    static <TBlock extends Block & IFurnitureBlock> ColorCollection<FurnitureEntry<TBlock>> registerBlocks(
             Registree registree,
             FurnitureRegistrationContext context,
             FurnitureKey<TBlock> key,
@@ -112,25 +111,15 @@ public interface DyeSchemes {
             FurnitureRegistrationContext delegate,
             String colorPrefix
     ) {
-        return new FurnitureRegistrationContext() {
+        return new FurnitureRegistrationContext.Delegate() {
             @Override
-            public String identifier() {
-                return delegate.identifier();
+            public FurnitureRegistrationContext delegate() {
+                return delegate;
             }
 
             @Override
             public String resolveName(String suffix) {
-                return delegate.resolveName(colorPrefix + '_' + suffix);
-            }
-
-            @Override
-            public <TBlock extends Block> Optional<FurnitureEntry<TBlock>> get(FurnitureKey<TBlock> key) {
-                return delegate.get(key);
-            }
-
-            @Override
-            public void registerAuxiliary(FurnitureKey<?> key, Supplier<? extends Block> additional) {
-                delegate.registerAuxiliary(key, additional);
+                return Delegate.super.resolveName(colorPrefix + '_' + suffix);
             }
         };
     }

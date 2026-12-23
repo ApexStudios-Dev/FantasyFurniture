@@ -1,5 +1,6 @@
 package dev.apexstudios.fantasyfurniture.registry.datagen.tag;
 
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKey;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKeys;
@@ -37,7 +38,7 @@ public final class FurnitureTagHandlers {
         Collections.addAll(blockItemTags, tags);
     }
 
-    public static <TBlock extends Block> void registerBlockItemTagHandler(FurnitureKey<TBlock> key, FurnitureBlockItemTagHandler<TBlock> handler) {
+    public static <TBlock extends Block & IFurnitureBlock> void registerBlockItemTagHandler(FurnitureKey<TBlock> key, FurnitureBlockItemTagHandler<TBlock> handler) {
         BLOCK_ITEM_HANDLER.put(key, handler);
     }
 
@@ -48,7 +49,7 @@ public final class FurnitureTagHandlers {
         config.set().forEachWithColor((color, entry) -> generateBlockItems(color, entry, tagGetter));
     }
 
-    private static <TBlock extends Block> void generateBlockItems(
+    private static <TBlock extends Block & IFurnitureBlock> void generateBlockItems(
             @Nullable DyeColor color,
             FurnitureEntry<TBlock> entry,
             Function<BlockItemTagId, BlockItemTagsProvider.CombinedAppender> tagGetter
@@ -107,12 +108,12 @@ public final class FurnitureTagHandlers {
             this.keyGetter = keyGetter;
         }
 
-        public <TBlock extends Block> void registerTags(FurnitureKey<TBlock> key, TagKey<TRegistry>... tags) {
+        public <TBlock extends Block & IFurnitureBlock> void registerTags(FurnitureKey<TBlock> key, TagKey<TRegistry>... tags) {
             var tagList = this.tags.computeIfAbsent(key, _ -> new LinkedList<>());
             Collections.addAll(tagList, tags);
         }
 
-        public <TBlock extends Block> void registerCustom(FurnitureKey<TBlock> key, FurnitureTagHandler<TRegistry, TBlock> handler) {
+        public <TBlock extends Block & IFurnitureBlock> void registerCustom(FurnitureKey<TBlock> key, FurnitureTagHandler<TRegistry, TBlock> handler) {
             handlers.put(key, handler);
         }
 
@@ -130,7 +131,7 @@ public final class FurnitureTagHandlers {
         }
 
         @SuppressWarnings("unchecked")
-        private <TBlock extends Block> void generate(
+        private <TBlock extends Block & IFurnitureBlock> void generate(
                 TagsProvider<TRegistry> provider,
                 HolderLookup.Provider registries,
                 @Nullable DyeColor color,

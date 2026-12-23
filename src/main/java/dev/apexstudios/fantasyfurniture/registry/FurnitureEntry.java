@@ -1,20 +1,21 @@
 package dev.apexstudios.fantasyfurniture.registry;
 
+import dev.apexstudios.fantasyfurniture.block.CeilingHangingSignFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.StandingSignFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.WallHangingSignFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.WallSignFurnitureBlock;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.SignBlock;
-import net.minecraft.world.level.block.StandingSignBlock;
-import net.minecraft.world.level.block.WallHangingSignBlock;
-import net.minecraft.world.level.block.WallSignBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
-public interface FurnitureEntry<TBlock extends Block> {
+public interface FurnitureEntry<TBlock extends Block & IFurnitureBlock> {
     FurnitureKey<TBlock> key();
 
     BlockItemId blockItemId();
@@ -31,7 +32,7 @@ public interface FurnitureEntry<TBlock extends Block> {
         return blockItemId().item();
     }
 
-    interface Sign<TBlock extends SignBlock, TWall extends SignBlock> extends FurnitureEntry<TBlock> {
+    interface Sign<TBlock extends SignBlock & IFurnitureBlock, TWall extends SignBlock & IFurnitureBlock> extends FurnitureEntry<TBlock> {
         DeferredBlock<TWall> wallBlock();
 
         default ResourceKey<Block> wallBlockId() {
@@ -39,7 +40,7 @@ public interface FurnitureEntry<TBlock extends Block> {
         }
     }
 
-    record Simple<TBlock extends Block>(
+    record Simple<TBlock extends Block & IFurnitureBlock>(
             FurnitureKey<TBlock> key,
             BlockItemId blockItemId,
             DeferredBlock<TBlock> block,
@@ -51,25 +52,25 @@ public interface FurnitureEntry<TBlock extends Block> {
     }
 
     record StandingSign(
-            FurnitureKey<StandingSignBlock> key,
+            FurnitureKey<StandingSignFurnitureBlock> key,
             BlockItemId blockItemId,
-            DeferredBlock<StandingSignBlock> block,
-            DeferredBlock<WallSignBlock> wallBlock,
+            DeferredBlock<StandingSignFurnitureBlock> block,
+            DeferredBlock<WallSignFurnitureBlock> wallBlock,
             DeferredItem<StandingAndWallBlockItem> item
-    ) implements Sign<StandingSignBlock, WallSignBlock> {
-        public StandingSign(FurnitureKey<StandingSignBlock> key, DeferredBlock<StandingSignBlock> block, DeferredBlock<WallSignBlock> wallBlock, DeferredItem<StandingAndWallBlockItem> item) {
+    ) implements Sign<StandingSignFurnitureBlock, WallSignFurnitureBlock> {
+        public StandingSign(FurnitureKey<StandingSignFurnitureBlock> key, DeferredBlock<StandingSignFurnitureBlock> block, DeferredBlock<WallSignFurnitureBlock> wallBlock, DeferredItem<StandingAndWallBlockItem> item) {
             this(key, new BlockItemId(block.key(), item.key()), block, wallBlock, item);
         }
     }
 
     record HangingSign(
-            FurnitureKey<CeilingHangingSignBlock> key,
+            FurnitureKey<CeilingHangingSignFurnitureBlock> key,
             BlockItemId blockItemId,
-            DeferredBlock<CeilingHangingSignBlock> block,
-            DeferredBlock<WallHangingSignBlock> wallBlock,
+            DeferredBlock<CeilingHangingSignFurnitureBlock> block,
+            DeferredBlock<WallHangingSignFurnitureBlock> wallBlock,
             DeferredItem<HangingSignItem> item
-    ) implements Sign<CeilingHangingSignBlock, WallHangingSignBlock> {
-        public HangingSign(FurnitureKey<CeilingHangingSignBlock> key, DeferredBlock<CeilingHangingSignBlock> block, DeferredBlock<WallHangingSignBlock> wallBlock, DeferredItem<HangingSignItem> item) {
+    ) implements Sign<CeilingHangingSignFurnitureBlock, WallHangingSignFurnitureBlock> {
+        public HangingSign(FurnitureKey<CeilingHangingSignFurnitureBlock> key, DeferredBlock<CeilingHangingSignFurnitureBlock> block, DeferredBlock<WallHangingSignFurnitureBlock> wallBlock, DeferredItem<HangingSignItem> item) {
             this(key, new BlockItemId(block.key(), item.key()), block, wallBlock, item);
         }
     }

@@ -1,5 +1,6 @@
 package dev.apexstudios.fantasyfurniture.registry.datagen.loot;
 
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKey;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKeys;
@@ -17,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 public final class FurnitureLootHandlers {
     private static final Map<FurnitureKey<?>, FurnitureBlockLootHandler<?>> HANDLERS = new ConcurrentHashMap<>();
 
-    public static <TBlock extends Block> void register(
+    public static <TBlock extends Block & IFurnitureBlock> void register(
             FurnitureKey<TBlock> key,
             FurnitureBlockLootHandler<TBlock> handler
     ) {
@@ -36,7 +37,7 @@ public final class FurnitureLootHandlers {
     }
 
     @SuppressWarnings("unchecked")
-    private static <TBlock extends Block> void generate(
+    private static <TBlock extends Block & IFurnitureBlock> void generate(
             FurnitureBlockLootProvider provider,
             @Nullable DyeColor color,
             FurnitureEntry<TBlock> entry

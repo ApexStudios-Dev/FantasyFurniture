@@ -1,9 +1,9 @@
 package dev.apexstudios.fantasyfurniture.registry.dye;
 
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Group;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-public record PerBlockDyeable<TBlock extends Block>(
+public record PerBlockDyeable<TBlock extends Block & IFurnitureBlock>(
         @Nullable FurnitureEntry<TBlock> uncoloredEntry,
         ColorCollection<FurnitureEntry<TBlock>> colored
 ) implements DyeableFurniture<TBlock> {

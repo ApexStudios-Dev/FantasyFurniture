@@ -1,5 +1,6 @@
 package dev.apexstudios.fantasyfurniture.registry.dye;
 
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import java.util.Optional;
 import java.util.function.BiConsumer;
@@ -9,10 +10,11 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.Property;
 import org.jspecify.annotations.Nullable;
 
-public record BlockStateUncoloredDyeable<TBlock extends Block, TValue extends Comparable<TValue>>(
+public record BlockStateUncoloredDyeable<TBlock extends Block & IFurnitureBlock, TValue extends Comparable<TValue>>(
         FurnitureEntry<TBlock> entry,
         Property<TValue> property,
         TValue uncoloredValue,
@@ -29,11 +31,16 @@ public record BlockStateUncoloredDyeable<TBlock extends Block, TValue extends Co
     }
 
     @Override
-    public BlockState nextBlockState(BlockState currentBlockState, ItemStack heldItemStack) {
+    public BlockState undyedBlockState(BlockState currentBlockState) {
+        return currentBlockState.setValue(property, uncoloredValue);
+    }
+
+    @Override
+    public BlockState dyedBlockState(BlockState currentBlockState, ItemStack heldItemStack) {
         var targetColor = DyeColor.getColor(heldItemStack);
 
         if(targetColor == null) {
-            return currentBlockState;
+            return undyedBlockState(currentBlockState);
         }
 
         return currentBlockState.setValue(property, colorMapper.apply(targetColor));
@@ -42,6 +49,16 @@ public record BlockStateUncoloredDyeable<TBlock extends Block, TValue extends Co
     @Override
     public boolean shouldKeepBlockEntity(BlockState oldBlockState) {
         return oldBlockState.is(entry.block());
+    }
+
+    @Override
+    public void registerBlockProperty(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(property);
+    }
+
+    @Override
+    public BlockState withDefaultProperty(BlockState defaultBlockState) {
+        return defaultBlockState.setValue(property, uncoloredValue);
     }
 
     @Override

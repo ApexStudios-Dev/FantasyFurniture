@@ -1,6 +1,7 @@
 package dev.apexstudios.fantasyfurniture.registry;
 
 import com.mojang.datafixers.util.Either;
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.dye.DyeScheme;
 import dev.apexstudios.fantasyfurniture.registry.dye.DyeableFurniture;
 import dev.apexstudios.fantasyfurniture.util.GenericGroup;
@@ -14,6 +15,7 @@ import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -171,7 +173,7 @@ public final class FurnitureSet implements Group<FurnitureBlockCollection> {
             return this;
         }
 
-        public <TBlock extends Block> Builder withSpec(
+        public <TBlock extends Block & IFurnitureBlock> Builder withSpec(
                 FurnitureKey<TBlock> key,
                 FurnitureType<TBlock> type,
                 Function<BlockBehaviour.Properties, BlockBehaviour.Properties> blockProperties,
@@ -181,7 +183,7 @@ public final class FurnitureSet implements Group<FurnitureBlockCollection> {
             return this;
         }
 
-        public <TBlock extends Block> Builder withSpec(
+        public <TBlock extends Block & IFurnitureBlock> Builder withSpec(
                 FurnitureKey<TBlock> key,
                 FurnitureType<TBlock> type,
                 Function<BlockBehaviour.Properties, BlockBehaviour.Properties> blockProperties
@@ -189,7 +191,7 @@ public final class FurnitureSet implements Group<FurnitureBlockCollection> {
             return withSpec(key, type, blockProperties, Function.identity());
         }
 
-        public <TBlock extends Block> Builder withSpec(FurnitureKey<TBlock> key, FurnitureType<TBlock> type) {
+        public <TBlock extends Block & IFurnitureBlock> Builder withSpec(FurnitureKey<TBlock> key, FurnitureType<TBlock> type) {
             return withSpec(key, type, Function.identity());
         }
 
@@ -236,6 +238,8 @@ public final class FurnitureSet implements Group<FurnitureBlockCollection> {
             var entries = new LinkedHashMap<FurnitureKey<?>, Either<? extends FurnitureEntry<?>, ? extends DyeableFurniture<?>>>();
 
             var context = new FurnitureRegistrationContext() {
+                private @Nullable FurnitureBlockCollection blocks = null;
+
                 @Override
                 public String identifier() {
                     return identifier;
@@ -248,7 +252,7 @@ public final class FurnitureSet implements Group<FurnitureBlockCollection> {
 
                 @SuppressWarnings("unchecked")
                 @Override
-                public <TBlock extends Block> Optional<FurnitureEntry<TBlock>> get(FurnitureKey<TBlock> key) {
+                public <TBlock extends Block & IFurnitureBlock> Optional<FurnitureEntry<TBlock>> get(FurnitureKey<TBlock> key) {
                     var entry = (Either<FurnitureEntry<TBlock>, DyeableFurniture<TBlock>>) entries.get(key);
 
                     if(entry == null) {
@@ -261,6 +265,11 @@ public final class FurnitureSet implements Group<FurnitureBlockCollection> {
                 @Override
                 public void registerAuxiliary(FurnitureKey<?> key, Supplier<? extends Block> additional) {
                     FurnitureBlockAttachments.attachBlock(key, additional);
+                }
+
+                @Override
+                public FurnitureBlockCollection getBlockCollection() {
+                    return Objects.requireNonNull(blocks);
                 }
             };
 
@@ -283,15 +292,17 @@ public final class FurnitureSet implements Group<FurnitureBlockCollection> {
                 entries.put(spec.key(), entry);
             }
 
-            return new FurnitureBlockCollection(
+            context.blocks = new FurnitureBlockCollection(
                     registree,
                     registryName(variant, "items"),
                     creativeModeTabIcon,
                     entries
             );
+
+            return context.blocks;
         }
 
-        private <TBlock extends Block> Either<FurnitureEntry<TBlock>, DyeableFurniture<TBlock>> registerSpec(
+        private <TBlock extends Block & IFurnitureBlock> Either<FurnitureEntry<TBlock>, DyeableFurniture<TBlock>> registerSpec(
                 Registree registree,
                 FurnitureRegistrationContext context,
                 Function<BlockBehaviour.Properties, BlockBehaviour.Properties> variantBlockProperties,

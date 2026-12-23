@@ -1,5 +1,6 @@
 package dev.apexstudios.fantasyfurniture.registry.dye;
 
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import java.util.Optional;
 import java.util.function.BiConsumer;
@@ -8,10 +9,11 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jspecify.annotations.Nullable;
 
-public record BlockStateDyeable<TBlock extends Block>(
+public record BlockStateDyeable<TBlock extends Block & IFurnitureBlock>(
         EnumProperty<DyeColor> property,
         FurnitureEntry<TBlock> entry
 ) implements DyeableFurniture<TBlock> {
@@ -26,11 +28,16 @@ public record BlockStateDyeable<TBlock extends Block>(
     }
 
     @Override
-    public BlockState nextBlockState(BlockState currentBlockState, ItemStack heldItemStack) {
+    public BlockState undyedBlockState(BlockState currentBlockState) {
+        return currentBlockState.setValue(property, DyeColor.WHITE);
+    }
+
+    @Override
+    public BlockState dyedBlockState(BlockState currentBlockState, ItemStack heldItemStack) {
         var targetColor = DyeColor.getColor(heldItemStack);
 
         if(targetColor == null) {
-            return currentBlockState;
+            return undyedBlockState(currentBlockState);
         }
 
         return currentBlockState.setValue(property, targetColor);
@@ -39,6 +46,16 @@ public record BlockStateDyeable<TBlock extends Block>(
     @Override
     public boolean shouldKeepBlockEntity(BlockState oldBlockState) {
         return oldBlockState.is(entry.block());
+    }
+
+    @Override
+    public void registerBlockProperty(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(property);
+    }
+
+    @Override
+    public BlockState withDefaultProperty(BlockState defaultBlockState) {
+        return defaultBlockState.setValue(property, DyeColor.WHITE);
     }
 
     @Override

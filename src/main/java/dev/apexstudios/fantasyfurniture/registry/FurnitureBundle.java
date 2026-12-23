@@ -1,5 +1,6 @@
 package dev.apexstudios.fantasyfurniture.registry;
 
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -55,7 +56,7 @@ public final class FurnitureBundle {
             return this;
         }
 
-        public <TBlock extends Block> Builder with(
+        public <TBlock extends Block & IFurnitureBlock> Builder with(
                 FurnitureKey<TBlock> key,
                 FurnitureType<TBlock> type,
                 Function<BlockBehaviour.Properties, BlockBehaviour.Properties> blockProperties,
@@ -65,7 +66,7 @@ public final class FurnitureBundle {
             return this;
         }
 
-        public <TBlock extends Block> Builder with(
+        public <TBlock extends Block & IFurnitureBlock> Builder with(
                 FurnitureKey<TBlock> key,
                 FurnitureType<TBlock> type,
                 Function<BlockBehaviour.Properties, BlockBehaviour.Properties> blockProperties
@@ -73,7 +74,7 @@ public final class FurnitureBundle {
             return with(key, type, blockProperties, Function.identity());
         }
 
-        public <TBlock extends Block> Builder with(FurnitureKey<TBlock> key, FurnitureType<TBlock> type) {
+        public <TBlock extends Block & IFurnitureBlock> Builder with(FurnitureKey<TBlock> key, FurnitureType<TBlock> type) {
             return with(key, type, Function.identity());
         }
 
@@ -92,7 +93,7 @@ public final class FurnitureBundle {
             return new FurnitureBundle(baked);
         }
 
-        private <TBlock extends Block> Spec<TBlock> bakeSpec(Spec<TBlock> spec) {
+        private <TBlock extends Block & IFurnitureBlock> Spec<TBlock> bakeSpec(Spec<TBlock> spec) {
             var pieceBlockProperties = this.pieceBlockProperties.getOrDefault(spec.key, Function.identity());
             var pieceItemProperties = this.pieceItemProperties.getOrDefault(spec.key, Function.identity());
 
@@ -106,7 +107,7 @@ public final class FurnitureBundle {
         }
     }
 
-    public record Spec<TBlock extends Block>(
+    public record Spec<TBlock extends Block & IFurnitureBlock>(
             FurnitureKey<TBlock> key,
             FurnitureType<TBlock> type,
             Function<BlockBehaviour.Properties, BlockBehaviour.Properties> blockProperties,

@@ -1,5 +1,14 @@
 package dev.apexstudios.fantasyfurniture.registry.datagen.model;
 
+import dev.apexstudios.fantasyfurniture.block.CarpetFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.CeilingHangingSignFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.FenceFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.FenceGateFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.PressurePlateFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.SlabFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.StairFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.StandingSignFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKey;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -14,14 +23,6 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CarpetBlock;
-import net.minecraft.world.level.block.CeilingHangingSignBlock;
-import net.minecraft.world.level.block.FenceBlock;
-import net.minecraft.world.level.block.FenceGateBlock;
-import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.StandingSignBlock;
 import org.jspecify.annotations.Nullable;
 
 public interface FurnitureModels {
@@ -43,7 +44,7 @@ public interface FurnitureModels {
         itemModels.itemModelOutput.accept(entry.item().value(), ItemModelUtils.plainModel(modelId));
     }
 
-    static <TBlock extends Block> FurnitureBlockModelHandler<TBlock> customSimpleModel() {
+    static <TBlock extends Block & IFurnitureBlock> FurnitureBlockModelHandler<TBlock> customSimpleModel() {
         return (blockModels, itemModels, variant, _, entry) -> {
             var block = entry.block().value();
             var modelId = path(variant, entry);
@@ -53,7 +54,7 @@ public interface FurnitureModels {
         };
     }
 
-    static <TBlock extends Block> FurnitureBlockModelHandler<TBlock> customHorizontalModel() {
+    static <TBlock extends Block & IFurnitureBlock> FurnitureBlockModelHandler<TBlock> customHorizontalModel() {
         return (blockModels, itemModels, variant, _, entry) -> {
             var block = entry.block().value();
             var modelId = path(variant, entry);
@@ -64,7 +65,7 @@ public interface FurnitureModels {
         };
     }
 
-    static <TBlock extends Block> FurnitureBlockModelHandler<TBlock> texturedCubeAll() {
+    static <TBlock extends Block & IFurnitureBlock> FurnitureBlockModelHandler<TBlock> texturedCubeAll() {
         return (blockModels, itemModels, variant, _, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry)));
@@ -74,7 +75,7 @@ public interface FurnitureModels {
         };
     }
 
-    static FurnitureBlockModelHandler<StairBlock> stairs(FurnitureKey<?> baseBlock) {
+    static FurnitureBlockModelHandler<StairFurnitureBlock> stairs(FurnitureKey<?> baseBlock) {
         return (blockModels, itemModels, variant, _, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry, baseBlock)));
@@ -93,7 +94,7 @@ public interface FurnitureModels {
         };
     }
 
-    static FurnitureBlockModelHandler<SlabBlock> slab(FurnitureKey<?> fullBlock) {
+    static FurnitureBlockModelHandler<SlabFurnitureBlock> slab(FurnitureKey<?> fullBlock) {
         return (blockModels, itemModels, variant, _, entry) -> {
             var block = entry.block().value();
             var fullBlockModel = path(variant, entry, fullBlock);
@@ -112,7 +113,7 @@ public interface FurnitureModels {
         };
     }
 
-    static FurnitureBlockModelHandler<FenceBlock> fence(FurnitureKey<?> baseBlock) {
+    static FurnitureBlockModelHandler<FenceFurnitureBlock> fence(FurnitureKey<?> baseBlock) {
         return (blockModels, itemModels, variant, _, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry, baseBlock)));
@@ -130,7 +131,7 @@ public interface FurnitureModels {
         };
     }
 
-    static FurnitureBlockModelHandler<FenceGateBlock> fenceGate(FurnitureKey<?> baseBlock) {
+    static FurnitureBlockModelHandler<FenceGateFurnitureBlock> fenceGate(FurnitureKey<?> baseBlock) {
         return (blockModels, itemModels, variant, _, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry, baseBlock)));
@@ -152,7 +153,7 @@ public interface FurnitureModels {
         };
     }
 
-    static FurnitureBlockModelHandler<PressurePlateBlock> pressurePlate(FurnitureKey<?> baseBlock) {
+    static FurnitureBlockModelHandler<PressurePlateFurnitureBlock> pressurePlate(FurnitureKey<?> baseBlock) {
         return (blockModels, itemModels, variant, _, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry, baseBlock)));
@@ -169,7 +170,7 @@ public interface FurnitureModels {
         };
     }
 
-    static FurnitureBlockModelHandler<StandingSignBlock> sign(FurnitureKey<?> baseBlock) {
+    static FurnitureBlockModelHandler<StandingSignFurnitureBlock> sign(FurnitureKey<?> baseBlock) {
         return (blockModels, _, variant, _, entry) -> {
             var block = entry.block().value();
             var wallBlock = ((FurnitureEntry.StandingSign) entry).wallBlock().value();
@@ -202,7 +203,7 @@ public interface FurnitureModels {
         };
     }
 
-    static FurnitureBlockModelHandler<CeilingHangingSignBlock> hangingSign(FurnitureKey<?> baseBlock) {
+    static FurnitureBlockModelHandler<CeilingHangingSignFurnitureBlock> hangingSign(FurnitureKey<?> baseBlock) {
         return (blockModels, _, variant, _, entry) -> {
             var block = entry.block().value();
             var wallBlock = ((FurnitureEntry.HangingSign) entry).wallBlock().value();
@@ -243,7 +244,7 @@ public interface FurnitureModels {
         };
     }
 
-    static FurnitureBlockModelHandler<CarpetBlock> carpet(FurnitureKey<?> baseBlock) {
+    static FurnitureBlockModelHandler<CarpetFurnitureBlock> carpet(FurnitureKey<?> baseBlock) {
         return (blockModels, itemModels, variant, _, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.wool(new Material(path(variant, entry, baseBlock)));

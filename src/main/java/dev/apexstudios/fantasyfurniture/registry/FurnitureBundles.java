@@ -1,7 +1,7 @@
 package dev.apexstudios.fantasyfurniture.registry;
 
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CarpetBlock;
+import dev.apexstudios.fantasyfurniture.block.BaseFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.CarpetFurnitureBlock;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
 public interface FurnitureBundles {
@@ -66,8 +66,8 @@ public interface FurnitureBundles {
             .build();
 
     FurnitureBundle WOOL_SET = builder()
-            .with(FurnitureKeys.WOOL, FurnitureTypes.simple(Block::new))
-            .with(FurnitureKeys.CARPET, FurnitureTypes.simple(CarpetBlock::new))
+            .with(FurnitureKeys.WOOL, FurnitureTypes.simple(BaseFurnitureBlock::new))
+            .with(FurnitureKeys.CARPET, FurnitureTypes.simple(CarpetFurnitureBlock::new))
             .build();
 
     FurnitureBundle OAK_WOOD_TYPE = woodType(WoodType.OAK);

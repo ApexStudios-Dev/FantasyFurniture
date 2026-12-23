@@ -1,6 +1,7 @@
 package dev.apexstudios.fantasyfurniture.registry;
 
 import com.mojang.datafixers.util.Either;
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.dye.DyeableFurniture;
 import dev.apexstudios.fantasyfurniture.util.GenericGroup;
 import dev.apexstudios.registree.api.Registree;
@@ -54,7 +55,7 @@ public final class FurnitureBlockCollection implements Group<FurnitureEntry<?>> 
     }
 
     @SuppressWarnings("unchecked")
-    private <TBlock extends Block> Optional<Either<FurnitureEntry<TBlock>, DyeableFurniture<TBlock>>> entry(FurnitureKey<TBlock> key) {
+    private <TBlock extends Block & IFurnitureBlock> Optional<Either<FurnitureEntry<TBlock>, DyeableFurniture<TBlock>>> entry(FurnitureKey<TBlock> key) {
         return Optional.ofNullable((Either<FurnitureEntry<TBlock>, DyeableFurniture<TBlock>>) entries.get(key));
     }
 
@@ -66,7 +67,7 @@ public final class FurnitureBlockCollection implements Group<FurnitureEntry<?>> 
         }
     }
 
-    public <TBlock extends Block> void forEach(FurnitureKey<TBlock> key, Consumer<FurnitureEntry<TBlock>> action) {
+    public <TBlock extends Block & IFurnitureBlock> void forEach(FurnitureKey<TBlock> key, Consumer<FurnitureEntry<TBlock>> action) {
         entry(key).ifPresent(either -> either
                 .ifLeft(action)
                 .ifRight(dyeable -> dyeable.forEach(action))
@@ -92,14 +93,14 @@ public final class FurnitureBlockCollection implements Group<FurnitureEntry<?>> 
         return new GenericGroup<>(stream.build().map(mapper).toList());
     }
 
-    public <TBlock extends Block> Optional<FurnitureEntry<TBlock>> get(FurnitureKey<TBlock> key) {
+    public <TBlock extends Block & IFurnitureBlock> Optional<FurnitureEntry<TBlock>> get(FurnitureKey<TBlock> key) {
         return entry(key).map(either -> either.map(
                 Function.identity(),
                 DyeableFurniture::getDefault
         ));
     }
 
-    public <TBlock extends Block> Optional<DeferredBlock<TBlock>> getBlock(FurnitureKey<TBlock> key) {
+    public <TBlock extends Block & IFurnitureBlock> Optional<DeferredBlock<TBlock>> getBlock(FurnitureKey<TBlock> key) {
         return get(key).map(FurnitureEntry::block);
     }
 
@@ -107,7 +108,7 @@ public final class FurnitureBlockCollection implements Group<FurnitureEntry<?>> 
         return get(key).map(FurnitureEntry::item);
     }
 
-    public <TBlock extends Block> Optional<DyeableFurniture<TBlock>> getDyeable(FurnitureKey<TBlock> key) {
+    public <TBlock extends Block & IFurnitureBlock> Optional<DyeableFurniture<TBlock>> getDyeable(FurnitureKey<TBlock> key) {
         return entry(key).flatMap(either -> either.right());
     }
 

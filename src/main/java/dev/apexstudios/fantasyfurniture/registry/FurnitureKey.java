@@ -1,5 +1,6 @@
 package dev.apexstudios.fantasyfurniture.registry;
 
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
@@ -7,7 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-public final class FurnitureKey<TBlock extends Block> {
+public final class FurnitureKey<TBlock extends Block & IFurnitureBlock> {
     private static final Map<String, FurnitureKey<?>> KEYS = new ConcurrentHashMap<>();
 
     private final String name;
@@ -60,7 +61,7 @@ public final class FurnitureKey<TBlock extends Block> {
     }
 
     @SuppressWarnings("unchecked")
-    public static <TBlock extends Block> FurnitureKey<TBlock> of(
+    public static <TBlock extends Block & IFurnitureBlock> FurnitureKey<TBlock> of(
             String name,
             Function<BlockBehaviour.Properties, BlockBehaviour.Properties> blockProperties,
             Function<Item.Properties, Item.Properties> itemProperties
@@ -72,14 +73,14 @@ public final class FurnitureKey<TBlock extends Block> {
         ));
     }
 
-    public static <TBlock extends Block> FurnitureKey<TBlock> of(
+    public static <TBlock extends Block & IFurnitureBlock> FurnitureKey<TBlock> of(
             String name,
             Function<BlockBehaviour.Properties, BlockBehaviour.Properties> blockProperties
     ) {
         return of(name, blockProperties, Function.identity());
     }
 
-    public static <TBlock extends Block> FurnitureKey<TBlock> of(String name) {
+    public static <TBlock extends Block & IFurnitureBlock> FurnitureKey<TBlock> of(String name) {
         return of(name, Function.identity());
     }
 }

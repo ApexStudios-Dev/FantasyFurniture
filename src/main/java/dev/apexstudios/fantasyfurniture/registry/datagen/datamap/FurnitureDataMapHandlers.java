@@ -1,5 +1,6 @@
 package dev.apexstudios.fantasyfurniture.registry.datagen.datamap;
 
+import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKey;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKeys;
@@ -21,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 public final class FurnitureDataMapHandlers {
     private static final Map<FurnitureKey<?>, List<FurnitureDataMapHandler<?>>> HANDLERS = new ConcurrentHashMap<>();
 
-    public static <TBlock extends Block> void register(
+    public static <TBlock extends Block & IFurnitureBlock> void register(
             FurnitureKey<TBlock> key,
             FurnitureDataMapHandler<TBlock> handler
     ) {
@@ -49,7 +50,7 @@ public final class FurnitureDataMapHandlers {
     }
 
     @SuppressWarnings("unchecked")
-    private static <TBlock extends Block> void generate(
+    private static <TBlock extends Block & IFurnitureBlock> void generate(
             DataMapProvider provider,
             HolderLookup.Provider registries,
             @Nullable DyeColor color,
