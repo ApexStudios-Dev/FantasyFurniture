@@ -5,6 +5,7 @@ import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -66,5 +67,11 @@ public record BlockStateDyeable<TBlock extends Block & IFurnitureBlock>(
     @Override
     public void forEach(Consumer<FurnitureEntry<TBlock>> consumer) {
         consumer.accept(entry);
+    }
+
+    @Override
+    public int getTintColor(BlockState blockState) {
+        var color = blockState.getValueOrElse(property, DyeColor.WHITE);
+        return CommonColors.TEXTURE_TINT_COLORS.pick(color);
     }
 }

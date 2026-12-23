@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "fantasyfurniture_royal:white_bed_single",
+            "state": {
+              "part": "foot"
+            }
+          },
+          "name": "fantasyfurniture_royal:white_bed_single"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "fantasyfurniture_royal:blocks/white_bed_single"
+}

@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fantasyfurniture_royal:block/white_bed_single",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -393218
+      }
+    ]
+  }
+}

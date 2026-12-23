@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.FireBlock;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.Flammable;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
-import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 public final class FurnitureDataMapHandlers {
@@ -67,7 +66,6 @@ public final class FurnitureDataMapHandlers {
         }
     }
 
-    @ApiStatus.Internal
     public static void registerDefault() {
         registerFlammable(FurnitureKeys.CHAIR, FireBlock.IGNITE_HARD, FireBlock.BURN_MEDIUM);
         registerFlammable(FurnitureKeys.STOOL, FireBlock.IGNITE_HARD, FireBlock.BURN_MEDIUM);

@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -18,7 +19,8 @@ public record BlockStateUncoloredDyeable<TBlock extends Block & IFurnitureBlock,
         FurnitureEntry<TBlock> entry,
         Property<TValue> property,
         TValue uncoloredValue,
-        Function<DyeColor, TValue> colorMapper
+        Function<DyeColor, TValue> colorToValueMapper,
+        Function<TValue, DyeColor> valueToColorMapper
 ) implements DyeableFurniture<TBlock> {
     @Override
     public FurnitureEntry<TBlock> pick(DyeColor color) {
@@ -43,7 +45,7 @@ public record BlockStateUncoloredDyeable<TBlock extends Block & IFurnitureBlock,
             return undyedBlockState(currentBlockState);
         }
 
-        return currentBlockState.setValue(property, colorMapper.apply(targetColor));
+        return currentBlockState.setValue(property, colorToValueMapper.apply(targetColor));
     }
 
     @Override
@@ -69,5 +71,17 @@ public record BlockStateUncoloredDyeable<TBlock extends Block & IFurnitureBlock,
     @Override
     public void forEach(Consumer<FurnitureEntry<TBlock>> consumer) {
         consumer.accept(entry);
+    }
+
+    @Override
+    public int getTintColor(BlockState blockState) {
+        var value = blockState.getValueOrElse(property, uncoloredValue);
+
+        if(value == uncoloredValue) {
+            return CommonColors.WHITE;
+        }
+
+        var color = valueToColorMapper.apply(value);
+        return CommonColors.TEXTURE_TINT_COLORS.pick(color);
     }
 }

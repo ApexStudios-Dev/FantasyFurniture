@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fantasyfurniture_royal:block/green_chest",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -10585066
+      }
+    ]
+  }
+}

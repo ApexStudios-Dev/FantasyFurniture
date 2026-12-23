@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "fantasyfurniture_royal:block/trapdoor",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "fantasyfurniture_royal:block/trapdoor"
+    },
+    "facing=south": {
+      "model": "fantasyfurniture_royal:block/trapdoor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fantasyfurniture_royal:block/trapdoor",
+      "y": 270
+    }
+  }
+}

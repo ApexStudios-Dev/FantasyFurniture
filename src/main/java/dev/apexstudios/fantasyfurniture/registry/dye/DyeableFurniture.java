@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
 
+// TODO: Default blocks should be in the mods creative mode tab while all tinted variants should be in `colored blocks` tab
 public interface DyeableFurniture<TBlock extends Block & IFurnitureBlock> extends Group<FurnitureEntry<TBlock>> {
     FurnitureEntry<TBlock> pick(DyeColor color);
 
@@ -44,6 +45,8 @@ public interface DyeableFurniture<TBlock extends Block & IFurnitureBlock> extend
     default BlockState withDefaultProperty(BlockState defaultBlockState) {
         return defaultBlockState;
     }
+
+    int getTintColor(BlockState blockState);
 
     default ColorCollection<FurnitureEntry<TBlock>> asColorCollection() {
         return ColorCollection.VALUES.map(this::pick);

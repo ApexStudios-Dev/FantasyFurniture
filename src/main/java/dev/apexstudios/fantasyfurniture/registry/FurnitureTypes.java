@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
 public interface FurnitureTypes {
+    FurnitureType<BaseFurnitureBlock> BRICKS = simple(BaseFurnitureBlock::new);
     FurnitureType<BaseFurnitureBlock> PLANKS = simple(BaseFurnitureBlock::new);
     FurnitureType<SlabFurnitureBlock> SLAB = simple(SlabFurnitureBlock::new);
     FurnitureType<FenceFurnitureBlock> FENCE = simple(FenceFurnitureBlock::new);

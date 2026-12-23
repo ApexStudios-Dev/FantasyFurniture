@@ -11,7 +11,6 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
-import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 public final class FurnitureModelHandlers {
@@ -65,7 +64,6 @@ public final class FurnitureModelHandlers {
         }
     }
 
-    @ApiStatus.Internal
     public static void registerDefault() {
         register(FurnitureKeys.CHAIR, FurnitureModels.customSimpleModel());
         register(FurnitureKeys.STOOL, FurnitureModels.customSimpleModel());
@@ -94,6 +92,7 @@ public final class FurnitureModelHandlers {
         register(FurnitureKeys.PAINTING_WIDE, FurnitureModels.customSimpleModel());
 
         register(FurnitureKeys.PLANKS, FurnitureModels.texturedCubeAll());
+        register(FurnitureKeys.BRICKS, FurnitureModels.texturedCubeAll());
         register(FurnitureKeys.STAIRS, FurnitureModels.stairs(FurnitureKeys.PLANKS));
         register(FurnitureKeys.SLAB, FurnitureModels.slab(FurnitureKeys.PLANKS));
         register(FurnitureKeys.FENCE, FurnitureModels.fence(FurnitureKeys.PLANKS));

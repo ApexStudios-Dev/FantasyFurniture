@@ -83,7 +83,7 @@ public final class FurnitureSetDatagenConfig {
         return Optionull.mapOrElse(displayName, FurnitureSetDatagenConfig::formatIdentifier, () -> formatIdentifier(raw));
     }
 
-    static {
+    public static void registerDefaultHandlers() {
         FurnitureModelHandlers.registerDefault();
         FurnitureLootHandlers.registerDefault();
         FurnitureTagHandlers.registerDefault();

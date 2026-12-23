@@ -62,6 +62,7 @@ public final class FurnitureBundle {
                 Function<BlockBehaviour.Properties, BlockBehaviour.Properties> blockProperties,
                 Function<Item.Properties, Item.Properties> itemProperties
         ) {
+            rawSpecs.removeIf(spec -> spec.key == key);
             rawSpecs.add(new Spec<>(key, type, blockProperties, itemProperties));
             return this;
         }

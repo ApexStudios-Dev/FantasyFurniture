@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fantasyfurniture_royal:block/blue_wool",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -12827478
+      }
+    ]
+  }
+}

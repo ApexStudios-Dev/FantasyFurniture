@@ -23,7 +23,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 public final class FurnitureTagHandlers {
@@ -72,7 +71,6 @@ public final class FurnitureTagHandlers {
         }
     }
 
-    @ApiStatus.Internal
     public static void registerDefault() {
         registerBlockItemTags(FurnitureKeys.PLANKS, BlockItemTags.PLANKS);
         registerBlockItemTags(FurnitureKeys.STAIRS, BlockItemTags.WOODEN_STAIRS);
@@ -108,7 +106,8 @@ public final class FurnitureTagHandlers {
             this.keyGetter = keyGetter;
         }
 
-        public <TBlock extends Block & IFurnitureBlock> void registerTags(FurnitureKey<TBlock> key, TagKey<TRegistry>... tags) {
+        @SafeVarargs
+        public final <TBlock extends Block & IFurnitureBlock> void registerTags(FurnitureKey<TBlock> key, TagKey<TRegistry>... tags) {
             var tagList = this.tags.computeIfAbsent(key, _ -> new LinkedList<>());
             Collections.addAll(tagList, tags);
         }

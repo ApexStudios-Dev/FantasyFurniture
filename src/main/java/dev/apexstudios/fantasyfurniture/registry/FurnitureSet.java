@@ -111,7 +111,7 @@ public final class FurnitureSet implements Group<FurnitureBlockCollection> {
         private final Map<String, Function<Item.Properties, Item.Properties>> variantItemProperties = new HashMap<>();
         private final Map<FurnitureKey<?>, Function<BlockBehaviour.Properties, BlockBehaviour.Properties>> pieceBlockProperties = new HashMap<>();
         private final Map<FurnitureKey<?>, Function<Item.Properties, Item.Properties>> pieceItemProperties = new HashMap<>();
-        private final Map<FurnitureKey<?>, DyeScheme> pieceDyeSchemeOverride = new HashMap<>();
+        private final Map<FurnitureKey<?>, @Nullable DyeScheme> pieceDyeSchemeOverride = new HashMap<>();
         private FurnitureKey<?> creativeModeTabIcon = FurnitureKeys.WOOL;
 
         private boolean prefixId = false;
@@ -123,12 +123,12 @@ public final class FurnitureSet implements Group<FurnitureBlockCollection> {
             this.identifier = identifier;
         }
 
-        public Builder withDyeScheme(DyeScheme dyeScheme) {
+        public Builder withDyeScheme(@Nullable DyeScheme dyeScheme) {
             this.dyeScheme = dyeScheme;
             return this;
         }
 
-        public Builder overrideDyeScheme(FurnitureKey<?> key, DyeScheme dyeScheme) {
+        public Builder overrideDyeScheme(FurnitureKey<?> key, @Nullable DyeScheme dyeScheme) {
             pieceDyeSchemeOverride.put(key, dyeScheme);
             return this;
         }

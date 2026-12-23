@@ -22,6 +22,8 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
 
@@ -40,43 +42,58 @@ public interface FurnitureModels {
         return path(variant, entry, entry.key());
     }
 
-    static void itemModel(FurnitureEntry<?> entry, Identifier modelId, ItemModelGenerators itemModels) {
-        itemModels.itemModelOutput.accept(entry.item().value(), ItemModelUtils.plainModel(modelId));
+    static void itemModel(@Nullable DyeColor color, FurnitureEntry<?> entry, Identifier modelId, ItemModelGenerators itemModels) {
+        var item = entry.item().value();
+
+        if(color == null) {
+            itemModels.itemModelOutput.accept(
+                    item,
+                    ItemModelUtils.plainModel(modelId)
+            );
+        } else {
+            itemModels.itemModelOutput.accept(
+                    item,
+                    ItemModelUtils.tintedModel(
+                            modelId,
+                            ItemModelUtils.constantTint(CommonColors.TEXTURE_TINT_COLORS.pick(color))
+                    )
+            );
+        }
     }
 
     static <TBlock extends Block & IFurnitureBlock> FurnitureBlockModelHandler<TBlock> customSimpleModel() {
-        return (blockModels, itemModels, variant, _, entry) -> {
+        return (blockModels, itemModels, variant, color, entry) -> {
             var block = entry.block().value();
             var modelId = path(variant, entry);
 
             blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(modelId)));
-            itemModel(entry, ModelLocationUtils.getModelLocation(block), itemModels);
+            itemModel(color, entry, ModelLocationUtils.getModelLocation(block), itemModels);
         };
     }
 
     static <TBlock extends Block & IFurnitureBlock> FurnitureBlockModelHandler<TBlock> customHorizontalModel() {
-        return (blockModels, itemModels, variant, _, entry) -> {
+        return (blockModels, itemModels, variant, color, entry) -> {
             var block = entry.block().value();
             var modelId = path(variant, entry);
 
             MultiVariant model = BlockModelGenerators.plainVariant(modelId);
             blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, model).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
-            itemModel(entry, ModelLocationUtils.getModelLocation(block), itemModels);
+            itemModel(color, entry, ModelLocationUtils.getModelLocation(block), itemModels);
         };
     }
 
     static <TBlock extends Block & IFurnitureBlock> FurnitureBlockModelHandler<TBlock> texturedCubeAll() {
-        return (blockModels, itemModels, variant, _, entry) -> {
+        return (blockModels, itemModels, variant, color, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry)));
             var modelId = ModelTemplates.CUBE_ALL.create(block, mapping, blockModels.modelOutput);
             blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(modelId)));
-            itemModel(entry, modelId, itemModels);
+            itemModel(color, entry, modelId, itemModels);
         };
     }
 
     static FurnitureBlockModelHandler<StairFurnitureBlock> stairs(FurnitureKey<?> baseBlock) {
-        return (blockModels, itemModels, variant, _, entry) -> {
+        return (blockModels, itemModels, variant, color, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry, baseBlock)));
             var inner = ModelTemplates.STAIRS_INNER.create(block, mapping, blockModels.modelOutput);
@@ -90,12 +107,12 @@ public interface FurnitureModels {
                     BlockModelGenerators.plainVariant(outer)
             ));
 
-            itemModel(entry, straight, itemModels);
+            itemModel(color, entry, straight, itemModels);
         };
     }
 
     static FurnitureBlockModelHandler<SlabFurnitureBlock> slab(FurnitureKey<?> fullBlock) {
-        return (blockModels, itemModels, variant, _, entry) -> {
+        return (blockModels, itemModels, variant, color, entry) -> {
             var block = entry.block().value();
             var fullBlockModel = path(variant, entry, fullBlock);
             var mapping = TextureMapping.cube(new Material(fullBlockModel));
@@ -109,12 +126,12 @@ public interface FurnitureModels {
                     BlockModelGenerators.plainVariant(fullBlockModel)
             ));
 
-            itemModel(entry, bottom, itemModels);
+            itemModel(color, entry, bottom, itemModels);
         };
     }
 
     static FurnitureBlockModelHandler<FenceFurnitureBlock> fence(FurnitureKey<?> baseBlock) {
-        return (blockModels, itemModels, variant, _, entry) -> {
+        return (blockModels, itemModels, variant, color, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry, baseBlock)));
             var post = ModelTemplates.FENCE_POST.create(block, mapping, blockModels.modelOutput);
@@ -127,12 +144,12 @@ public interface FurnitureModels {
                     BlockModelGenerators.plainVariant(side)
             ));
 
-            itemModel(entry, inventory, itemModels);
+            itemModel(color, entry, inventory, itemModels);
         };
     }
 
     static FurnitureBlockModelHandler<FenceGateFurnitureBlock> fenceGate(FurnitureKey<?> baseBlock) {
-        return (blockModels, itemModels, variant, _, entry) -> {
+        return (blockModels, itemModels, variant, color, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry, baseBlock)));
             var open = ModelTemplates.FENCE_GATE_OPEN.create(block, mapping, blockModels.modelOutput);
@@ -149,12 +166,12 @@ public interface FurnitureModels {
                     true
             ));
 
-            itemModel(entry, closed, itemModels);
+            itemModel(color, entry, closed, itemModels);
         };
     }
 
     static FurnitureBlockModelHandler<PressurePlateFurnitureBlock> pressurePlate(FurnitureKey<?> baseBlock) {
-        return (blockModels, itemModels, variant, _, entry) -> {
+        return (blockModels, itemModels, variant, color, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.cube(new Material(path(variant, entry, baseBlock)));
             var up = ModelTemplates.PRESSURE_PLATE_UP.create(block, mapping, blockModels.modelOutput);
@@ -166,7 +183,7 @@ public interface FurnitureModels {
                     BlockModelGenerators.plainVariant(down)
             ));
 
-            itemModel(entry, up, itemModels);
+            itemModel(color, entry, up, itemModels);
         };
     }
 
@@ -245,7 +262,7 @@ public interface FurnitureModels {
     }
 
     static FurnitureBlockModelHandler<CarpetFurnitureBlock> carpet(FurnitureKey<?> baseBlock) {
-        return (blockModels, itemModels, variant, _, entry) -> {
+        return (blockModels, itemModels, variant, color, entry) -> {
             var block = entry.block().value();
             var mapping = TextureMapping.wool(new Material(path(variant, entry, baseBlock)));
             var modelId = ModelTemplates.CARPET.create(block, mapping, blockModels.modelOutput);
@@ -255,7 +272,7 @@ public interface FurnitureModels {
                     BlockModelGenerators.plainVariant(modelId)
             ));
 
-            itemModel(entry, modelId, itemModels);
+            itemModel(color, entry, modelId, itemModels);
         };
     }
 }

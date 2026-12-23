@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fantasyfurniture_royal:block/magenta_wardrobe",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -3715395
+      }
+    ]
+  }
+}

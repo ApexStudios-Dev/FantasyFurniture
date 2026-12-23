@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fantasyfurniture_royal:block/red_sofa",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -5231066
+      }
+    ]
+  }
+}

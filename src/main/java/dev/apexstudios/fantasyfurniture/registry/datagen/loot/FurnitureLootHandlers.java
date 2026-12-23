@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 public final class FurnitureLootHandlers {
@@ -51,7 +50,6 @@ public final class FurnitureLootHandlers {
         }
     }
 
-    @ApiStatus.Internal
     public static void registerDefault() {
         // Multi-part blocks (only primary part drops the item)
         register(FurnitureKeys.BED_SINGLE, FurnitureLoot.singlePartCondition(BlockStateProperties.BED_PART, BedPart.FOOT));

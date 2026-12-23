@@ -71,7 +71,8 @@ public interface DyeSchemes {
     static <TValue extends Comparable<TValue>> DyeScheme blockStateUncolored(
             Property<TValue> property,
             TValue uncoloredValue,
-            Function<DyeColor, TValue> colorMapper
+            Function<DyeColor, TValue> colorToValueMapper,
+            Function<TValue, DyeColor> valueToColorMapper
     ) {
         return new DyeScheme() {
             @Override
@@ -85,7 +86,7 @@ public interface DyeSchemes {
             ) {
                 var entry = type.register(registree, context, key, blockProperties, itemProperties);
                 // context.registerAuxiliary(key, entry.block());
-                return new BlockStateUncoloredDyeable<>(entry, property, uncoloredValue, colorMapper);
+                return new BlockStateUncoloredDyeable<>(entry, property, uncoloredValue, colorToValueMapper, valueToColorMapper);
             }
         };
     }
