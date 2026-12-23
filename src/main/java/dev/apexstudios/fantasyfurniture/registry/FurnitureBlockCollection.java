@@ -122,7 +122,11 @@ public final class FurnitureBlockCollection implements Group<FurnitureEntry<?>> 
                 registree,
                 registryName,
                 () -> collection.getItem(creativeModeTabIcon).map(holder -> new ItemStack(holder.value())).orElse(ItemStack.EMPTY),
-                output -> collection.forEach(entry -> output.accept(entry.item()))
+                output -> {
+                    for(var key : collection.keySet()) {
+                        collection.getItem(key).ifPresent(output::accept);
+                    }
+                }
         );
     }
 }
