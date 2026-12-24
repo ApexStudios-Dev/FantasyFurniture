@@ -12,7 +12,7 @@
             "type": "minecraft:match_block",
             "blocks": "fantasyfurniture_royal:bed_single",
             "state": {
-              "part": "head"
+              "part": "foot"
             }
           },
           "name": "fantasyfurniture_royal:bed_single"

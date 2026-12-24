@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "fantasyfurniture_venthyr:block/planks",
-    "side": "fantasyfurniture_venthyr:block/planks",
-    "top": "fantasyfurniture_venthyr:block/planks"
-  }
-}

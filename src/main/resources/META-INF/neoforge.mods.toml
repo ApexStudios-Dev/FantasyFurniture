@@ -32,3 +32,8 @@ versionRange = "[26.4-alpha,27.1)"
 [dependencies.fantasyfurniture.mc-publish]
 modrinth = "xl3myxch"
 curseforge = "550778"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+[[mixins]]
+config = "META-INF/fantasyfurniture.mixins.json"

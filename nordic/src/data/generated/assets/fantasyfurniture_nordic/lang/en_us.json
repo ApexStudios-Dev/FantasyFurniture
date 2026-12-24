@@ -9,8 +9,7 @@
   "block.fantasyfurniture_nordic.chest": "Nordic Chest",
   "block.fantasyfurniture_nordic.counter": "Nordic Counter",
   "block.fantasyfurniture_nordic.cushion": "Nordic Cushion",
-  "block.fantasyfurniture_nordic.desk_left": "Nordic Desk Left",
-  "block.fantasyfurniture_nordic.desk_right": "Nordic Desk Right",
+  "block.fantasyfurniture_nordic.desk": "Nordic Desk",
   "block.fantasyfurniture_nordic.door_double": "Nordic Door Double",
   "block.fantasyfurniture_nordic.door_single": "Nordic Door Single",
   "block.fantasyfurniture_nordic.drawer": "Nordic Drawer",
@@ -33,10 +32,8 @@
   "block.fantasyfurniture_nordic.stool": "Nordic Stool",
   "block.fantasyfurniture_nordic.table": "Nordic Table",
   "block.fantasyfurniture_nordic.trapdoor": "Nordic Trapdoor",
-  "block.fantasyfurniture_nordic.wall_hanging_sign": "Nordic Wall Hanging Sign",
   "block.fantasyfurniture_nordic.wall_light": "Nordic Wall Light",
-  "block.fantasyfurniture_nordic.wall_sign": "Nordic Wall Sign",
   "block.fantasyfurniture_nordic.wardrobe": "Nordic Wardrobe",
   "block.fantasyfurniture_nordic.wool": "Nordic Wool",
-  "itemGroup.fantasyfurniture_nordic.furniture_set": "Fantasy's Furniture - Nordic"
+  "itemGroup.fantasyfurniture_nordic.items": "Nordic"
 }

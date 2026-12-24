@@ -10,8 +10,7 @@
   "block.fantasyfurniture_royal.chest": "Royal Chest",
   "block.fantasyfurniture_royal.counter": "Royal Counter",
   "block.fantasyfurniture_royal.cushion": "Royal Cushion",
-  "block.fantasyfurniture_royal.desk_left": "Royal Desk Left",
-  "block.fantasyfurniture_royal.desk_right": "Royal Desk Right",
+  "block.fantasyfurniture_royal.desk": "Royal Desk",
   "block.fantasyfurniture_royal.door_double": "Royal Door Double",
   "block.fantasyfurniture_royal.door_single": "Royal Door Single",
   "block.fantasyfurniture_royal.drawer": "Royal Drawer",
@@ -33,10 +32,8 @@
   "block.fantasyfurniture_royal.stool": "Royal Stool",
   "block.fantasyfurniture_royal.table": "Royal Table",
   "block.fantasyfurniture_royal.trapdoor": "Royal Trapdoor",
-  "block.fantasyfurniture_royal.wall_hanging_sign": "Royal Wall Hanging Sign",
   "block.fantasyfurniture_royal.wall_light": "Royal Wall Light",
-  "block.fantasyfurniture_royal.wall_sign": "Royal Wall Sign",
   "block.fantasyfurniture_royal.wardrobe": "Royal Wardrobe",
   "block.fantasyfurniture_royal.wool": "Royal Wool",
-  "itemGroup.fantasyfurniture_royal.furniture_set": "Fantasy's Furniture - Royal"
+  "itemGroup.fantasyfurniture_royal.items": "Royal"
 }

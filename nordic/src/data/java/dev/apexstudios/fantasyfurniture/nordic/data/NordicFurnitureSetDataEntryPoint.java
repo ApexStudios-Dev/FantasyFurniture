@@ -1,14 +1,13 @@
 package dev.apexstudios.fantasyfurniture.nordic.data;
 
-import dev.apexstudios.fantasyfurniture.common.data.DataGenContext;
-import dev.apexstudios.fantasyfurniture.nordic.common.NordicFurnitureSet;
-import net.neoforged.bus.api.IEventBus;
+import dev.apexstudios.fantasyfurniture.nordic.NordicFurnitureSet;
+import dev.apexstudios.fantasyfurniture.registry.datagen.FurnitureSetDatagenConfig;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 
-@Mod(NordicFurnitureSet.ID)
+@Mod(value = NordicFurnitureSet.ID, dist = Dist.CLIENT)
 public final class NordicFurnitureSetDataEntryPoint {
-    public NordicFurnitureSetDataEntryPoint(IEventBus modBus) {
-        DataGenContext.wooden(NordicFurnitureSet.REGISTREE, "nordic")
-                .build(modBus);
+    public NordicFurnitureSetDataEntryPoint() {
+        FurnitureSetDatagenConfig.builder(NordicFurnitureSet.FURNITURE_SET).build(NordicFurnitureSet.REGISTREE);
     }
 }

@@ -1,10 +1,62 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "fantasyfurniture_royal:item/bench",
-    "tints": [
+    "type": "minecraft:composite",
+    "models": [
       {
-        "type": "apexcore:dye_color"
+        "type": "minecraft:model",
+        "model": "fantasyfurniture_royal:block/bench_0",
+        "transformation": {
+          "left_rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right_rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "fantasyfurniture_royal:block/bench_1",
+        "transformation": {
+          "left_rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right_rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "translation": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
       }
     ]
   }

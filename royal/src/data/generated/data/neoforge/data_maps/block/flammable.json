@@ -1,0 +1,12 @@
+{
+  "values": {
+    "fantasyfurniture_royal:carpet": {
+      "burn_odds": 20,
+      "ignite_odds": 60
+    },
+    "fantasyfurniture_royal:wool": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    }
+  }
+}

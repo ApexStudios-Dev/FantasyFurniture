@@ -1,7 +1,6 @@
 {
-  "parent": "apexcore:block/carpet_tinted",
+  "parent": "minecraft:block/carpet",
   "textures": {
-    "wool": "fantasyfurniture_royal:block/wool",
-    "wool_tinted": "fantasyfurniture_royal:block/wool_tint"
+    "wool": "fantasyfurniture_royal:block/wool"
   }
 }
