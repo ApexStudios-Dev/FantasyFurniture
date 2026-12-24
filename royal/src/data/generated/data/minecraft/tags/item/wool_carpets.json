@@ -1,20 +1,5 @@
 {
   "values": [
-    "fantasyfurniture_royal:white_carpet",
-    "fantasyfurniture_royal:orange_carpet",
-    "fantasyfurniture_royal:magenta_carpet",
-    "fantasyfurniture_royal:light_blue_carpet",
-    "fantasyfurniture_royal:yellow_carpet",
-    "fantasyfurniture_royal:lime_carpet",
-    "fantasyfurniture_royal:pink_carpet",
-    "fantasyfurniture_royal:gray_carpet",
-    "fantasyfurniture_royal:light_gray_carpet",
-    "fantasyfurniture_royal:cyan_carpet",
-    "fantasyfurniture_royal:purple_carpet",
-    "fantasyfurniture_royal:blue_carpet",
-    "fantasyfurniture_royal:brown_carpet",
-    "fantasyfurniture_royal:green_carpet",
-    "fantasyfurniture_royal:red_carpet",
-    "fantasyfurniture_royal:black_carpet"
+    "fantasyfurniture_royal:carpet"
   ]
 }

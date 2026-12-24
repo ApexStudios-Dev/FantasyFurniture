@@ -5,7 +5,9 @@ import dev.apexstudios.fantasyfurniture.registry.FurnitureKeys;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureSet;
 import dev.apexstudios.fantasyfurniture.registry.dye.DyeSchemes;
 import dev.apexstudios.registree.api.Registree;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -18,8 +20,8 @@ public class RoyalFurnitureSet {
 
     public static final FurnitureSet FURNITURE_SET = FurnitureSet.builder("royal")
             .prefixId(false)
-            // .withDyeScheme(DyeSchemes.blockState(EnumProperty.create("color", DyeColor.class)))
-            .withDyeScheme(DyeSchemes.PER_BLOCK)
+            .withDyeScheme(DyeSchemes.blockState(EnumProperty.create("color", DyeColor.class)))
+            // .withDyeScheme(DyeSchemes.PER_BLOCK)
             .overrideDyeScheme(FurnitureKeys.BRICKS, null)
             .overrideDyeScheme(FurnitureKeys.PAINTING_SMALL, null)
             .overrideDyeScheme(FurnitureKeys.PAINTING_WIDE, null)

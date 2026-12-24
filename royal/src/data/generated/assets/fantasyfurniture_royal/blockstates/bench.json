@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "multi_block_index=0": {
+      "model": "fantasyfurniture_royal:block/bench_0"
+    },
+    "multi_block_index=1": {
+      "model": "fantasyfurniture_royal:block/bench_1"
+    }
+  }
+}
