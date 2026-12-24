@@ -5,6 +5,7 @@ import dev.apexstudios.fantasyfurniture.block.CarpetFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.CeilingHangingSignFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceGateFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.MultiFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.PressurePlateFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.SlabFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.StairFurnitureBlock;
@@ -30,7 +31,7 @@ public interface FurnitureKeys {
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<BaseFurnitureBlock> BENCH = FurnitureKey.of(
+    FurnitureKey<MultiFurnitureBlock> BENCH = FurnitureKey.of(
             "bench",
             BlockBehaviour.Properties::noOcclusion
     );

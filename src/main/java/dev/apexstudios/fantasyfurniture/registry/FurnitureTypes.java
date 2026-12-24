@@ -5,6 +5,7 @@ import dev.apexstudios.fantasyfurniture.block.CeilingHangingSignFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceGateFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.MultiFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.PressurePlateFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.SlabFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.StairFurnitureBlock;
@@ -32,7 +33,7 @@ public interface FurnitureTypes {
 
     FurnitureType<BaseFurnitureBlock> CHAIR = simple(BaseFurnitureBlock::new);
     FurnitureType<BaseFurnitureBlock> STOOL = simple(BaseFurnitureBlock::new);
-    FurnitureType<BaseFurnitureBlock> BENCH = simple(BaseFurnitureBlock::new);
+    FurnitureType<MultiFurnitureBlock> BENCH = simple(MultiFurnitureBlock::new);
     FurnitureType<BaseFurnitureBlock> SOFA = simple(BaseFurnitureBlock::new);
     FurnitureType<BaseFurnitureBlock> CUSHION = simple(BaseFurnitureBlock::new);
 

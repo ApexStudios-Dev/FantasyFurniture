@@ -322,7 +322,7 @@ public interface FurnitureModels {
     static FurnitureDatagenHandler.Builder<ModelProviderContext, ?> registerDefaults(FurnitureDatagenHandler.Builder<ModelProviderContext, ?> models) {
         return models.addAction(FurnitureKeys.CHAIR, FurnitureModels.customSimpleModel())
                 .addAction(FurnitureKeys.STOOL, FurnitureModels.customSimpleModel())
-                .addAction(FurnitureKeys.BENCH, FurnitureModels.customSimpleModel())
+                .addAction(FurnitureKeys.BENCH, FurnitureModels.multiBlock())
                 .addAction(FurnitureKeys.SOFA, FurnitureModels.customSimpleModel())
                 .addAction(FurnitureKeys.CUSHION, FurnitureModels.customSimpleModel())
                 .addAction(FurnitureKeys.BED_SINGLE, FurnitureModels.customSimpleModel())
