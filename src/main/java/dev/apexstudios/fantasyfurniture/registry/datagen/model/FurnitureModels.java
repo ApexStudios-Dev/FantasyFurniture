@@ -1,5 +1,7 @@
 package dev.apexstudios.fantasyfurniture.registry.datagen.model;
 
+import com.mojang.math.Transformation;
+import dev.apexstudios.apexcore.api.multiblock.IMultiBlock;
 import dev.apexstudios.fantasyfurniture.block.CarpetFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.CeilingHangingSignFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceFurnitureBlock;
@@ -9,22 +11,28 @@ import dev.apexstudios.fantasyfurniture.block.PressurePlateFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.SlabFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.StairFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.StandingSignFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.client.model.SplitModelBuilder;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKey;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKeys;
 import dev.apexstudios.fantasyfurniture.registry.datagen.FurnitureDatagenHandler;
+import java.util.ArrayList;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
+import org.joml.Vector3f;
 
 public interface FurnitureModels {
     static Identifier path(FurnitureDatagenHandler.Entry<?> entry, FurnitureKey<?> source) {
@@ -84,6 +92,46 @@ public interface FurnitureModels {
             var modelId = ModelTemplates.CUBE_ALL.create(block, mapping, context.blockModels().modelOutput);
             context.blockModels().blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(modelId)));
             itemModel(context, entry, modelId);
+        };
+    }
+
+    static <TBlock extends Block & IFurnitureBlock & IMultiBlock>FurnitureDatagenHandler.Action<ModelProviderContext, TBlock> multiBlock() {
+        return (context, entry) -> {
+            var block = entry.entry().block().value();
+            var multiBlock = block.multiBlockInfo();
+
+            var modelPath = ModelLocationUtils.getModelLocation(block);
+            var itemModels = new ArrayList<ItemModel.Unbaked>();
+
+            var blockState = MultiVariantGenerator.dispatch(block)
+                    .with(PropertyDispatch.initial(multiBlock.property()).generate(i -> {
+                        var local = multiBlock.get(i);
+                        var model = ExtendedModelTemplateBuilder.builder()
+                                .customLoader(SplitModelBuilder::new, split -> split.masterModel(modelPath).offset(local))
+                                .build();
+
+                        var sectionPath = model.create(
+                                modelPath.withSuffix("_" + i),
+                                new TextureMapping(),
+                                context.blockModels().modelOutput
+                        );
+
+                        itemModels.add(ItemModelUtils.plainModel(sectionPath, new Transformation(
+                                new Vector3f(local),
+                                null,
+                                null,
+                                null
+                        )));
+
+                        return BlockModelGenerators.plainVariant(sectionPath);
+                    }));
+
+            context.blockModels().blockStateOutput.accept(blockState);
+
+            context.itemModels().itemModelOutput.accept(
+                    entry.entry().item().value(),
+                    ItemModelUtils.composite(itemModels.toArray(ItemModel.Unbaked[]::new))
+            );
         };
     }
 
