@@ -16,7 +16,6 @@ public class NordicFurnitureSet {
 
     public static final FurnitureSet FURNITURE_SET = FurnitureSet.builder("nordic")
             .prefixId(false)
-            .withBundle(FurnitureBundles.CORE)
             .withBundle(FurnitureBundles.WOOL_SET)
             .withBundle(FurnitureBundles.baseWooden(WOOD_TYPE).build())
             .build(REGISTREE);

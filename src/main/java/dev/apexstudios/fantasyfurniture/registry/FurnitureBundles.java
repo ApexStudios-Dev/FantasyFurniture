@@ -13,66 +13,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public interface FurnitureBundles {
-    FurnitureBundle SEATING = builder()
-            .with(FurnitureKeys.CHAIR, FurnitureTypes.CHAIR)
-            .with(FurnitureKeys.STOOL, FurnitureTypes.STOOL)
-            .with(FurnitureKeys.BENCH, FurnitureTypes.BENCH)
-            .with(FurnitureKeys.SOFA, FurnitureTypes.SOFA)
-            .with(FurnitureKeys.CUSHION, FurnitureTypes.CUSHION)
-            .build();
-
-    FurnitureBundle BEDS = builder()
-            .with(FurnitureKeys.BED_SINGLE, FurnitureTypes.BED_SINGLE)
-            .with(FurnitureKeys.BED_DOUBLE, FurnitureTypes.BED_DOUBLE)
-            .build();
-
-    FurnitureBundle TABLES = builder()
-            .with(FurnitureKeys.TABLE, FurnitureTypes.TABLE)
-            .with(FurnitureKeys.DESK, FurnitureTypes.DESK)
-            .with(FurnitureKeys.COUNTER, FurnitureTypes.COUNTER)
-            .with(FurnitureKeys.SHELF, FurnitureTypes.SHELF)
-            .build();
-
-    FurnitureBundle STORAGE = builder()
-            .with(FurnitureKeys.CHEST, FurnitureTypes.CHEST)
-            .with(FurnitureKeys.DRAWER, FurnitureTypes.DRAWER)
-            .with(FurnitureKeys.DRESSER, FurnitureTypes.DRESSER)
-            .with(FurnitureKeys.BOOKSHELF, FurnitureTypes.BOOKSHELF)
-            .with(FurnitureKeys.WARDROBE, FurnitureTypes.WARDROBE)
-            .with(FurnitureKeys.LOCKBOX, FurnitureTypes.LOCKBOX)
-            .with(FurnitureKeys.OVEN, FurnitureTypes.OVEN)
-            .build();
-
-    FurnitureBundle LIGHTING = builder()
-            .with(FurnitureKeys.CHANDELIER, FurnitureTypes.CHANDELIER)
-            .with(FurnitureKeys.FLOOR_LIGHT, FurnitureTypes.FLOOR_LIGHT)
-            .with(FurnitureKeys.WALL_LIGHT, FurnitureTypes.WALL_LIGHT)
-            .build();
-
-    FurnitureBundle DOORS = builder()
-            .with(FurnitureKeys.DOOR_SINGLE, FurnitureTypes.DOOR_SINGLE)
-            .with(FurnitureKeys.DOOR_DOUBLE, FurnitureTypes.DOOR_DOUBLE)
-            .build();
-
-    FurnitureBundle PAINTINGS = builder()
-            .with(FurnitureKeys.PAINTING_SMALL, FurnitureTypes.PAINTING_SMALL)
-            .with(FurnitureKeys.PAINTING_WIDE, FurnitureTypes.PAINTING_WIDE)
-            .build();
-
-    FurnitureBundle STRUCTURAL_DECOR = builder()
-            .with(DOORS)
-            .with(PAINTINGS)
-            .build();
-
-    FurnitureBundle CORE = builder()
-            .with(SEATING)
-            .with(BEDS)
-            .with(TABLES)
-            .with(STORAGE)
-            .with(LIGHTING)
-            .with(STRUCTURAL_DECOR)
-            .build();
-
     FurnitureBundle WOOL_SET = builder()
             .with(
                     FurnitureKeys.WOOL,
@@ -88,13 +28,45 @@ public interface FurnitureBundles {
             )
             .build();
 
-    static <TBlock extends Block & IFurnitureBlock> FurnitureBundle.Builder vanillaBlockSet(
+    static <TBlock extends Block & IFurnitureBlock> FurnitureBundle.Builder blockSet(
             FurnitureKey<TBlock> baseBlock,
             FurnitureType<TBlock> baseBlockType,
             WoodType woodType
     ) {
         return builder()
                 .with(baseBlock, baseBlockType)
+                .with(FurnitureKeys.CHAIR, FurnitureTypes.CHAIR)
+                .with(FurnitureKeys.STOOL, FurnitureTypes.STOOL)
+                .with(FurnitureKeys.BENCH, FurnitureTypes.BENCH)
+                .with(FurnitureKeys.SOFA, FurnitureTypes.SOFA)
+                .with(FurnitureKeys.CUSHION, FurnitureTypes.CUSHION)
+
+                .with(FurnitureKeys.BED_SINGLE, FurnitureTypes.BED_SINGLE)
+                .with(FurnitureKeys.BED_DOUBLE, FurnitureTypes.BED_DOUBLE)
+
+                .with(FurnitureKeys.TABLE, FurnitureTypes.TABLE)
+                .with(FurnitureKeys.DESK, FurnitureTypes.DESK)
+                .with(FurnitureKeys.COUNTER, FurnitureTypes.COUNTER)
+                .with(FurnitureKeys.SHELF, FurnitureTypes.SHELF)
+
+                .with(FurnitureKeys.CHEST, FurnitureTypes.CHEST)
+                .with(FurnitureKeys.DRAWER, FurnitureTypes.DRAWER)
+                .with(FurnitureKeys.DRESSER, FurnitureTypes.DRESSER)
+                .with(FurnitureKeys.BOOKSHELF, FurnitureTypes.BOOKSHELF)
+                .with(FurnitureKeys.WARDROBE, FurnitureTypes.WARDROBE)
+                .with(FurnitureKeys.LOCKBOX, FurnitureTypes.LOCKBOX)
+                .with(FurnitureKeys.OVEN, FurnitureTypes.OVEN)
+
+                .with(FurnitureKeys.CHANDELIER, FurnitureTypes.CHANDELIER)
+                .with(FurnitureKeys.FLOOR_LIGHT, FurnitureTypes.FLOOR_LIGHT)
+                .with(FurnitureKeys.WALL_LIGHT, FurnitureTypes.WALL_LIGHT)
+
+                .with(FurnitureKeys.DOOR_SINGLE, FurnitureTypes.doorMultiBlock(woodType.setType()))
+                .with(FurnitureKeys.DOOR_DOUBLE, FurnitureTypes.doorMultiBlock(woodType.setType()))
+
+                .with(FurnitureKeys.PAINTING_SMALL, FurnitureTypes.PAINTING_SMALL)
+                .with(FurnitureKeys.PAINTING_WIDE, FurnitureTypes.PAINTING_WIDE)
+
                 .with(FurnitureKeys.STAIRS, FurnitureTypes.stairs(baseBlock))
                 .with(FurnitureKeys.SLAB, FurnitureTypes.SLAB)
                 .with(FurnitureKeys.FENCE, FurnitureTypes.FENCE)
@@ -118,7 +90,7 @@ public interface FurnitureBundles {
             FurnitureType<TBlock> baseBlockType,
             WoodType woodType
     ) {
-        return vanillaBlockSet(baseBlock, baseBlockType, woodType)
+        return blockSet(baseBlock, baseBlockType, woodType)
                 .baseBlockProperties(properties -> properties
                         .mapColor(MapColor.STONE)
                         .instrument(NoteBlockInstrument.BASEDRUM)
@@ -133,7 +105,7 @@ public interface FurnitureBundles {
             FurnitureType<TBlock> baseBlockType,
             WoodType woodType
     ) {
-        return vanillaBlockSet(baseBlock, baseBlockType, woodType)
+        return blockSet(baseBlock, baseBlockType, woodType)
                 .baseBlockProperties(properties -> properties
                         .mapColor(MapColor.WOOD)
                         .instrument(NoteBlockInstrument.BASS)

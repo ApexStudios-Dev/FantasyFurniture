@@ -1,0 +1,5 @@
+{
+  "loader": "fantasyfurniture:split_model",
+  "mirror": true,
+  "model": "fantasyfurniture_nordic:block/door_single"
+}

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "fantasyfurniture_nordic:block/painting_wide"
+    "multi_block_index=0": {
+      "model": "fantasyfurniture_nordic:block/painting_wide_0"
+    },
+    "multi_block_index=1": {
+      "model": "fantasyfurniture_nordic:block/painting_wide_1"
     }
   }
 }

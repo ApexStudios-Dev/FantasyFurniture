@@ -1,11 +1,16 @@
 package dev.apexstudios.fantasyfurniture.registry;
 
+import dev.apexstudios.apexcore.api.multiblock.IMultiBlock;
+import dev.apexstudios.apexcore.api.multiblock.MultiBlockInfo;
 import dev.apexstudios.fantasyfurniture.block.BaseFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.CeilingHangingSignFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceGateFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureBedMultiBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureDoorMultiBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureMultiBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureMultiBlockInfos;
 import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
-import dev.apexstudios.fantasyfurniture.block.MultiFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.PressurePlateFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.SlabFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.StairFurnitureBlock;
@@ -31,36 +36,34 @@ public interface FurnitureTypes {
     FurnitureType<SlabFurnitureBlock> SLAB = simple(SlabFurnitureBlock::new);
     FurnitureType<FenceFurnitureBlock> FENCE = simple(FenceFurnitureBlock::new);
 
-    FurnitureType<BaseFurnitureBlock> CHAIR = simple(BaseFurnitureBlock::new);
+    FurnitureType<FurnitureMultiBlock> CHAIR = multiBlock(FurnitureMultiBlockInfos.TALL, FurnitureMultiBlock::new);
     FurnitureType<BaseFurnitureBlock> STOOL = simple(BaseFurnitureBlock::new);
-    FurnitureType<MultiFurnitureBlock> BENCH = simple(MultiFurnitureBlock::new);
+    FurnitureType<FurnitureMultiBlock> BENCH = multiBlock(FurnitureMultiBlockInfos.WIDE_X, FurnitureMultiBlock::new);
     FurnitureType<BaseFurnitureBlock> SOFA = simple(BaseFurnitureBlock::new);
     FurnitureType<BaseFurnitureBlock> CUSHION = simple(BaseFurnitureBlock::new);
 
-    FurnitureType<BaseFurnitureBlock> BED_SINGLE = simple(BaseFurnitureBlock::new);
-    FurnitureType<BaseFurnitureBlock> BED_DOUBLE = simple(BaseFurnitureBlock::new);
+    FurnitureType<FurnitureBedMultiBlock> BED_SINGLE = multiBlock(FurnitureMultiBlockInfos.BED_SINGLE, FurnitureBedMultiBlock::new);
+    FurnitureType<FurnitureBedMultiBlock> BED_DOUBLE = multiBlock(FurnitureMultiBlockInfos.BED_DOUBLE, FurnitureBedMultiBlock::new);
 
     FurnitureType<BaseFurnitureBlock> TABLE = simple(BaseFurnitureBlock::new);
-    FurnitureType<BaseFurnitureBlock> DESK = simple(BaseFurnitureBlock::new);
+    FurnitureType<FurnitureMultiBlock> DESK = multiBlock(FurnitureMultiBlockInfos.WIDE_X, FurnitureMultiBlock::new);
     FurnitureType<BaseFurnitureBlock> COUNTER = simple(BaseFurnitureBlock::new);
     FurnitureType<BaseFurnitureBlock> SHELF = simple(BaseFurnitureBlock::new);
 
-    FurnitureType<BaseFurnitureBlock> CHEST = simple(BaseFurnitureBlock::new);
+    FurnitureType<FurnitureMultiBlock> CHEST = multiBlock(FurnitureMultiBlockInfos.WIDE_X, FurnitureMultiBlock::new);
     FurnitureType<BaseFurnitureBlock> DRAWER = simple(BaseFurnitureBlock::new);
-    FurnitureType<BaseFurnitureBlock> DRESSER = simple(BaseFurnitureBlock::new);
-    FurnitureType<BaseFurnitureBlock> BOOKSHELF = simple(BaseFurnitureBlock::new);
-    FurnitureType<BaseFurnitureBlock> WARDROBE = simple(BaseFurnitureBlock::new);
+    FurnitureType<FurnitureMultiBlock> DRESSER = multiBlock(FurnitureMultiBlockInfos.WIDE_X, FurnitureMultiBlock::new);
+    FurnitureType<FurnitureMultiBlock> BOOKSHELF = multiBlock(FurnitureMultiBlockInfos.BOOKSHELF, FurnitureMultiBlock::new);
+    FurnitureType<FurnitureMultiBlock> WARDROBE = multiBlock(FurnitureMultiBlockInfos.WARDROBE, FurnitureMultiBlock::new);
     FurnitureType<BaseFurnitureBlock> LOCKBOX = simple(BaseFurnitureBlock::new);
     FurnitureType<BaseFurnitureBlock> OVEN = simple(BaseFurnitureBlock::new);
 
     FurnitureType<BaseFurnitureBlock> CHANDELIER = simple(BaseFurnitureBlock::new);
-    FurnitureType<BaseFurnitureBlock> FLOOR_LIGHT = simple(BaseFurnitureBlock::new);
+    FurnitureType<FurnitureMultiBlock> FLOOR_LIGHT = multiBlock(FurnitureMultiBlockInfos.TALL, FurnitureMultiBlock::new);
     FurnitureType<BaseFurnitureBlock> WALL_LIGHT = simple(BaseFurnitureBlock::new);
 
-    FurnitureType<BaseFurnitureBlock> DOOR_SINGLE = simple(BaseFurnitureBlock::new);
-    FurnitureType<BaseFurnitureBlock> DOOR_DOUBLE = simple(BaseFurnitureBlock::new);
     FurnitureType<BaseFurnitureBlock> PAINTING_SMALL = simple(BaseFurnitureBlock::new);
-    FurnitureType<BaseFurnitureBlock> PAINTING_WIDE = simple(BaseFurnitureBlock::new);
+    FurnitureType<FurnitureMultiBlock> PAINTING_WIDE = multiBlock(FurnitureMultiBlockInfos.WIDE_X, FurnitureMultiBlock::new);
 
     static <TBlock extends Block & IFurnitureBlock> FurnitureType<TBlock> simpleWithContext(
             FurnitureBlockFactory<TBlock> blockFactory,
@@ -95,6 +98,17 @@ public interface FurnitureTypes {
                 (_, blocks, key, properties) -> blockFactory.create(blocks, key, properties),
                 itemFactory
         );
+    }
+
+    static <TBlock extends Block & IFurnitureBlock & IMultiBlock> FurnitureType<TBlock> multiBlockWithContext(MultiBlockInfo multiBlockInfo, FurnitureBlockFactory.MultiBlock<TBlock> blockFactory) {
+        return simpleWithContext(
+                (context, blocks, key, properties) -> blockFactory.create(context, blocks, key, multiBlockInfo, properties),
+                BlockItem::new
+        );
+    }
+
+    static <TBlock extends Block & IFurnitureBlock & IMultiBlock> FurnitureType<TBlock> multiBlock(MultiBlockInfo multiBlockInfo, FurnitureBlockFactory.MultiBlock.WithoutContext<TBlock> blockFactory) {
+        return simple((blocks, key, properties) -> blockFactory.create(blocks, key, multiBlockInfo, properties));
     }
 
     static FurnitureType<StandingSignFurnitureBlock> sign(WoodType woodType) {
@@ -187,5 +201,14 @@ public interface FurnitureTypes {
                 blockSetType,
                 properties
         ));
+    }
+
+    static FurnitureType<FurnitureDoorMultiBlock> doorMultiBlock(BlockSetType blockSetType) {
+        return multiBlock(
+                FurnitureMultiBlockInfos.DOOR,
+                (blocks, key, multiBlockInfo, properties) -> new FurnitureDoorMultiBlock(
+                        blocks, key, multiBlockInfo, blockSetType, properties
+                )
+        );
     }
 }

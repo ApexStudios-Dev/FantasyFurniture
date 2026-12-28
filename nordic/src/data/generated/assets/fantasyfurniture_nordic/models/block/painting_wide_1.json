@@ -1,0 +1,9 @@
+{
+  "loader": "fantasyfurniture:split_model",
+  "model": "fantasyfurniture_nordic:block/painting_wide",
+  "offset": [
+    -1,
+    0,
+    0
+  ]
+}

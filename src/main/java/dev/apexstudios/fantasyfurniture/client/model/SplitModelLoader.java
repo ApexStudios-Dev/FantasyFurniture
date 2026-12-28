@@ -52,7 +52,9 @@ public final class SplitModelLoader implements UnbakedModelLoader<UnbakedModel> 
             );
         }
 
-        return splitModel(master, offset);
+        var mirror = GsonHelper.getAsBoolean(wrapperJson, "mirror", false);
+
+        return splitModel(master, offset, mirror);
     }
 
     private CuboidModel parseMaster(JsonObject wrapperJson, JsonDeserializationContext context) throws JsonParseException {
@@ -86,7 +88,74 @@ public final class SplitModelLoader implements UnbakedModelLoader<UnbakedModel> 
         return master;
     }
 
-    private UnbakedModel splitModel(CuboidModel master, Vector3ic offset) throws JsonParseException {
+    private CuboidModelElement transformElement(CuboidModelElement element, boolean mirror) {
+        if(!mirror) {
+            return element;
+        }
+
+        var from = new Vector3f(element.from());
+        var to = new Vector3f(element.to());
+
+        var oldFromZ = from.z();
+        var oldToZ = to.z();
+        from.z = 16F - oldToZ;
+        to.z = 16F - oldFromZ;
+
+        var mirroredFaces = new EnumMap<Direction, CuboidFace>(Direction.class);
+
+        for(var entry : element.faces().entrySet()) {
+            var dir = entry.getKey();
+            var face = entry.getValue();
+            var newDir = dir.getAxis() == Direction.Axis.Z ? dir.getOpposite() : dir;
+            mirroredFaces.put(newDir, mirrorFaceZ(dir, face));
+        }
+
+        return new CuboidModelElement(
+                from,
+                to,
+                mirroredFaces,
+                element.rotation(),
+                element.shadeDirectionOverride(),
+                element.lightEmission(),
+                element.faceData()
+        );
+    }
+
+    private CuboidFace mirrorFaceZ(Direction dir, CuboidFace face) {
+        var cull = face.cullForDirection();
+
+        if(cull != null && cull.getAxis() == Direction.Axis.Z) {
+            cull = cull.getOpposite();
+        }
+
+        var uvs = face.uvs();
+
+        if(uvs != null) {
+            if(dir.getAxis().isHorizontal()) {
+                uvs = new CuboidFace.UVs(
+                        uvs.maxU(), uvs.minV(),
+                        uvs.minU(), uvs.maxV()
+                );
+            } else {
+                uvs = new CuboidFace.UVs(
+                        uvs.minU(), uvs.maxV(),
+                        uvs.maxU(), uvs.minV()
+                );
+            }
+        }
+
+        return new CuboidFace(
+                cull,
+                face.tintIndex(),
+                face.texture(),
+                uvs,
+                face.rotation(),
+                face.faceData(),
+                new MutableObject<>()
+        );
+    }
+
+    private UnbakedModel splitModel(CuboidModel master, Vector3ic offset, boolean mirror) throws JsonParseException {
         if(!(master.geometry() instanceof UnbakedCuboidGeometry(var elements))) {
             return EmptyModel.INSTANCE;
         }
@@ -96,7 +165,7 @@ public final class SplitModelLoader implements UnbakedModelLoader<UnbakedModel> 
         var cellMax = new Vector3f(cellMin).add(16F, 16F, 16F);
 
         for(var element : elements) {
-            var sliced = sliceElement(element, offset, cellMin, cellMax);
+            var sliced = sliceElement(element, offset, cellMin, cellMax, mirror);
 
             if(sliced != null) {
                 sectionElements.add(sliced);
@@ -120,14 +189,28 @@ public final class SplitModelLoader implements UnbakedModelLoader<UnbakedModel> 
             CuboidModelElement element,
             Vector3ic offset,
             Vector3fc cellMin,
-            Vector3fc cellMax
+            Vector3fc cellMax,
+            boolean mirror
     ) {
+        element = transformElement(element, mirror);
         var from = element.from();
         var to = element.to();
         var originalRotation = element.rotation();
 
         if(originalRotation != null) {
-            if(!box(from, to).equals(offset)) {
+            var center = from.add(to, new Vector3f()).mul(.5F);
+            var pivotPx = originalRotation.origin().mul(16F, new Vector3f());
+            center.sub(pivotPx);
+            originalRotation.transform().transformDirection(center);
+            center.add(pivotPx);
+
+            var rotBox = new Vector3i(
+                    (int) Math.floor(center.x() / 16F),
+                    (int) Math.floor(center.y() / 16F),
+                    (int) Math.floor(center.z() / 16F)
+            );
+
+            if(!rotBox.equals(offset)) {
                 return null;
             }
 

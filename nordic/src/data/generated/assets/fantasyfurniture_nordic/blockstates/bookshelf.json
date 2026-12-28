@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
-      "model": "fantasyfurniture_nordic:block/bookshelf"
+    "multi_block_index=0": {
+      "model": "fantasyfurniture_nordic:block/bookshelf_0"
+    },
+    "multi_block_index=1": {
+      "model": "fantasyfurniture_nordic:block/bookshelf_1"
+    },
+    "multi_block_index=2": {
+      "model": "fantasyfurniture_nordic:block/bookshelf_2"
+    },
+    "multi_block_index=3": {
+      "model": "fantasyfurniture_nordic:block/bookshelf_3"
     }
   }
 }

@@ -12,6 +12,7 @@ import org.jspecify.annotations.Nullable;
 public final class SplitModelBuilder extends CustomLoaderBuilder {
     private @Nullable Identifier masterModel;
     private final Vector3i offset = new Vector3i();
+    private boolean mirror = false;
 
     public SplitModelBuilder() {
         super(SplitModelLoader.REGISTRY_NAME, false);
@@ -32,6 +33,11 @@ public final class SplitModelBuilder extends CustomLoaderBuilder {
         return this;
     }
 
+    public SplitModelBuilder mirror(boolean mirror) {
+        this.mirror = mirror;
+        return this;
+    }
+
     @Override
     public JsonObject toJson(JsonObject json) {
         json = super.toJson(json);
@@ -44,6 +50,10 @@ public final class SplitModelBuilder extends CustomLoaderBuilder {
             offset.add(this.offset.y());
             offset.add(this.offset.z());
             json.add("offset", offset);
+        }
+
+        if(mirror) {
+            json.addProperty("mirror", mirror);
         }
 
         return json;

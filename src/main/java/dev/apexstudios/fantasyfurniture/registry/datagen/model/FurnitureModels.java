@@ -1,22 +1,26 @@
 package dev.apexstudios.fantasyfurniture.registry.datagen.model;
 
+import com.mojang.math.Quadrant;
 import com.mojang.math.Transformation;
 import dev.apexstudios.apexcore.api.multiblock.IMultiBlock;
 import dev.apexstudios.fantasyfurniture.block.CarpetFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.CeilingHangingSignFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceGateFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureDoorMultiBlock;
 import dev.apexstudios.fantasyfurniture.block.IFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.PressurePlateFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.SlabFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.StairFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.StandingSignFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.TrapDoorFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.client.model.SplitModelBuilder;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureEntry;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKey;
 import dev.apexstudios.fantasyfurniture.registry.FurnitureKeys;
 import dev.apexstudios.fantasyfurniture.registry.datagen.FurnitureDatagenHandler;
 import java.util.ArrayList;
+import java.util.function.BiConsumer;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
@@ -26,11 +30,14 @@ import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
 import org.joml.Vector3f;
 
@@ -95,38 +102,156 @@ public interface FurnitureModels {
         };
     }
 
-    static <TBlock extends Block & IFurnitureBlock & IMultiBlock>FurnitureDatagenHandler.Action<ModelProviderContext, TBlock> multiBlock() {
+    static <TBlock extends Block & IFurnitureBlock & IMultiBlock> MultiVariantGenerator multiBlockState(BlockModelGenerators blockModels, TBlock block, BiConsumer<Integer, Identifier> modelConsumer) {
+        var multiBlock = block.multiBlockInfo();
+        var modelPath = ModelLocationUtils.getModelLocation(block);
+
+        return MultiVariantGenerator.dispatch(block)
+                .with(PropertyDispatch.initial(multiBlock.property()).generate(i -> {
+                    var local = multiBlock.get(i);
+                    var model = ExtendedModelTemplateBuilder.builder()
+                            .customLoader(SplitModelBuilder::new, split -> split.masterModel(modelPath).offset(local))
+                            .build();
+
+                    var sectionPath = model.create(
+                            modelPath.withSuffix("_" + i),
+                            new TextureMapping(),
+                            blockModels.modelOutput
+                    );
+
+                    modelConsumer.accept(i, sectionPath);
+                    return BlockModelGenerators.plainVariant(sectionPath);
+                }));
+    }
+
+    static <TBlock extends Block & IFurnitureBlock & IMultiBlock> FurnitureDatagenHandler.Action<ModelProviderContext, TBlock> multiBlock() {
+        return (context, entry) -> {
+            var block = entry.entry().block().value();
+            var itemModels = new ArrayList<ItemModel.Unbaked>();
+
+            context.blockModels().blockStateOutput.accept(multiBlockState(context.blockModels(), block, (index, modelPath) -> {
+                itemModels.add(ItemModelUtils.plainModel(modelPath, new Transformation(
+                        new Vector3f(block.multiBlockInfo().get(index)),
+                        null,
+                        null,
+                        null
+                )));
+            }));
+
+            context.itemModels().itemModelOutput.accept(
+                    entry.entry().item().value(),
+                    ItemModelUtils.composite(itemModels.toArray(ItemModel.Unbaked[]::new))
+            );
+        };
+    }
+
+    static <TBlock extends Block & IFurnitureBlock & IMultiBlock> FurnitureDatagenHandler.Action<ModelProviderContext, TBlock> multiBlockFacing() {
+        return (context, entry) -> {
+            var block = entry.entry().block().value();
+            var itemModels = new ArrayList<ItemModel.Unbaked>();
+
+            context.blockModels().blockStateOutput.accept(multiBlockState(context.blockModels(), block, (index, modelPath) -> {
+                itemModels.add(ItemModelUtils.plainModel(modelPath, new Transformation(
+                        new Vector3f(block.multiBlockInfo().get(index)),
+                        null,
+                        null,
+                        null
+                )));
+            }).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+
+            context.itemModels().itemModelOutput.accept(
+                    entry.entry().item().value(),
+                    ItemModelUtils.composite(itemModels.toArray(ItemModel.Unbaked[]::new))
+            );
+        };
+    }
+
+    static <TBlock extends Block & IFurnitureBlock & IMultiBlock> FurnitureDatagenHandler.Action<ModelProviderContext, TBlock> multiBlockFacingAlt() {
+        return (context, entry) -> {
+            var block = entry.entry().block().value();
+            var itemModels = new ArrayList<ItemModel.Unbaked>();
+
+            context.blockModels().blockStateOutput.accept(multiBlockState(context.blockModels(), block, (index, modelPath) -> {
+                itemModels.add(ItemModelUtils.plainModel(modelPath, new Transformation(
+                        new Vector3f(block.multiBlockInfo().get(index)),
+                        null,
+                        null,
+                        null
+                )));
+            }).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT));
+
+            context.itemModels().itemModelOutput.accept(
+                    entry.entry().item().value(),
+                    ItemModelUtils.composite(itemModels.toArray(ItemModel.Unbaked[]::new))
+            );
+        };
+    }
+
+    static FurnitureDatagenHandler.Action<ModelProviderContext, FurnitureDoorMultiBlock> doorMultiBlock() {
         return (context, entry) -> {
             var block = entry.entry().block().value();
             var multiBlock = block.multiBlockInfo();
 
             var modelPath = ModelLocationUtils.getModelLocation(block);
             var itemModels = new ArrayList<ItemModel.Unbaked>();
+            var models = new Identifier[multiBlock.size()][2];
 
-            var blockState = MultiVariantGenerator.dispatch(block)
-                    .with(PropertyDispatch.initial(multiBlock.property()).generate(i -> {
-                        var local = multiBlock.get(i);
-                        var model = ExtendedModelTemplateBuilder.builder()
-                                .customLoader(SplitModelBuilder::new, split -> split.masterModel(modelPath).offset(local))
-                                .build();
+            for(var i = 0; i < multiBlock.size(); i++) {
+                var local = multiBlock.get(i);
 
-                        var sectionPath = model.create(
-                                modelPath.withSuffix("_" + i),
-                                new TextureMapping(),
-                                context.blockModels().modelOutput
-                        );
+                for(var m = 0; m < 2; m++) {
+                    var mirror = m == 1;
+                    var suffix = mirror ? "_left" : "_right";
 
-                        itemModels.add(ItemModelUtils.plainModel(sectionPath, new Transformation(
+                    var model = ExtendedModelTemplateBuilder.builder()
+                            .customLoader(SplitModelBuilder::new, split -> split
+                                    .masterModel(modelPath)
+                                    .offset(local)
+                                    .mirror(mirror)
+                            )
+                            .build();
+
+                    models[i][m] = model.create(
+                            modelPath.withSuffix("_" + i + suffix),
+                            new TextureMapping(),
+                            context.blockModels().modelOutput
+                    );
+
+                    if(!mirror) {
+                        itemModels.add(ItemModelUtils.plainModel(models[i][m], new Transformation(
                                 new Vector3f(local),
                                 null,
                                 null,
                                 null
                         )));
+                    }
+                }
+            }
 
-                        return BlockModelGenerators.plainVariant(sectionPath);
-                    }));
+            context.blockModels().blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+                    .with(PropertyDispatch.initial(multiBlock.property(), DoorBlock.FACING, DoorBlock.OPEN, DoorBlock.HINGE).generate((i, facing, open, hinge) -> {
+                        var mirror = (hinge == DoorHingeSide.LEFT) ^ open;
+                        var sectionPath = models[i][mirror ? 1 : 0];
 
-            context.blockModels().blockStateOutput.accept(blockState);
+                        var yRotation = switch(facing) {
+                            case SOUTH -> 90;
+                            case WEST -> 180;
+                            case NORTH -> 270;
+                            default -> 0;
+                        };
+
+                        if(open) {
+                            yRotation = (yRotation + (hinge == DoorHingeSide.LEFT ? 90 : 270)) % 360;
+                        }
+
+                        var variant = BlockModelGenerators.plainVariant(sectionPath);
+
+                        if(yRotation == 0) {
+                            return variant;
+                        }
+
+                        return variant.with(VariantMutator.Y_ROT.withValue(Quadrant.parseJson(yRotation)));
+                    })));
 
             context.itemModels().itemModelOutput.accept(
                     entry.entry().item().value(),
@@ -319,6 +444,25 @@ public interface FurnitureModels {
         };
     }
 
+    static FurnitureDatagenHandler.Action<ModelProviderContext, TrapDoorFurnitureBlock> trapdoor() {
+        return (context, entry) -> {
+            var block = entry.entry().block().value();
+            var mapping = TextureMapping.defaultTexture(block);
+            var top = ModelTemplates.TRAPDOOR_TOP.create(block, mapping, context.blockModels().modelOutput);
+            var bottom = ModelTemplates.TRAPDOOR_BOTTOM.create(block, mapping, context.blockModels().modelOutput);
+            var open = ModelTemplates.TRAPDOOR_OPEN.create(block, mapping, context.blockModels().modelOutput);
+
+            context.blockModels().blockStateOutput.accept(BlockModelGenerators.createTrapdoor(
+                    block,
+                    BlockModelGenerators.plainVariant(top),
+                    BlockModelGenerators.plainVariant(bottom),
+                    BlockModelGenerators.plainVariant(open)
+            ));
+
+            itemModel(context, entry, bottom);
+        };
+    }
+
     static FurnitureDatagenHandler.Builder<ModelProviderContext, ?> registerDefaults(FurnitureDatagenHandler.Builder<ModelProviderContext, ?> models) {
         return models.addAction(FurnitureKeys.CHAIR, FurnitureModels.customSimpleModel())
                 .addAction(FurnitureKeys.STOOL, FurnitureModels.customSimpleModel())
@@ -352,7 +496,7 @@ public interface FurnitureModels {
                 .addAction(FurnitureKeys.FENCE, FurnitureModels.fence(FurnitureKeys.PLANKS))
                 .addAction(FurnitureKeys.FENCE_GATE, FurnitureModels.fenceGate(FurnitureKeys.PLANKS))
                 .addAction(FurnitureKeys.PRESSURE_PLATE, FurnitureModels.pressurePlate(FurnitureKeys.PLANKS))
-                .addAction(FurnitureKeys.TRAPDOOR, FurnitureModels.customHorizontalModel())
+                .addAction(FurnitureKeys.TRAPDOOR, FurnitureModels.trapdoor())
                 .addAction(FurnitureKeys.SIGN, FurnitureModels.sign(FurnitureKeys.PLANKS))
                 .addAction(FurnitureKeys.HANGING_SIGN, FurnitureModels.hangingSign(FurnitureKeys.PLANKS))
                 .addAction(FurnitureKeys.WOOL, FurnitureModels.texturedCubeAll())

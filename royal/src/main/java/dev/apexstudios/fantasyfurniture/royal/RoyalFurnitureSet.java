@@ -36,7 +36,6 @@ public class RoyalFurnitureSet {
             .overrideDyeScheme(FurnitureKeys.PRESSURE_PLATE, null)
             .overrideDyeScheme(FurnitureKeys.SIGN, null)
             .overrideDyeScheme(FurnitureKeys.HANGING_SIGN, null)
-            .withBundle(FurnitureBundles.CORE)
             .withBundle(FurnitureBundles.WOOL_SET)
             .withBundle(FurnitureBundles.baseBricks(WOOD_TYPE).build())
             .build(REGISTREE);

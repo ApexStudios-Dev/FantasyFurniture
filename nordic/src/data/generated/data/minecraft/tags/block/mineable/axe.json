@@ -1,5 +1,8 @@
 {
   "values": [
+    "fantasyfurniture_nordic:wool",
+    "fantasyfurniture_nordic:carpet",
+    "fantasyfurniture_nordic:planks",
     "fantasyfurniture_nordic:chair",
     "fantasyfurniture_nordic:stool",
     "fantasyfurniture_nordic:bench",
@@ -25,9 +28,6 @@
     "fantasyfurniture_nordic:door_double",
     "fantasyfurniture_nordic:painting_small",
     "fantasyfurniture_nordic:painting_wide",
-    "fantasyfurniture_nordic:wool",
-    "fantasyfurniture_nordic:carpet",
-    "fantasyfurniture_nordic:planks",
     "fantasyfurniture_nordic:stairs",
     "fantasyfurniture_nordic:fence",
     "fantasyfurniture_nordic:fence_gate",

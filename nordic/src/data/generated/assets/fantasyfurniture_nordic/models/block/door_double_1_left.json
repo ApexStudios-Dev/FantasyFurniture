@@ -1,0 +1,10 @@
+{
+  "loader": "fantasyfurniture:split_model",
+  "mirror": true,
+  "model": "fantasyfurniture_nordic:block/door_double",
+  "offset": [
+    0,
+    1,
+    0
+  ]
+}

@@ -1,11 +1,14 @@
 package dev.apexstudios.fantasyfurniture.registry;
 
+import dev.apexstudios.apexcore.api.multiblock.IMultiBlock;
 import dev.apexstudios.fantasyfurniture.block.BaseFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.CarpetFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.CeilingHangingSignFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FenceGateFurnitureBlock;
-import dev.apexstudios.fantasyfurniture.block.MultiFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureBedMultiBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureDoorMultiBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureMultiBlock;
 import dev.apexstudios.fantasyfurniture.block.PressurePlateFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.SlabFurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.StairFurnitureBlock;
@@ -21,7 +24,7 @@ import net.minecraft.world.level.material.PushReaction;
 
 public interface FurnitureKeys {
     // Defaults assume wooden
-    FurnitureKey<BaseFurnitureBlock> CHAIR = FurnitureKey.of(
+    FurnitureKey<FurnitureMultiBlock> CHAIR = FurnitureKey.of(
             "chair",
             BlockBehaviour.Properties::noOcclusion
     );
@@ -31,7 +34,7 @@ public interface FurnitureKeys {
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<MultiFurnitureBlock> BENCH = FurnitureKey.of(
+    FurnitureKey<FurnitureMultiBlock> BENCH = FurnitureKey.of(
             "bench",
             BlockBehaviour.Properties::noOcclusion
     );
@@ -46,12 +49,12 @@ public interface FurnitureKeys {
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<BaseFurnitureBlock> BED_SINGLE = FurnitureKey.of(
+    FurnitureKey<FurnitureBedMultiBlock> BED_SINGLE = FurnitureKey.of(
             "bed_single",
             FurnitureKeys::bedBlock
     );
 
-    FurnitureKey<BaseFurnitureBlock> BED_DOUBLE = FurnitureKey.of(
+    FurnitureKey<FurnitureBedMultiBlock> BED_DOUBLE = FurnitureKey.of(
             "bed_double",
             FurnitureKeys::bedBlock
     );
@@ -61,7 +64,7 @@ public interface FurnitureKeys {
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<BaseFurnitureBlock> DESK = FurnitureKey.of(
+    FurnitureKey<FurnitureMultiBlock> DESK = FurnitureKey.of(
             "desk",
             BlockBehaviour.Properties::noOcclusion
     );
@@ -76,7 +79,7 @@ public interface FurnitureKeys {
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<BaseFurnitureBlock> CHEST = FurnitureKey.of(
+    FurnitureKey<FurnitureMultiBlock> CHEST = FurnitureKey.of(
             "chest",
             BlockBehaviour.Properties::noOcclusion
     );
@@ -86,17 +89,17 @@ public interface FurnitureKeys {
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<BaseFurnitureBlock> DRESSER = FurnitureKey.of(
+    FurnitureKey<FurnitureMultiBlock> DRESSER = FurnitureKey.of(
             "dresser",
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<BaseFurnitureBlock> BOOKSHELF = FurnitureKey.of(
+    FurnitureKey<FurnitureMultiBlock> BOOKSHELF = FurnitureKey.of(
             "bookshelf",
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<BaseFurnitureBlock> WARDROBE = FurnitureKey.of(
+    FurnitureKey<FurnitureMultiBlock> WARDROBE = FurnitureKey.of(
             "wardrobe",
             BlockBehaviour.Properties::noOcclusion
     );
@@ -113,12 +116,12 @@ public interface FurnitureKeys {
 
     FurnitureKey<BaseFurnitureBlock> CHANDELIER = FurnitureKey.of(
             "chandelier",
-            properties -> properties.lightLevel(_ -> 14)
+            properties -> properties.lightLevel(_ -> 14).noOcclusion()
     );
 
-    FurnitureKey<BaseFurnitureBlock> FLOOR_LIGHT = FurnitureKey.of(
+    FurnitureKey<FurnitureMultiBlock> FLOOR_LIGHT = FurnitureKey.of(
             "floor_light",
-            BlockBehaviour.Properties::noOcclusion // TODO: Lit for top portion of multiblock
+            properties -> properties.lightLevel(blockState -> IMultiBlock.isOrigin(blockState) ? 0 : 14).noOcclusion()
     );
 
     FurnitureKey<BaseFurnitureBlock> WALL_LIGHT = FurnitureKey.of(
@@ -131,12 +134,12 @@ public interface FurnitureKeys {
                     .pushReaction(PushReaction.POPPED)
     );
 
-    FurnitureKey<BaseFurnitureBlock> DOOR_SINGLE = FurnitureKey.of(
+    FurnitureKey<FurnitureDoorMultiBlock> DOOR_SINGLE = FurnitureKey.of(
             "door_single",
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<BaseFurnitureBlock> DOOR_DOUBLE = FurnitureKey.of(
+    FurnitureKey<FurnitureDoorMultiBlock> DOOR_DOUBLE = FurnitureKey.of(
             "door_double",
             BlockBehaviour.Properties::noOcclusion
     );
@@ -146,7 +149,7 @@ public interface FurnitureKeys {
             BlockBehaviour.Properties::noOcclusion
     );
 
-    FurnitureKey<BaseFurnitureBlock> PAINTING_WIDE = FurnitureKey.of(
+    FurnitureKey<FurnitureMultiBlock> PAINTING_WIDE = FurnitureKey.of(
             "painting_wide",
             BlockBehaviour.Properties::noOcclusion
     );
