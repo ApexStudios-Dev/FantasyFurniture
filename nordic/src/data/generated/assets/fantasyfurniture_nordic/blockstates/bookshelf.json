@@ -1,16 +1,19 @@
 {
   "variants": {
-    "multi_block_index=0": {
-      "model": "fantasyfurniture_nordic:block/bookshelf_0"
+    "facing=east": {
+      "type": "fantasyfurniture:furniture",
+      "y": 90
     },
-    "multi_block_index=1": {
-      "model": "fantasyfurniture_nordic:block/bookshelf_1"
+    "facing=north": {
+      "type": "fantasyfurniture:furniture"
     },
-    "multi_block_index=2": {
-      "model": "fantasyfurniture_nordic:block/bookshelf_2"
+    "facing=south": {
+      "type": "fantasyfurniture:furniture",
+      "y": 180
     },
-    "multi_block_index=3": {
-      "model": "fantasyfurniture_nordic:block/bookshelf_3"
+    "facing=west": {
+      "type": "fantasyfurniture:furniture",
+      "y": 270
     }
   }
 }

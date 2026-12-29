@@ -1,9 +1,0 @@
-{
-  "loader": "fantasyfurniture:split_model",
-  "model": "fantasyfurniture_nordic:block/bed_double",
-  "offset": [
-    -1,
-    0,
-    -1
-  ]
-}

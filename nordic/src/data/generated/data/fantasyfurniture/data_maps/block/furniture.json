@@ -1,0 +1,12 @@
+{
+  "values": {
+    "fantasyfurniture_nordic:bench": {
+      "model": "fantasyfurniture_nordic:bench",
+      "sound_set": "minecraft:wood"
+    },
+    "fantasyfurniture_nordic:bookshelf": {
+      "model": "fantasyfurniture_nordic:bookshelf",
+      "sound_set": "minecraft:wood"
+    }
+  }
+}

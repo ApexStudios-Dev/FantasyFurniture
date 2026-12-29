@@ -1,10 +1,19 @@
 {
   "variants": {
-    "multi_block_index=0": {
-      "model": "fantasyfurniture_nordic:block/bench_0"
+    "facing=east": {
+      "type": "fantasyfurniture:furniture",
+      "y": 90
     },
-    "multi_block_index=1": {
-      "model": "fantasyfurniture_nordic:block/bench_1"
+    "facing=north": {
+      "type": "fantasyfurniture:furniture"
+    },
+    "facing=south": {
+      "type": "fantasyfurniture:furniture",
+      "y": 180
+    },
+    "facing=west": {
+      "type": "fantasyfurniture:furniture",
+      "y": 270
     }
   }
 }
