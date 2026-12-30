@@ -1,0 +1,140 @@
+{
+  "values": {
+    "fantasyfurniture_royal:bench": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:bookshelf": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:carpet": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:chair": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:chandelier": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:chest": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:counter": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:cushion": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:desk": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:drawer": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:dresser": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:floor_light": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:hanging_sign": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:lockbox": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:oven": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:painting_small": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:painting_wide": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:planks": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:pressure_plate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:shelf": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:sign": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:sofa": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:stool": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:table": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:trapdoor": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:wall_hanging_sign": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:wall_light": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:wall_sign": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:wardrobe": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_royal:wool": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "values": {
+    "fantasyfurniture_necrolord:bench": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:bookshelf": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:carpet": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:chair": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:chandelier": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:chest": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:counter": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:cushion": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:desk": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:drawer": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:dresser": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:floor_light": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:hanging_sign": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:lockbox": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:oven": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:painting_small": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:painting_wide": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:planks": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:pressure_plate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:shelf": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:sign": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:sofa": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:stool": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:table": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:trapdoor": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:wall_hanging_sign": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:wall_light": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:wall_sign": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:wardrobe": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "fantasyfurniture_necrolord:wool": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    }
+  }
+}

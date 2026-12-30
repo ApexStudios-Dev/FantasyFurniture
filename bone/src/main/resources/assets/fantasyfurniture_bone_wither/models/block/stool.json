@@ -1,7 +1,0 @@
-{
-	"parent": "fantasyfurniture_bone:block/stool",
-	"textures": {
-		"stool": "fantasyfurniture_bone_wither:block/stool",
-		"particle": "fantasyfurniture_bone_wither:block/particle"
-	}
-}

@@ -1,0 +1,93 @@
+{
+  "values": {
+    "fantasyfurniture_bone_wither:bench": {
+      "model": "fantasyfurniture_bone_wither:bench",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:bookshelf": {
+      "model": "fantasyfurniture_bone_wither:bookshelf",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:chair": {
+      "model": "fantasyfurniture_bone_wither:chair",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:chandelier": {
+      "model": "fantasyfurniture_bone_wither:chandelier"
+    },
+    "fantasyfurniture_bone_wither:chest": {
+      "model": "fantasyfurniture_bone_wither:chest",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:counter": {
+      "model": "fantasyfurniture_bone_wither:counter",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:cushion": {
+      "model": "fantasyfurniture_bone_wither:cushion",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:desk": {
+      "model": "fantasyfurniture_bone_wither:desk",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:drawer": {
+      "model": "fantasyfurniture_bone_wither:drawer",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:dresser": {
+      "model": "fantasyfurniture_bone_wither:dresser",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:floor_light": {
+      "lit_cells": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "model": "fantasyfurniture_bone_wither:floor_light"
+    },
+    "fantasyfurniture_bone_wither:lockbox": {
+      "model": "fantasyfurniture_bone_wither:lockbox",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:oven": {
+      "model": "fantasyfurniture_bone_wither:oven",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:painting_small": {
+      "model": "fantasyfurniture_bone_wither:painting_small",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:painting_wide": {
+      "model": "fantasyfurniture_bone_wither:painting_wide",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:shelf": {
+      "model": "fantasyfurniture_bone_wither:shelf",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:sofa": {
+      "model": "fantasyfurniture_bone_wither:sofa",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:stool": {
+      "model": "fantasyfurniture_bone_wither:stool",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:table": {
+      "model": "fantasyfurniture_bone_wither:table",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:wall_light": {
+      "model": "fantasyfurniture_bone_wither:wall_light",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone_wither:wardrobe": {
+      "model": "fantasyfurniture_bone_wither:wardrobe",
+      "placement_rotation": "horizontal_opposite"
+    }
+  }
+}
