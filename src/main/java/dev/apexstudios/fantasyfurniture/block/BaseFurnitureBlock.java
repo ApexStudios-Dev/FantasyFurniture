@@ -91,7 +91,7 @@ public class BaseFurnitureBlock extends BaseEntityBlock implements SimpleWaterlo
         if(blockEntity != null) {
             var masterPos = blockEntity.getMasterPos();
             var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
-            FurnitureBlockHelper.destroyAllCells(level, masterPos, masterBlockState, blockEntity.getFacing(), !player.isCreative());
+            FurnitureBlockHelper.destroyAllCells(level, pos, masterPos, masterBlockState, blockEntity.getFacing(), !player.isCreative());
         }
 
         return super.playerWillDestroy(level, pos, blockState, player);
@@ -103,7 +103,7 @@ public class BaseFurnitureBlock extends BaseEntityBlock implements SimpleWaterlo
 
         var masterPos = Optionull.mapOrDefault(blockEntity, FurnitureBlockEntity::getMasterPos, pos);
         var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
-        FurnitureBlockHelper.destroyAllCells(level, masterPos, masterBlockState, !movedByPiston);
+        FurnitureBlockHelper.destroyAllCells(level, pos, masterPos, masterBlockState, !movedByPiston);
 
         super.affectNeighborsAfterRemoval(blockState, level, pos, movedByPiston);
     }
@@ -139,16 +139,13 @@ public class BaseFurnitureBlock extends BaseEntityBlock implements SimpleWaterlo
         var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
 
         if(blockEntity == null) {
-            return super.getSounds(blockState, level, pos, entity);
+            return Optional.empty();
         }
 
         var masterPos = blockEntity.getMasterPos();
+        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
 
-        if(masterPos.equals(pos)) {
-            return super.getSounds(blockState, level, pos, entity);
-        }
-
-        return level.getBlockState(masterPos).getSoundsKey(level, masterPos, entity);
+        return super.getSounds(masterBlockState, level, masterPos, entity);
     }
 
     @Override
@@ -173,30 +170,28 @@ public class BaseFurnitureBlock extends BaseEntityBlock implements SimpleWaterlo
     protected float getDestroyProgress(BlockState blockState, Player player, BlockGetter level, BlockPos pos) {
         var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
 
-        if(blockEntity != null) {
-            var masterPos = blockEntity.getMasterPos();
-
-            if(!masterPos.equals(pos)) {
-                return level.getBlockState(masterPos).getDestroyProgress(player, level, masterPos);
-            }
+        if(blockEntity == null) {
+            return INSTANT;
         }
 
-        return super.getDestroyProgress(blockState, player, level, pos);
+        var masterPos = blockEntity.getMasterPos();
+        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
+
+        return super.getDestroyProgress(masterBlockState, player, level, masterPos);
     }
 
     @Override
     public float getExplosionResistance(BlockState blockState, BlockGetter level, BlockPos pos, Explosion explosion) {
         var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
 
-        if(blockEntity != null) {
-            var masterPos = blockEntity.getMasterPos();
-
-            if(!masterPos.equals(pos)) {
-                return level.getBlockState(masterPos).getExplosionResistance(level, masterPos, explosion);
-            }
+        if(blockEntity == null) {
+            return 0F;
         }
 
-        return super.getExplosionResistance(blockState, level, pos, explosion);
+        var masterPos = blockEntity.getMasterPos();
+        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
+
+        return super.getExplosionResistance(masterBlockState, level, masterPos, explosion);
     }
 
     @Override
@@ -204,17 +199,17 @@ public class BaseFurnitureBlock extends BaseEntityBlock implements SimpleWaterlo
         var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
 
         if(blockEntity == null) {
-            return super.getLightEmission(blockState, level, pos);
+            return 0;
         }
 
         var masterPos = blockEntity.getMasterPos();
         var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
         var furniture = FurnitureDataMaps.get(masterBlockState);
 
-        if(furniture != null && !furniture.isLitCell(blockEntity.getLocalOffset())) {
-            return 0;
+        if(furniture == null || furniture.isLitCell(blockEntity.getLocalOffset())) {
+            return super.getLightEmission(masterBlockState, level, masterPos);
         }
 
-        return super.getLightEmission(masterBlockState, level, masterPos);
+        return 0;
     }
 }

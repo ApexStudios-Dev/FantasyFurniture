@@ -16,5 +16,6 @@ public final class FantasyFurnitureClientEntryPoint {
 
     public FantasyFurnitureClientEntryPoint() {
         NeoForge.EVENT_BUS.addListener(FurnitureBlockOutlineExtractor::extract);
+        NeoForge.EVENT_BUS.addListener(FurnitureBlockBreakingExtractor::extract);
     }
 }

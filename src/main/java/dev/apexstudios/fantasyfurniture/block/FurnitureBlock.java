@@ -42,10 +42,6 @@ public class FurnitureBlock extends BaseFurnitureBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState blockState, @Nullable LivingEntity by, ItemStack itemStack) {
         super.setPlacedBy(level, pos, blockState, by, itemStack);
 
-        if(level.isClientSide()) {
-            return;
-        }
-
         var furniture = FurnitureDataMaps.get(this);
         var facing = Optionull.mapOrDefault(furniture, FurnitureDefinition::placementRotation, PlacementRotation.NONE)
                 .resolveFacing(by);
@@ -54,7 +50,7 @@ public class FurnitureBlock extends BaseFurnitureBlock {
             blockEntity.setup(pos, BlockPos.ZERO, facing);
         }
 
-        if(furniture == null) {
+        if(level.isClientSide() || furniture == null) {
             return;
         }
 

@@ -61,7 +61,7 @@ public interface FurnitureBlockHelper {
         return true;
     }
 
-    static void destroyAllCells(Level level, BlockPos masterPos, BlockState masterBlockState, Direction facing, boolean dropItems) {
+    static void destroyAllCells(Level level, BlockPos sourcePos, BlockPos masterPos, BlockState masterBlockState, Direction facing, boolean dropItems) {
         var furniture = FurnitureDataMaps.get(masterBlockState);
 
         if(furniture != null) {
@@ -71,6 +71,11 @@ public interface FurnitureBlockHelper {
                 }
 
                 var partPos = masterPos.offset(rotateOffset(cell, facing));
+
+                if(partPos.equals(sourcePos)) {
+                    continue;
+                }
+
                 var partBlockState = level.getBlockState(partPos);
 
                 if(partBlockState.is(FurnitureRegistry.PART_BLOCK)) {
@@ -84,8 +89,8 @@ public interface FurnitureBlockHelper {
         }
     }
 
-    static void destroyAllCells(Level level, BlockPos masterPos, BlockState masterBlockState, boolean dropItems) {
-        destroyAllCells(level, masterPos, masterBlockState, getFacing(level, masterPos), dropItems);
+    static void destroyAllCells(Level level, BlockPos sourcePos, BlockPos masterPos, BlockState masterBlockState, boolean dropItems) {
+        destroyAllCells(level, sourcePos, masterPos, masterBlockState, getFacing(level, masterPos), dropItems);
     }
 
     static Vec3 blockBenchToWorld(BlockPos origin, Vec3 pixelPosition, Direction facing) {
@@ -101,5 +106,20 @@ public interface FurnitureBlockHelper {
         };
 
         return local.add(origin.getX(), origin.getY(), origin.getZ());
+    }
+
+    static boolean isSameFurniture(BlockGetter level, BlockPos posA, BlockPos posB) {
+        if(posA.equals(posB)) {
+            return true;
+        }
+
+        var blockEntityA = getBlockEntity(level, posA);
+        var blockEntityB = getBlockEntity(level, posB);
+
+        if(blockEntityA == null || blockEntityB == null) {
+            return false;
+        }
+
+        return blockEntityA.getMasterPos().equals(blockEntityB.getMasterPos());
     }
 }

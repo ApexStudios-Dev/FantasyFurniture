@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(CuboidModelElement.Deserializer.class)
 public abstract class CuboidModelElementDeserializerMixin {
-    @Shadow(aliases = "getVector3f")
+    @Shadow
     private static Vector3f getVector3f(JsonObject json, String key) {
         throw new AssertionError("Mixin not injected!");
     }
