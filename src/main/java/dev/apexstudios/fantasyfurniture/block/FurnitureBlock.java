@@ -1,107 +1,105 @@
 package dev.apexstudios.fantasyfurniture.block;
 
-import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
-import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
-import dev.apexstudios.fantasyfurniture.data.FurnitureDefinition;
-import dev.apexstudios.fantasyfurniture.data.PlacementRotation;
-import net.minecraft.Optionull;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public class FurnitureBlock extends BaseFurnitureBlock {
+public class FurnitureBlock extends Block implements FurnitureBase {
     public FurnitureBlock(Properties properties) {
         super(properties);
+
+        registerDefaultState(FurnitureBase.registerDefaultBlockState(defaultBlockState()));
+    }
+
+    @Override
+    protected boolean triggerEvent(BlockState blockState, Level level, BlockPos pos, int b0, int b1) {
+        super.triggerEvent(blockState, level, pos, b0, b1);
+        var blockEntity = level.getBlockEntity(pos);
+        return blockEntity != null && blockEntity.triggerEvent(b0, b1);
+    }
+
+    @Override
+    protected @Nullable MenuProvider getMenuProvider(BlockState blockState, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof MenuProvider menuProvider ? menuProvider : null;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        FurnitureBase.createBlockStateDefinition(builder);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        var blockState = super.getStateForPlacement(context);
+        return FurnitureBase.getStateForPlacement(context, defaultBlockState());
+    }
 
-        if(blockState == null) {
-            return null;
-        }
-
-        var facing = FurnitureBlockHelper.getPlacementFacing(this, context);
-
-        if(!FurnitureBlockHelper.canPlaceAll(this, context, facing)) {
-            return null;
-        }
-
+    @Override
+    protected BlockState updateShape(BlockState blockState, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourBlockState, RandomSource random) {
+        FurnitureBase.updateShape(blockState, level, ticks, pos);
         return blockState;
     }
 
     @Override
+    protected FluidState getFluidState(BlockState blockState) {
+        return FurnitureBase.getFluidState(blockState);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState blockState, Player player) {
+        FurnitureBase.playerWillDestroy(level, pos, blockState, player);
+        return super.playerWillDestroy(level, pos, blockState, player);
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState blockState, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        FurnitureBase.affectNeighborsAfterRemoval(blockState, level, pos, movedByPiston);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState blockState, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return FurnitureBase.getShape(level, pos, blockState, false);
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState blockState, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return FurnitureBase.getShape(level, pos, blockState, true);
+    }
+
+    @Override
+    protected float getDestroyProgress(BlockState blockState, Player player, BlockGetter level, BlockPos pos) {
+        return FurnitureBase.getDestroyProgress(blockState, player, level, pos);
+    }
+
+    @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState blockState, @Nullable LivingEntity by, ItemStack itemStack) {
-        super.setPlacedBy(level, pos, blockState, by, itemStack);
-
-        var furniture = FurnitureDataMaps.get(this);
-        var facing = Optionull.mapOrDefault(furniture, FurnitureDefinition::placementRotation, PlacementRotation.NONE)
-                .resolveFacing(by);
-
-        if(level.getBlockEntity(pos) instanceof FurnitureBlockEntity blockEntity) {
-            blockEntity.setup(pos, BlockPos.ZERO, facing);
-        }
-
-        if(level.isClientSide() || furniture == null) {
-            return;
-        }
-
-        var partBlockState = FurnitureRegistry.PART_BLOCK.value().defaultBlockState();
-
-        for(var cell : FurnitureDataMaps.getCells(this)) {
-            if(cell.equals(BlockPos.ZERO)) {
-                continue;
-            }
-
-            var partPos = pos.offset(FurnitureBlockHelper.rotateOffset(cell, facing));
-            var isWater = level.getFluidState(partPos).isSourceOfType(Fluids.WATER);
-            level.setBlockAndUpdate(partPos, partBlockState.setValue(WATERLOGGED, isWater));
-
-            if(level.getBlockEntity(partPos) instanceof FurnitureBlockEntity blockEntity) {
-                blockEntity.setup(pos, cell, facing);
-            }
-        }
+        FurnitureBase.setPlacedBy(level, pos, blockState, by, itemStack);
     }
 
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos pos, RandomSource random) {
-        var furniture = FurnitureDataMaps.get(blockState);
+        FurnitureBase.animateTick(blockState, level, pos, random);
+    }
 
-        if(furniture == null || furniture.particles().isEmpty()) {
-            return;
-        }
-
-        if(blockState.hasProperty(BlockStateProperties.LIT) && blockState.getValue(BlockStateProperties.LIT)) {
-            return;
-        }
-
-        var facing = FurnitureBlockHelper.getFacing(level, pos);
-
-        for(var emitter : furniture.particles()) {
-            if(emitter.chance() < 1F && random.nextFloat() >= emitter.chance()) {
-                continue;
-            }
-
-            var particlePos = FurnitureBlockHelper.blockBenchToWorld(pos, emitter.position(), facing);
-            var velocity = emitter.velocity();
-
-            level.addParticle(
-                    emitter.particle(),
-                    particlePos.x(),
-                    particlePos.y(),
-                    particlePos.z(),
-                    velocity.x(),
-                    velocity.y(),
-                    velocity.z()
-            );
-        }
+    @Override
+    public void spawnDestroyByEntityParticles(Level level, @Nullable Entity entity, BlockPos pos, BlockState blockState) {
+        FurnitureBase.spawnDestroyByEntityParticles(level, entity, pos, blockState);
     }
 }

@@ -2,7 +2,7 @@ package dev.apexstudios.fantasyfurniture.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import dev.apexstudios.fantasyfurniture.block.BaseFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureBase;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBlockEntity;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBlockHelper;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
@@ -27,7 +27,7 @@ interface FurnitureBlockOutlineExtractor {
     static void extract(ExtractBlockOutlineRenderStateEvent event) {
         var blockState = event.getBlockState();
 
-        if(!(blockState.getBlock() instanceof BaseFurnitureBlock)) {
+        if(!(blockState.getBlock() instanceof FurnitureBase)) {
             return;
         }
 

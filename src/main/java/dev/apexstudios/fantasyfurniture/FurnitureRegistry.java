@@ -1,14 +1,13 @@
 package dev.apexstudios.fantasyfurniture;
 
-import dev.apexstudios.fantasyfurniture.block.BaseFurnitureBlock;
+import dev.apexstudios.fantasyfurniture.block.FurnitureBase;
+import dev.apexstudios.fantasyfurniture.block.FurnitureBlock;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBlockEntity;
-import dev.apexstudios.fantasyfurniture.block.FurniturePartBlock;
 import dev.apexstudios.registree.api.holders.DeferredBlockEntityType;
 import dev.apexstudios.registree.api.util.BlockEntityRegistrations;
 import dev.apexstudios.registree.api.util.BlockRegistrations;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -21,13 +20,13 @@ public interface FurnitureRegistry {
             .noOcclusion()
             .dynamicShape();
 
-    Supplier<BlockBehaviour.Properties> INITIAL_PROPERTIES = () -> PROPERTIES_MODIFIER.apply(BlockBehaviour.Properties.of());
-
-    DeferredBlock<FurniturePartBlock> PART_BLOCK = BlockRegistrations.register(
+    DeferredBlock<FurnitureBlock> PART_BLOCK = BlockRegistrations.register(
             FantasyFurniture.REGISTREE,
             "part",
-            FurniturePartBlock::new,
-            PROPERTIES_MODIFIER
+            FurnitureBlock::new,
+            properties -> properties
+                    .noOcclusion()
+                    .dynamicShape()
     );
 
     DeferredBlockEntityType<FurnitureBlockEntity> BLOCK_ENTITY = BlockEntityRegistrations.register(
@@ -40,7 +39,7 @@ public interface FurnitureRegistry {
     static void register() {
         FantasyFurniture.REGISTREE.events().addListener(BlockEntityTypeAddBlocksEvent.class, event -> {
             for(var block : BuiltInRegistries.BLOCK) {
-                if(!(block instanceof BaseFurnitureBlock)) {
+                if(!(block instanceof FurnitureBase)) {
                     continue;
                 }
 

@@ -108,6 +108,14 @@ public final class FurnitureDataMaps {
         return OUTLINE_CACHE.get(block);
     }
 
+    public static VoxelShape getShape(Block block, BlockPos localOffset, Direction facing, boolean outline) {
+        if(outline) {
+            return getOutlineShape(block, localOffset, facing);
+        } else {
+            return getCollisionShape(block, localOffset, facing);
+        }
+    }
+
     public static VoxelShape getOutlineShape(Block block, BlockPos localOffset, Direction facing) {
         var dirMap = MASTER_SHAPE_CACHE.get(block);
 
