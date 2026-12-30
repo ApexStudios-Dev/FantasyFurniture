@@ -13,7 +13,8 @@ public final class FantasyFurnitureDataEntryPoint {
     public FantasyFurnitureDataEntryPoint(IEventBus modBus) {
         modBus.addListener(GatherDataEvent.Client.class, event -> {
             event.addProvider(output -> PackMetadataGenerator.forFeaturePack(output, Component.literal("Fantasy's Furniture resources")));
-            event.addProvider(FurnitureModelProvider::new);
+            event.addProvider(FantasyFurnitureModelProvider::new);
+            event.addProvider(FantasyFurnitureBlockTagsProvider::new);
         });
     }
 }

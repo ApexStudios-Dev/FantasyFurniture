@@ -2,27 +2,35 @@ package dev.apexstudios.fantasyfurniture.block;
 
 import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
+import dev.apexstudios.fantasyfurniture.data.FurnitureDefinition;
+import dev.apexstudios.fantasyfurniture.data.PlacementRotation;
+import net.minecraft.Optionull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 public interface FurnitureBlockHelper {
-    static Direction getFacing(BlockState blockState) {
-        if(blockState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
-            return blockState.getValue(BlockStateProperties.HORIZONTAL_FACING);
+    static @Nullable FurnitureBlockEntity getBlockEntity(BlockGetter level, BlockPos pos) {
+        if(level.getBlockEntity(pos) instanceof FurnitureBlockEntity blockEntity) {
+            return blockEntity;
         }
 
-        if(blockState.hasProperty(BlockStateProperties.FACING)) {
-            var facing = blockState.getValue(BlockStateProperties.FACING);
-            return facing.getAxis().isHorizontal() ? facing : Direction.NORTH;
-        }
+        return null;
+    }
 
-        return Direction.NORTH;
+    static Direction getFacing(BlockGetter level, BlockPos pos) {
+        return Optionull.mapOrDefault(getBlockEntity(level, pos), FurnitureBlockEntity::getFacing, Direction.NORTH);
+    }
+
+    static Direction getPlacementFacing(Block block, BlockPlaceContext context) {
+        var mode = Optionull.mapOrDefault(FurnitureDataMaps.get(block), FurnitureDefinition::placementRotation, PlacementRotation.NONE);
+        return mode.resolveFacing(context);
     }
 
     static BlockPos rotateOffset(BlockPos local, Direction facing) {
@@ -53,9 +61,8 @@ public interface FurnitureBlockHelper {
         return true;
     }
 
-    static void destroyAllCells(Level level, BlockPos masterPos, BlockState masterBlockState, boolean dropItems) {
+    static void destroyAllCells(Level level, BlockPos masterPos, BlockState masterBlockState, Direction facing, boolean dropItems) {
         var furniture = FurnitureDataMaps.get(masterBlockState);
-        var facing = getFacing(masterBlockState);
 
         if(furniture != null) {
             for(var cell : FurnitureDataMaps.getCells(masterBlockState.getBlock())) {
@@ -64,9 +71,10 @@ public interface FurnitureBlockHelper {
                 }
 
                 var partPos = masterPos.offset(rotateOffset(cell, facing));
+                var partBlockState = level.getBlockState(partPos);
 
-                if(level.getBlockState(partPos).is(FurnitureRegistry.PART_BLOCK)) {
-                    level.setBlock(partPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+                if(partBlockState.is(FurnitureRegistry.PART_BLOCK)) {
+                    level.setBlock(partPos, partBlockState.getFluidState().createLegacyBlock(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
                 }
             }
         }
@@ -74,5 +82,24 @@ public interface FurnitureBlockHelper {
         if(!level.isClientSide() && level.getBlockState(masterPos).is(masterBlockState.getBlock())) {
             level.destroyBlock(masterPos, dropItems);
         }
+    }
+
+    static void destroyAllCells(Level level, BlockPos masterPos, BlockState masterBlockState, boolean dropItems) {
+        destroyAllCells(level, masterPos, masterBlockState, getFacing(level, masterPos), dropItems);
+    }
+
+    static Vec3 blockBenchToWorld(BlockPos origin, Vec3 pixelPosition, Direction facing) {
+        var nx = (pixelPosition.x() + .25D) / 16D - .5D;
+        var ny = (pixelPosition.y() + 1.75D) / 16D;
+        var nz = (pixelPosition.z() + .25D) / 16D - .5D;
+
+        var local = switch(facing) {
+            case EAST -> new Vec3(-nz + .5D, ny, nx + .5D);
+            case SOUTH -> new Vec3(-nx + .5D, ny, -nz + .5D);
+            case WEST -> new Vec3(nz + .5D, ny, -nx + .5D);
+            default -> new Vec3(nx + .5D, ny, nz + .5D);
+        };
+
+        return local.add(origin.getX(), origin.getY(), origin.getZ());
     }
 }

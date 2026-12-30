@@ -1,19 +1,7 @@
 {
   "variants": {
-    "facing=east": {
-      "type": "fantasyfurniture:furniture",
-      "y": 90
-    },
-    "facing=north": {
+    "": {
       "type": "fantasyfurniture:furniture"
-    },
-    "facing=south": {
-      "type": "fantasyfurniture:furniture",
-      "y": 180
-    },
-    "facing=west": {
-      "type": "fantasyfurniture:furniture",
-      "y": 270
     }
   }
 }

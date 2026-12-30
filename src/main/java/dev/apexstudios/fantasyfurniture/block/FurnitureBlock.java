@@ -3,17 +3,17 @@ package dev.apexstudios.fantasyfurniture.block;
 import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDefinition;
-import java.util.Optional;
+import dev.apexstudios.fantasyfurniture.data.PlacementRotation;
+import net.minecraft.Optionull;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluids;
 import org.jspecify.annotations.Nullable;
 
 public class FurnitureBlock extends BaseFurnitureBlock {
@@ -29,7 +29,9 @@ public class FurnitureBlock extends BaseFurnitureBlock {
             return null;
         }
 
-        if(!FurnitureBlockHelper.canPlaceAll(this, context, FurnitureBlockHelper.getFacing(blockState))) {
+        var facing = FurnitureBlockHelper.getPlacementFacing(this, context);
+
+        if(!FurnitureBlockHelper.canPlaceAll(this, context, facing)) {
             return null;
         }
 
@@ -44,17 +46,18 @@ public class FurnitureBlock extends BaseFurnitureBlock {
             return;
         }
 
-        if(level.getBlockEntity(pos) instanceof FurnitureBlockEntity blockEntity) {
-            blockEntity.setup(pos, BlockPos.ZERO);
-        }
+        var furniture = FurnitureDataMaps.get(this);
+        var facing = Optionull.mapOrDefault(furniture, FurnitureDefinition::placementRotation, PlacementRotation.NONE)
+                .resolveFacing(by);
 
-        var furniture = FurnitureDataMaps.get(blockState);
+        if(level.getBlockEntity(pos) instanceof FurnitureBlockEntity blockEntity) {
+            blockEntity.setup(pos, BlockPos.ZERO, facing);
+        }
 
         if(furniture == null) {
             return;
         }
 
-        var facing = FurnitureBlockHelper.getFacing(blockState);
         var partBlockState = FurnitureRegistry.PART_BLOCK.value().defaultBlockState();
 
         for(var cell : FurnitureDataMaps.getCells(this)) {
@@ -63,18 +66,46 @@ public class FurnitureBlock extends BaseFurnitureBlock {
             }
 
             var partPos = pos.offset(FurnitureBlockHelper.rotateOffset(cell, facing));
-            level.setBlockAndUpdate(partPos, partBlockState);
+            var isWater = level.getFluidState(partPos).isSourceOfType(Fluids.WATER);
+            level.setBlockAndUpdate(partPos, partBlockState.setValue(WATERLOGGED, isWater));
 
             if(level.getBlockEntity(partPos) instanceof FurnitureBlockEntity blockEntity) {
-                blockEntity.setup(pos, cell);
+                blockEntity.setup(pos, cell, facing);
             }
         }
     }
 
     @Override
-    public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState blockState, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-        return Optional.ofNullable(FurnitureDataMaps.get(blockState))
-                .flatMap(FurnitureDefinition::soundSet)
-                .or(() -> super.getSounds(blockState, level, pos, entity));
+    public void animateTick(BlockState blockState, Level level, BlockPos pos, RandomSource random) {
+        var furniture = FurnitureDataMaps.get(blockState);
+
+        if(furniture == null || furniture.particles().isEmpty()) {
+            return;
+        }
+
+        if(blockState.hasProperty(BlockStateProperties.LIT) && blockState.getValue(BlockStateProperties.LIT)) {
+            return;
+        }
+
+        var facing = FurnitureBlockHelper.getFacing(level, pos);
+
+        for(var emitter : furniture.particles()) {
+            if(emitter.chance() < 1F && random.nextFloat() >= emitter.chance()) {
+                continue;
+            }
+
+            var particlePos = FurnitureBlockHelper.blockBenchToWorld(pos, emitter.position(), facing);
+            var velocity = emitter.velocity();
+
+            level.addParticle(
+                    emitter.particle(),
+                    particlePos.x(),
+                    particlePos.y(),
+                    particlePos.z(),
+                    velocity.x(),
+                    velocity.y(),
+                    velocity.z()
+            );
+        }
     }
 }

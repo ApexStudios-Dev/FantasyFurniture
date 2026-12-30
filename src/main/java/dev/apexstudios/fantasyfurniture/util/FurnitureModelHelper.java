@@ -6,6 +6,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.function.Function;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -17,6 +18,10 @@ public interface FurnitureModelHelper {
     String FOLDER = "furniture";
     FileToIdConverter CONVERTER = FileToIdConverter.json(FOLDER);
     ThreadLocal<Boolean> BY_PASS_BOUNDS = ThreadLocal.withInitial(() -> false);
+
+    static Identifier getModelId(Holder<?> holder) {
+        return holder.key().identifier();
+    }
 
     static @Nullable ResourceManager getActiveResourceManager() {
         var server = ServerLifecycleHooks.getCurrentServer();

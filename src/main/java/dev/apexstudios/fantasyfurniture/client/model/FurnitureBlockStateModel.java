@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBlockEntity;
-import dev.apexstudios.fantasyfurniture.block.FurnitureBlockHelper;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
 import java.util.List;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -38,13 +37,17 @@ public class FurnitureBlockStateModel implements BlockStateModel {
     private @Nullable GeometryKey resolveKey(BlockAndTintGetter level, BlockPos pos, BlockState blockState) {
         var modelData = level.getModelData(pos);
         var localOffset = modelData.get(FurnitureBlockEntity.LOCAL_OFFSET);
+        var facing = modelData.get(FurnitureBlockEntity.FACING);
 
         if(localOffset == null) {
             localOffset = BlockPos.ZERO;
         }
 
+        if(facing == null) {
+            facing = Direction.NORTH;
+        }
+
         var targetBlockState = blockState;
-        var activeModelState = modelState;
 
         if(blockState.is(FurnitureRegistry.PART_BLOCK)) {
             if(level.getBlockEntity(pos) instanceof FurnitureBlockEntity blockEntity) {
@@ -65,8 +68,6 @@ public class FurnitureBlockStateModel implements BlockStateModel {
                     }
                 }
             }
-
-            activeModelState = FurnitureModelSlicer.getPartModelState(FurnitureBlockHelper.getFacing(targetBlockState));
         }
 
         var furniture = FurnitureDataMaps.get(targetBlockState);
@@ -75,6 +76,7 @@ public class FurnitureBlockStateModel implements BlockStateModel {
             return null;
         }
 
+        var activeModelState = FurnitureModelSlicer.getPartModelState(facing);
         return new GeometryKey(furniture.model(), localOffset.asLong(), activeModelState);
     }
 

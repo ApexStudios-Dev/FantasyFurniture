@@ -47,7 +47,7 @@ interface FurnitureBlockOutlineExtractor {
             return;
         }
 
-        var facing = FurnitureBlockHelper.getFacing(masterBlockState);
+        var facing = FurnitureBlockHelper.getFacing(level, masterPos);
         var unrotatedShape = outline.unrotatedShapes().getOrDefault(facing, Shapes.empty());
 
         event.addCustomRenderer(new Renderer(masterPos, facing, unrotatedShape, outline.rotatedBoxes()));
