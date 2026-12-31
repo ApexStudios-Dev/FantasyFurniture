@@ -80,6 +80,16 @@ public final class FurnitureSetTemplate {
         return bake(registree, id, false);
     }
 
+    public FurnitureVariants bakeVariants(Registree registree, String... variants) {
+        var sets = new LinkedHashMap<String, FurnitureSet>();
+
+        for(var variant : variants) {
+            sets.put(variant, bake(registree, variant, true));
+        }
+
+        return new FurnitureVariants(sets);
+    }
+
     private <TEntry extends FurnitureEntry> TEntry registerSpec(
             Registree registree,
             UnaryOperator<String> nameResolver,

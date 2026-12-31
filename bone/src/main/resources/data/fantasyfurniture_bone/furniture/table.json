@@ -2,8 +2,7 @@
     "format_version": "26.3",
     "texture_size": [32, 32],
     "textures": {
-        "particle": "fantasyfurniture_bone:block/table",
-        "table": "fantasyfurniture_bone:block/table"
+        "particle": "table"
     },
     "elements": [
         {

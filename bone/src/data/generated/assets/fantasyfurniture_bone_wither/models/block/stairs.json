@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "fantasyfurniture_bone_wither:block/planks",
-    "side": "fantasyfurniture_bone_wither:block/planks",
-    "top": "fantasyfurniture_bone_wither:block/planks"
-  }
-}

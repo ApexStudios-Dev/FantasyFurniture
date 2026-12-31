@@ -1,0 +1,7 @@
+{
+  "parent": "fantasyfurniture_bone:table",
+  "textures": {
+    "particle": "fantasyfurniture_bone:block/wither_particle",
+    "table": "fantasyfurniture_bone:block/wither_table"
+  }
+}

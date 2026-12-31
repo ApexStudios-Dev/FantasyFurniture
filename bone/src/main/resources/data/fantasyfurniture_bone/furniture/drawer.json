@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "drawer": "fantasyfurniture_bone:block/drawer"
-    },
     "elements": [
         {
             "name": "top",

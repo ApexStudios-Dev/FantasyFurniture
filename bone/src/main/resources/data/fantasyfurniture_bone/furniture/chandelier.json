@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "chandelier": "fantasyfurniture_bone:block/chandelier"
-    },
     "elements": [
         {
             "name": "base_1",

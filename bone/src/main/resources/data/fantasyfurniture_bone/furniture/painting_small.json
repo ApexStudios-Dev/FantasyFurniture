@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "painting_small": "fantasyfurniture_bone:block/painting_small"
-    },
     "elements": [
         {
             "name": "1",

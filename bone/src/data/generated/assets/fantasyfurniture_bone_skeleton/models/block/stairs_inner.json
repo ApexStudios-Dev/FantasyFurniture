@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "fantasyfurniture_bone_skeleton:block/planks",
-    "side": "fantasyfurniture_bone_skeleton:block/planks",
-    "top": "fantasyfurniture_bone_skeleton:block/planks"
-  }
-}

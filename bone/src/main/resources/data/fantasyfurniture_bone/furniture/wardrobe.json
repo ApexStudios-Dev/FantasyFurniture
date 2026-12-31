@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "wardrobe": "fantasyfurniture_bone:block/wardrobe"
-    },
     "elements": [
         {
             "name": "base_1",

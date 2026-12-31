@@ -6,7 +6,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.data.PackOutput;
 
-final class FantasyFurnitureModelProvider extends FurnitureSetModelProvider {
+final class FantasyFurnitureModelProvider extends FurnitureModelProvider {
     FantasyFurnitureModelProvider(PackOutput output) {
         super(output, FantasyFurniture.REGISTREE);
     }

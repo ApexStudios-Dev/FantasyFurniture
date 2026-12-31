@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "counter": "fantasyfurniture_bone:block/counter"
-    },
     "elements": [
         {
             "name": "base",

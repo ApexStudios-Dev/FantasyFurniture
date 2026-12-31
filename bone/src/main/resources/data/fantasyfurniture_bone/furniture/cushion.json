@@ -1,9 +1,6 @@
 {
     "format_version": "26.3",
     "texture_size": [32, 32],
-    "textures": {
-        "cushion": "fantasyfurniture_bone:block/cushion"
-    },
     "elements": [
         {
             "name": "bone_cushion",

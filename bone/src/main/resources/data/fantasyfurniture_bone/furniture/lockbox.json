@@ -1,7 +1,7 @@
 {
     "format_version": "26.3",
     "textures": {
-        "lockbox": "fantasyfurniture_bone_wither:block/lockbox"
+        "lockbox": "skeleton_lockbox"
     },
     "elements": [
         {

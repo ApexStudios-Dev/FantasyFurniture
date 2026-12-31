@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "stool": "fantasyfurniture_bone:block/stool"
-    },
     "elements": [
         {
             "name": "cap_1",

@@ -7,7 +7,9 @@ import dev.apexstudios.apexcore.api.data.BlockLootProvider;
 import dev.apexstudios.fantasyfurniture.set.FurnitureEntry;
 import dev.apexstudios.fantasyfurniture.set.FurnitureKey;
 import dev.apexstudios.fantasyfurniture.set.FurnitureSet;
+import dev.apexstudios.fantasyfurniture.set.FurnitureVariants;
 import dev.apexstudios.registree.api.Registree;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -69,20 +71,32 @@ public final class FurnitureDatagenTemplate {
     }
 
     public void bake(Registree registree, FurnitureSet set) {
-        var events = registree.events();
-        var setDisplayName = Objects.requireNonNullElseGet(displayName, () -> formatName(set.id()));
+        bakeSets(registree, List.of(set), false);
+    }
 
-        events.addListener(GatherDataEvent.Client.class, event -> {
-            event.addProvider(output -> PackMetadataGenerator.forFeaturePack(output, Component.literal(setDisplayName + " Furniture Set resources")));
-            event.addProvider(output -> new FurnitureSetModelProvider(output, registree, set, this));
-            event.addProvider(output -> new FurnitureSetLangProvider(output, set, setDisplayName, this));
-            event.addProvider((output, registries) -> new FurnitureSetBlockTagsProvider(output, registries, set, this));
-            event.addProvider((output, registries) -> new FurnitureSetItemTagsProvider(output, registries, set, this));
-            event.addProvider((output, registries) -> new FurnitureSetDataMapProvider(output, registries, set, this));
+    public void bakeVariants(Registree registree, FurnitureVariants variants) {
+        bakeSets(registree, variants.sets(), true);
+    }
+
+    private void bakeSets(Registree registree, Collection<FurnitureSet> sets, boolean isVariants) {
+        var packName = Objects.requireNonNullElseGet(displayName, () -> formatName(registree.namespace()));
+
+        registree.events().addListener(GatherDataEvent.Client.class, event -> {
+            event.addProvider(output -> PackMetadataGenerator.forFeaturePack(output, Component.literal(packName + " Furniture Set resources")));
+
+            if(isVariants) {
+                event.addProvider(output -> new FurnitureVariantModelProvider(output, sets));
+            }
+
+            event.addProvider(output -> new FurnitureSetModelProvider(output, registree, sets, this));
+            event.addProvider(output -> new FurnitureSetLangProvider(output, sets, displayName, this));
+            event.addProvider((output, registries) -> new FurnitureSetBlockTagsProvider(output, registries, sets, this));
+            event.addProvider((output, registries) -> new FurnitureSetItemTagsProvider(output, registries, sets, this));
+            event.addProvider((output, registries) -> new FurnitureSetDataMapProvider(output, registries, sets, this));
         });
 
-        events.addListener(GatherDataRegistryEntriesEvent.class, event -> event
-                .lootTable(BlockLootProvider.create(context -> new FurnitureSetBlockLootProvider(context, registree, set, this)))
+        registree.events().addListener(GatherDataRegistryEntriesEvent.class, event -> event
+                .lootTable(BlockLootProvider.create(context -> new FurnitureSetBlockLootProvider(context, registree, sets, this)))
         );
     }
 
@@ -339,7 +353,6 @@ public final class FurnitureDatagenTemplate {
             lightCells.removeAll(key);
             return this;
         }
-
 
         public Builder defaultPlacementRotation(PlacementRotation rotation) {
             this.defaultPlacementRotation = rotation;

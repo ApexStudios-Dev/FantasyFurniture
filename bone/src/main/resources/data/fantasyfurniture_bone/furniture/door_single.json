@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "door_single": "fantasyfurniture_bone:block/door_single"
-    },
     "elements": [
         {
             "name": "bottom",

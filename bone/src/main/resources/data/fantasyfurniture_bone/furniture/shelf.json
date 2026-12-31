@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "shelf": "fantasyfurniture_bone:block/shelf"
-    },
     "elements": [
         {
             "name": "1",

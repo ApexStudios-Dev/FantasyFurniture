@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "bed_double": "fantasyfurniture_bone:block/bed_double"
-    },
     "elements": [
         {
             "name": "cap_3",

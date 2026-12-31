@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "painting_wide": "fantasyfurniture_bone:block/painting_wide"
-    },
     "elements": [
         {
             "name": "2",

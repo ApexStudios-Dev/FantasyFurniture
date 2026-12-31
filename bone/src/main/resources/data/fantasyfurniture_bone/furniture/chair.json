@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "chair": "fantasyfurniture_bone:block/chair"
-    },
     "elements": [
         {
             "name": "cap_1",

@@ -1,5 +1,6 @@
 {
   "values": [
-    "fantasyfurniture_bone_wither:sign"
+    "fantasyfurniture_bone:skeleton_sign",
+    "fantasyfurniture_bone:wither_sign"
   ]
 }

@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "desk": "fantasyfurniture_bone:block/desk"
-    },
     "elements": [
         {
             "name": "2",

@@ -43,7 +43,7 @@ import org.jspecify.annotations.Nullable;
 
 public final class FurnitureModelSlicer {
     public static final Identifier ID = FantasyFurniture.REGISTREE.identifier("furniture");
-    private static final Map<Identifier, CuboidModel> PARSED_MASTERS = new ConcurrentHashMap<>();
+    private static final Map<Identifier, ResolvedMaster> RESOLVED_MASTERS = new ConcurrentHashMap<>();
     private static final Map<FurnitureBlockStateModel.GeometryKey, BlockStateModelPart> PART_CACHE = new ConcurrentHashMap<>();
     private static final float EPSILON = 1.0E-4F;
 
@@ -56,7 +56,7 @@ public final class FurnitureModelSlicer {
         );
 
         FantasyFurniture.REGISTREE.events().addListener(ModelEvent.BakingCompleted.class, _ -> {
-            PARSED_MASTERS.clear();
+            RESOLVED_MASTERS.clear();
             PART_CACHE.clear();
         });
     }
@@ -83,7 +83,7 @@ public final class FurnitureModelSlicer {
             return cache;
         }
 
-        synchronized(PARSED_MASTERS) {
+        synchronized(PART_CACHE) {
             return PART_CACHE.computeIfAbsent(key, k -> bakePart(baker, k));
         }
     }
@@ -101,12 +101,58 @@ public final class FurnitureModelSlicer {
         };
     }
 
-    public static BlockStateModelPart bakeSection(ModelBaker baker, Identifier modelId, BlockPos offset, ModelState modelState) {
-        var master = PARSED_MASTERS.computeIfAbsent(modelId, FurnitureModelSlicer::loadMasterModel);
+    public static @Nullable ResolvedMaster resolveMasterModel(Identifier modelId, ModelDebugName debugName) {
+        var cached = RESOLVED_MASTERS.get(modelId);
 
-        if(master == null || !(master.geometry() instanceof UnbakedCuboidGeometry(var elements))) {
+        if(cached != null) {
+            return cached;
+        }
+
+        var resolver = new TextureSlots.Resolver();
+        CuboidModel geometryModel = null;
+        var currentId = modelId;
+
+        for(var depth = 0; depth < 8; depth++) {
+            var parsed = FurnitureModelHelper.parseModel(currentId, reader ->
+                    UnbakedModelParser.parse(reader) instanceof CuboidModel model ? model : null
+            );
+
+            if(parsed == null) {
+                break;
+            }
+
+            resolver.addLast(parsed.textureSlots());
+
+            if(geometryModel == null && parsed.geometry() != null) {
+                geometryModel = parsed;
+            }
+
+            currentId = parsed.parent();
+
+            if(currentId == null) {
+                break;
+            }
+        }
+
+        if(geometryModel == null) {
+            return null;
+        }
+
+        var resolved = new ResolvedMaster(geometryModel, resolver.resolve(debugName));
+        RESOLVED_MASTERS.put(modelId, resolved);
+        return resolved;
+    }
+
+    public static BlockStateModelPart bakeSection(ModelBaker baker, Identifier modelId, BlockPos offset, ModelState modelState) {
+        ModelDebugName debugName = modelId::toDebugFileName;
+        var resolved = resolveMasterModel(modelId, debugName);
+
+        if(resolved == null || !(resolved.model.geometry() instanceof UnbakedCuboidGeometry(var elements))) {
             return baker.missingBlockModelPart();
         }
+
+        var master = resolved.model;
+        var textureSlots = resolved.textureSlots;
 
         var cellOffset = new Vector3i(offset.getX(), offset.getY(), offset.getZ());
         var cellMin = new Vector3f(cellOffset).mul(16F);
@@ -121,11 +167,6 @@ public final class FurnitureModelSlicer {
             }
         }
 
-        ModelDebugName debugName = modelId::toDebugFileName;
-        var textureSlots = new TextureSlots.Resolver()
-                .addLast(master.textureSlots())
-                .resolve(debugName);
-
         var particle = baker.materials().resolveSlot(textureSlots, TextureSlot.PARTICLE.getId(), debugName);
         var ambientOcclusion = master.ambientOcclusion() == null || master.ambientOcclusion();
 
@@ -133,10 +174,6 @@ public final class FurnitureModelSlicer {
         var quads = slicedGeometry.bake(textureSlots, baker, modelState, debugName, ContextMap.EMPTY);
 
         return new SimpleModelWrapper(quads, ambientOcclusion, particle);
-    }
-
-    private static @Nullable CuboidModel loadMasterModel(Identifier modelId) {
-        return FurnitureModelHelper.parseModel(modelId, reader -> UnbakedModelParser.parse(reader) instanceof CuboidModel model ? model : null);
     }
 
     private static @Nullable CuboidModelElement sliceElement(
@@ -391,4 +428,6 @@ public final class FurnitureModelSlicer {
                 new MutableObject<>()
         );
     }
+
+    public record ResolvedMaster(CuboidModel model, TextureSlots textureSlots) {}
 }

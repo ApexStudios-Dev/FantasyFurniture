@@ -5,6 +5,7 @@ import dev.apexstudios.fantasyfurniture.set.FurnitureEntry;
 import dev.apexstudios.fantasyfurniture.set.FurnitureKey;
 import dev.apexstudios.fantasyfurniture.set.FurnitureSet;
 import dev.apexstudios.registree.api.Registree;
+import java.util.Collection;
 import java.util.function.Function;
 import net.minecraft.core.Holder;
 import net.minecraft.util.StringRepresentable;
@@ -19,24 +20,22 @@ import net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 
-public class FurnitureSetBlockLootProvider extends BlockLootProvider {
-    private final FurnitureSet set;
+public final class FurnitureSetBlockLootProvider extends BlockLootProvider {
+    private final Collection<FurnitureSet> sets;
     private final FurnitureDatagenTemplate template;
 
-    protected FurnitureSetBlockLootProvider(Context output, Registree registree, FurnitureSet set, FurnitureDatagenTemplate template) {
+    FurnitureSetBlockLootProvider(Context output, Registree registree, Collection<FurnitureSet> sets, FurnitureDatagenTemplate template) {
         super(output, registree);
 
-        this.set = set;
+        this.sets = sets;
         this.template = template;
     }
 
     @Override
     protected void generate() {
-        generateDefaultFurnitureLootTables();
-    }
-
-    protected final void generateDefaultFurnitureLootTables() {
-        set.entries().forEach(this::runLoot);
+        for(var set : sets) {
+            set.entries().forEach(this::runLoot);
+        }
     }
 
     @SuppressWarnings("unchecked")

@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "sofa": "fantasyfurniture_bone:block/sofa"
-    },
     "elements": [
         {
             "name": "foot_1",

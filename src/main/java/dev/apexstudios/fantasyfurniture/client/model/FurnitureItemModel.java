@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.apexstudios.fantasyfurniture.FantasyFurniture;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
-import dev.apexstudios.fantasyfurniture.util.FurnitureModelHelper;
 import dev.apexstudios.registree.api.util.Registrations;
 import java.util.List;
 import java.util.Map;
@@ -22,10 +21,8 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.item.ModelRenderProperties;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelDebugName;
-import net.minecraft.client.resources.model.cuboid.CuboidModel;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.entity.ItemOwner;
@@ -33,7 +30,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.UnbakedModelParser;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
@@ -101,25 +97,21 @@ public final class FurnitureItemModel implements ItemModel {
     }
 
     private @Nullable CuboidItemModelWrapper bake(CacheKey key) {
-        var master = FurnitureModelHelper.parseModel(key.modelId, reader ->
-                UnbakedModelParser.parse(reader) instanceof CuboidModel model ? model : null
-        );
+        ModelDebugName debugName = key.modelId::toDebugFileName;
+        var resolved = FurnitureModelSlicer.resolveMasterModel(key.modelId, debugName);
 
-        if(master == null) {
+        if(resolved == null) {
             return null;
         }
 
+        var master = resolved.model();
         var geometry = master.geometry();
 
         if(geometry == null) {
             return null;
         }
 
-        ModelDebugName debugName = key.modelId::toDebugFileName;;
-        var textureSlots = new TextureSlots.Resolver()
-                .addLast(master.textureSlots())
-                .resolve(debugName);
-
+        var textureSlots = resolved.textureSlots();
         var quads = geometry.bake(textureSlots, baker, BlockModelRotation.IDENTITY, debugName, ContextMap.EMPTY);
 
         if(quads.getAll().isEmpty()) {

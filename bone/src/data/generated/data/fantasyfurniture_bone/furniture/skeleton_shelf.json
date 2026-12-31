@@ -1,0 +1,7 @@
+{
+  "parent": "fantasyfurniture_bone:shelf",
+  "textures": {
+    "particle": "fantasyfurniture_bone:block/skeleton_particle",
+    "shelf": "fantasyfurniture_bone:block/skeleton_shelf"
+  }
+}

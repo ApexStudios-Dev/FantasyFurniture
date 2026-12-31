@@ -1,8 +1,5 @@
 {
     "format_version": "26.3",
-    "textures": {
-        "wall_light": "fantasyfurniture_bone:block/wall_light"
-    },
     "elements": [
         {
             "name": "base_1",
