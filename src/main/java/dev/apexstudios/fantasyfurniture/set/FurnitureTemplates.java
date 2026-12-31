@@ -118,6 +118,7 @@ public interface FurnitureTemplates {
             .baseWoodType(WoodType.OAK)
             .withTemplate(CORE_FURNITURE)
             .withTemplate(buildingBlocks(FurnitureKeys.PLANKS))
+            .overrideBlockProperties(FurnitureKeys.TRAPDOOR, props -> props.strength(3F))
             .overrideItemProperties(FurnitureKeys.SLAB, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS))
             .overrideItemProperties(FurnitureKeys.SIGN, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE))
             .overrideItemProperties(FurnitureKeys.HANGING_SIGN, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS))
@@ -130,12 +131,12 @@ public interface FurnitureTemplates {
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .strength(1.5F, 6F)
                     .sound(BlockSoundSets.STONE)
-                    .requiresCorrectToolForDrops()
             )
             .baseBlockSetType(BlockSetType.STONE)
             .baseWoodType(new WoodType("stone", BlockSetType.STONE, BlockSoundSets.STONE, BlockSoundSets.STONE, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN))
             .withTemplate(CORE_FURNITURE)
             .withTemplate(buildingBlocks(FurnitureKeys.BRICKS))
+            .overrideAllBlockProperties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
             .withTemplate(WOOL)
             .build();
 
@@ -146,7 +147,6 @@ public interface FurnitureTemplates {
                     .instrument(NoteBlockInstrument.XYLOPHONE)
                     .strength(2F, 2F)
                     .sound(BlockSoundSets.BONE_BLOCK)
-                    .requiresCorrectToolForDrops()
             )
             .baseBlockSetType(new BlockSetType(
                     true, true, true,
@@ -194,19 +194,19 @@ public interface FurnitureTemplates {
                 .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.PRESSURE_PLATE,
                         FurnitureRegistrar.simple(properties -> new PressurePlateBlock(context.blockSetType(), properties)),
-                        props -> props.forceSolidOn().noCollision().pushReaction(PushReaction.POPPED),
+                        props -> props.forceSolidOn().noCollision().pushReaction(PushReaction.POPPED).strength(.5F),
                         Function.identity()
                 ))
                 .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.SIGN,
                         FurnitureRegistrar.sign(context.woodType()),
-                        properties -> properties.forceSolidOn().noCollision(),
+                        properties -> properties.forceSolidOn().noCollision().strength(.5F),
                         props -> props.stacksTo(16).signText()
                 ))
                 .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.HANGING_SIGN,
                         FurnitureRegistrar.hangingSign(context.woodType()),
-                        properties -> properties.forceSolidOn().noCollision(),
+                        properties -> properties.forceSolidOn().noCollision().strength(.5F),
                         props -> props.stacksTo(16).signText()
                 ))
                 .build();

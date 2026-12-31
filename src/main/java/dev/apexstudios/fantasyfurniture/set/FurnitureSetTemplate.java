@@ -136,7 +136,15 @@ public final class FurnitureSetTemplate {
             FurnitureRegistrar<TEntry> registrar,
             Function<BlockBehaviour.Properties, BlockBehaviour.Properties> blockProperties,
             Function<Item.Properties, Item.Properties> itemProperties
-    ) {}
+    ) {
+        public Spec<TEntry> withBlockProperties(UnaryOperator<BlockBehaviour.Properties> modifier) {
+            return new Spec<>(key, registrar, props -> modifier.apply(blockProperties.apply(props)), itemProperties);
+        }
+
+        public Spec<TEntry> withItemProperties(UnaryOperator<Item.Properties> modifier) {
+            return new Spec<>(key, registrar, blockProperties, props -> modifier.apply(itemProperties.apply(props)));
+        }
+    }
 
     public static final class Builder {
         private Function<BlockBehaviour.Properties, BlockBehaviour.Properties> baseBlockProperties = Function.identity();
@@ -300,6 +308,18 @@ public final class FurnitureSetTemplate {
                 ));
             }
 
+            return this;
+        }
+
+        public Builder overrideAllBlockProperties(UnaryOperator<BlockBehaviour.Properties> modifier) {
+            specs.replaceAll((_, spec) -> spec.withBlockProperties(modifier));
+            contextualSpecs.replaceAll(spec -> context -> spec.apply(context).withBlockProperties(modifier));
+            return this;
+        }
+
+        public Builder overrideAllItemProperties(UnaryOperator<Item.Properties> modifier) {
+            specs.replaceAll((_, spec) -> spec.withItemProperties(modifier));
+            contextualSpecs.replaceAll(spec -> context -> spec.apply(context).withItemProperties(modifier));
             return this;
         }
 

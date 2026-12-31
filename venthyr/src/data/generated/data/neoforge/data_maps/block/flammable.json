@@ -2,11 +2,11 @@
   "values": {
     "fantasyfurniture_venthyr:bench": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:bookshelf": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:carpet": {
       "burn_odds": 60,
@@ -14,123 +14,99 @@
     },
     "fantasyfurniture_venthyr:chair": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:chandelier": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:chest": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:counter": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:cushion": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:desk": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:drawer": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:dresser": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:fence": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:fence_gate": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:floor_light": {
       "burn_odds": 5,
-      "ignite_odds": 5
-    },
-    "fantasyfurniture_venthyr:hanging_sign": {
-      "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:lockbox": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:oven": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:painting_small": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:painting_wide": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:planks": {
       "burn_odds": 5,
-      "ignite_odds": 5
-    },
-    "fantasyfurniture_venthyr:pressure_plate": {
-      "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:shelf": {
       "burn_odds": 5,
-      "ignite_odds": 5
-    },
-    "fantasyfurniture_venthyr:sign": {
-      "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:slab": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:sofa": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:stairs": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:stool": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:table": {
       "burn_odds": 5,
-      "ignite_odds": 5
-    },
-    "fantasyfurniture_venthyr:trapdoor": {
-      "burn_odds": 5,
-      "ignite_odds": 5
-    },
-    "fantasyfurniture_venthyr:wall_hanging_sign": {
-      "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:wall_light": {
       "burn_odds": 5,
-      "ignite_odds": 5
-    },
-    "fantasyfurniture_venthyr:wall_sign": {
-      "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:wardrobe": {
       "burn_odds": 5,
-      "ignite_odds": 5
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:wool": {
       "burn_odds": 30,

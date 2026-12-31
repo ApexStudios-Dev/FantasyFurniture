@@ -211,7 +211,8 @@
             11.75
           ]
         }
-      ]
+      ],
+      "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_nordic:lockbox": {
       "model": "fantasyfurniture_nordic:lockbox",

@@ -261,15 +261,30 @@ public final class FurnitureDatagenTemplate {
             return this;
         }
 
+        public Builder clearGlobalBlockItemTags() {
+            globalBlockItemTags.clear();
+            return this;
+        }
+
         @SafeVarargs
         public final Builder addGlobalBlockTag(TagKey<Block>... tags) {
             Collections.addAll(globalBlockTags, tags);
             return this;
         }
 
+        public Builder clearGlobalBlockTags() {
+            globalBlockTags.clear();
+            return this;
+        }
+
         @SafeVarargs
         public final Builder addGlobalItemTag(TagKey<Item>... tags) {
             Collections.addAll(globalItemTags, tags);
+            return this;
+        }
+
+        public Builder clearGlobalItemTags() {
+            globalItemTags.clear();
             return this;
         }
 
