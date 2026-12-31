@@ -1,4 +1,6 @@
 {
+  "block.fantasyfurniture_necrolord.bed_double": "Necrolord Bed Double",
+  "block.fantasyfurniture_necrolord.bed_single": "Necrolord Bed Single",
   "block.fantasyfurniture_necrolord.bench": "Necrolord Bench",
   "block.fantasyfurniture_necrolord.bookshelf": "Necrolord Bookshelf",
   "block.fantasyfurniture_necrolord.bricks": "Necrolord Bricks",
@@ -9,6 +11,8 @@
   "block.fantasyfurniture_necrolord.counter": "Necrolord Counter",
   "block.fantasyfurniture_necrolord.cushion": "Necrolord Cushion",
   "block.fantasyfurniture_necrolord.desk": "Necrolord Desk",
+  "block.fantasyfurniture_necrolord.door_double": "Necrolord Door Double",
+  "block.fantasyfurniture_necrolord.door_single": "Necrolord Door Single",
   "block.fantasyfurniture_necrolord.drawer": "Necrolord Drawer",
   "block.fantasyfurniture_necrolord.dresser": "Necrolord Dresser",
   "block.fantasyfurniture_necrolord.fence": "Necrolord Fence",

@@ -16,10 +16,14 @@
     "fantasyfurniture_royal:wardrobe",
     "fantasyfurniture_royal:lockbox",
     "fantasyfurniture_royal:oven",
+    "fantasyfurniture_royal:bed_single",
+    "fantasyfurniture_royal:bed_double",
     "fantasyfurniture_royal:chandelier",
     "fantasyfurniture_royal:floor_light",
     "fantasyfurniture_royal:wall_light",
     "fantasyfurniture_royal:painting_small",
-    "fantasyfurniture_royal:painting_wide"
+    "fantasyfurniture_royal:painting_wide",
+    "fantasyfurniture_royal:door_single",
+    "fantasyfurniture_royal:door_double"
   ]
 }

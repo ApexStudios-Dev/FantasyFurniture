@@ -1,5 +1,13 @@
 {
   "values": {
+    "fantasyfurniture_dunmer:bed_double": {
+      "model": "fantasyfurniture_dunmer:bed_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:bed_single": {
+      "model": "fantasyfurniture_dunmer:bed_single",
+      "placement_rotation": "horizontal_opposite"
+    },
     "fantasyfurniture_dunmer:bench": {
       "model": "fantasyfurniture_dunmer:bench",
       "placement_rotation": "horizontal_opposite"
@@ -111,6 +119,14 @@
     },
     "fantasyfurniture_dunmer:desk": {
       "model": "fantasyfurniture_dunmer:desk",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:door_double": {
+      "model": "fantasyfurniture_dunmer:door_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:door_single": {
+      "model": "fantasyfurniture_dunmer:door_single",
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_dunmer:drawer": {

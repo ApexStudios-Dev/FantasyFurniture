@@ -16,10 +16,14 @@
     "fantasyfurniture_nordic:wardrobe",
     "fantasyfurniture_nordic:lockbox",
     "fantasyfurniture_nordic:oven",
+    "fantasyfurniture_nordic:bed_single",
+    "fantasyfurniture_nordic:bed_double",
     "fantasyfurniture_nordic:chandelier",
     "fantasyfurniture_nordic:floor_light",
     "fantasyfurniture_nordic:wall_light",
     "fantasyfurniture_nordic:painting_small",
-    "fantasyfurniture_nordic:painting_wide"
+    "fantasyfurniture_nordic:painting_wide",
+    "fantasyfurniture_nordic:door_single",
+    "fantasyfurniture_nordic:door_double"
   ]
 }

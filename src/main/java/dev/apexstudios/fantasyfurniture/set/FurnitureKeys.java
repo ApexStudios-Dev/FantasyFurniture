@@ -27,6 +27,11 @@ public interface FurnitureKeys {
     FurnitureKey<FurnitureEntry.Simple<FurnitureBlock>> WARDROBE = FurnitureKey.of("wardrobe");
     FurnitureKey<FurnitureEntry.Simple<FurnitureBlock>> LOCKBOX = FurnitureKey.of("lockbox");
     FurnitureKey<FurnitureEntry.Simple<FurnitureBlock>> OVEN = FurnitureKey.of("oven");
+    FurnitureKey<FurnitureEntry.Simple<FurnitureBlock>> DOOR_SINGLE = FurnitureKey.of("door_single");
+    FurnitureKey<FurnitureEntry.Simple<FurnitureBlock>> DOOR_DOUBLE = FurnitureKey.of("door_double");
+    FurnitureKey<FurnitureEntry.Simple<FurnitureBlock>> BED_SINGLE = FurnitureKey.of("bed_single");
+    FurnitureKey<FurnitureEntry.Simple<FurnitureBlock>> BED_DOUBLE = FurnitureKey.of("bed_double");
+
 
     FurnitureKey<FurnitureEntry.Simple<FurnitureBlock>> CHANDELIER = FurnitureKey.of("chandelier");
     FurnitureKey<FurnitureEntry.Simple<FurnitureBlock>> FLOOR_LIGHT = FurnitureKey.of("floor_light");

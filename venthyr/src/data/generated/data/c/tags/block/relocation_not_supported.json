@@ -6,7 +6,11 @@
     "fantasyfurniture_venthyr:dresser",
     "fantasyfurniture_venthyr:bookshelf",
     "fantasyfurniture_venthyr:wardrobe",
+    "fantasyfurniture_venthyr:bed_single",
+    "fantasyfurniture_venthyr:bed_double",
     "fantasyfurniture_venthyr:floor_light",
-    "fantasyfurniture_venthyr:painting_wide"
+    "fantasyfurniture_venthyr:painting_wide",
+    "fantasyfurniture_venthyr:door_single",
+    "fantasyfurniture_venthyr:door_double"
   ]
 }

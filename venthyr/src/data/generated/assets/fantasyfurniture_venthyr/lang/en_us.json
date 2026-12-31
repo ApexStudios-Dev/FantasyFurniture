@@ -1,4 +1,6 @@
 {
+  "block.fantasyfurniture_venthyr.bed_double": "Venthyr Bed Double",
+  "block.fantasyfurniture_venthyr.bed_single": "Venthyr Bed Single",
   "block.fantasyfurniture_venthyr.bench": "Venthyr Bench",
   "block.fantasyfurniture_venthyr.bookshelf": "Venthyr Bookshelf",
   "block.fantasyfurniture_venthyr.carpet": "Venthyr Carpet",
@@ -8,6 +10,8 @@
   "block.fantasyfurniture_venthyr.counter": "Venthyr Counter",
   "block.fantasyfurniture_venthyr.cushion": "Venthyr Cushion",
   "block.fantasyfurniture_venthyr.desk": "Venthyr Desk",
+  "block.fantasyfurniture_venthyr.door_double": "Venthyr Door Double",
+  "block.fantasyfurniture_venthyr.door_single": "Venthyr Door Single",
   "block.fantasyfurniture_venthyr.drawer": "Venthyr Drawer",
   "block.fantasyfurniture_venthyr.dresser": "Venthyr Dresser",
   "block.fantasyfurniture_venthyr.fence": "Venthyr Fence",

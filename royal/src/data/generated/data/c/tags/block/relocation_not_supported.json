@@ -8,7 +8,11 @@
     "fantasyfurniture_royal:bookshelf",
     "fantasyfurniture_royal:wardrobe",
     "fantasyfurniture_royal:oven",
+    "fantasyfurniture_royal:bed_single",
+    "fantasyfurniture_royal:bed_double",
     "fantasyfurniture_royal:floor_light",
-    "fantasyfurniture_royal:painting_wide"
+    "fantasyfurniture_royal:painting_wide",
+    "fantasyfurniture_royal:door_single",
+    "fantasyfurniture_royal:door_double"
   ]
 }

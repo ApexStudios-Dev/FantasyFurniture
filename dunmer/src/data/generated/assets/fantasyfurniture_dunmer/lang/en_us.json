@@ -1,4 +1,6 @@
 {
+  "block.fantasyfurniture_dunmer.bed_double": "Dunmer Bed Double",
+  "block.fantasyfurniture_dunmer.bed_single": "Dunmer Bed Single",
   "block.fantasyfurniture_dunmer.bench": "Dunmer Bench",
   "block.fantasyfurniture_dunmer.bookshelf": "Dunmer Bookshelf",
   "block.fantasyfurniture_dunmer.carpet": "Dunmer Carpet",
@@ -8,6 +10,8 @@
   "block.fantasyfurniture_dunmer.counter": "Dunmer Counter",
   "block.fantasyfurniture_dunmer.cushion": "Dunmer Cushion",
   "block.fantasyfurniture_dunmer.desk": "Dunmer Desk",
+  "block.fantasyfurniture_dunmer.door_double": "Dunmer Door Double",
+  "block.fantasyfurniture_dunmer.door_single": "Dunmer Door Single",
   "block.fantasyfurniture_dunmer.drawer": "Dunmer Drawer",
   "block.fantasyfurniture_dunmer.dresser": "Dunmer Dresser",
   "block.fantasyfurniture_dunmer.fence": "Dunmer Fence",

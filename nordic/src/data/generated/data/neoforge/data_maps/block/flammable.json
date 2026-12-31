@@ -1,5 +1,13 @@
 {
   "values": {
+    "fantasyfurniture_nordic:bed_double": {
+      "burn_odds": 30,
+      "ignite_odds": 60
+    },
+    "fantasyfurniture_nordic:bed_single": {
+      "burn_odds": 30,
+      "ignite_odds": 60
+    },
     "fantasyfurniture_nordic:bench": {
       "burn_odds": 5,
       "ignite_odds": 20

@@ -1,5 +1,13 @@
 {
   "values": {
+    "fantasyfurniture_bone:skeleton_bed_double": {
+      "model": "fantasyfurniture_bone:skeleton_bed_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone:skeleton_bed_single": {
+      "model": "fantasyfurniture_bone:skeleton_bed_single",
+      "placement_rotation": "horizontal_opposite"
+    },
     "fantasyfurniture_bone:skeleton_bench": {
       "model": "fantasyfurniture_bone:skeleton_bench",
       "placement_rotation": "horizontal_opposite"
@@ -111,6 +119,14 @@
     },
     "fantasyfurniture_bone:skeleton_desk": {
       "model": "fantasyfurniture_bone:skeleton_desk",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone:skeleton_door_double": {
+      "model": "fantasyfurniture_bone:skeleton_door_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone:skeleton_door_single": {
+      "model": "fantasyfurniture_bone:skeleton_door_single",
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_bone:skeleton_drawer": {
@@ -256,6 +272,14 @@
       "model": "fantasyfurniture_bone:skeleton_wardrobe",
       "placement_rotation": "horizontal_opposite"
     },
+    "fantasyfurniture_bone:wither_bed_double": {
+      "model": "fantasyfurniture_bone:wither_bed_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone:wither_bed_single": {
+      "model": "fantasyfurniture_bone:wither_bed_single",
+      "placement_rotation": "horizontal_opposite"
+    },
     "fantasyfurniture_bone:wither_bench": {
       "model": "fantasyfurniture_bone:wither_bench",
       "placement_rotation": "horizontal_opposite"
@@ -367,6 +391,14 @@
     },
     "fantasyfurniture_bone:wither_desk": {
       "model": "fantasyfurniture_bone:wither_desk",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone:wither_door_double": {
+      "model": "fantasyfurniture_bone:wither_door_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_bone:wither_door_single": {
+      "model": "fantasyfurniture_bone:wither_door_single",
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_bone:wither_drawer": {

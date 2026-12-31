@@ -9,8 +9,12 @@
     "fantasyfurniture_dunmer:bookshelf",
     "fantasyfurniture_dunmer:wardrobe",
     "fantasyfurniture_dunmer:oven",
+    "fantasyfurniture_dunmer:bed_single",
+    "fantasyfurniture_dunmer:bed_double",
     "fantasyfurniture_dunmer:floor_light",
     "fantasyfurniture_dunmer:painting_small",
-    "fantasyfurniture_dunmer:painting_wide"
+    "fantasyfurniture_dunmer:painting_wide",
+    "fantasyfurniture_dunmer:door_single",
+    "fantasyfurniture_dunmer:door_double"
   ]
 }

@@ -1,10 +1,26 @@
 {
   "values": {
+    "fantasyfurniture_bone:skeleton_bed_double": {
+      "burn_odds": 30,
+      "ignite_odds": 60
+    },
+    "fantasyfurniture_bone:skeleton_bed_single": {
+      "burn_odds": 30,
+      "ignite_odds": 60
+    },
     "fantasyfurniture_bone:skeleton_carpet": {
       "burn_odds": 60,
       "ignite_odds": 20
     },
     "fantasyfurniture_bone:skeleton_wool": {
+      "burn_odds": 30,
+      "ignite_odds": 60
+    },
+    "fantasyfurniture_bone:wither_bed_double": {
+      "burn_odds": 30,
+      "ignite_odds": 60
+    },
+    "fantasyfurniture_bone:wither_bed_single": {
       "burn_odds": 30,
       "ignite_odds": 60
     },

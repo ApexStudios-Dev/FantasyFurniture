@@ -16,10 +16,14 @@
     "fantasyfurniture_venthyr:wardrobe",
     "fantasyfurniture_venthyr:lockbox",
     "fantasyfurniture_venthyr:oven",
+    "fantasyfurniture_venthyr:bed_single",
+    "fantasyfurniture_venthyr:bed_double",
     "fantasyfurniture_venthyr:chandelier",
     "fantasyfurniture_venthyr:floor_light",
     "fantasyfurniture_venthyr:wall_light",
     "fantasyfurniture_venthyr:painting_small",
-    "fantasyfurniture_venthyr:painting_wide"
+    "fantasyfurniture_venthyr:painting_wide",
+    "fantasyfurniture_venthyr:door_single",
+    "fantasyfurniture_venthyr:door_double"
   ]
 }

@@ -16,11 +16,15 @@
     "fantasyfurniture_bone:skeleton_wardrobe",
     "fantasyfurniture_bone:skeleton_lockbox",
     "fantasyfurniture_bone:skeleton_oven",
+    "fantasyfurniture_bone:skeleton_bed_single",
+    "fantasyfurniture_bone:skeleton_bed_double",
     "fantasyfurniture_bone:skeleton_chandelier",
     "fantasyfurniture_bone:skeleton_floor_light",
     "fantasyfurniture_bone:skeleton_wall_light",
     "fantasyfurniture_bone:skeleton_painting_small",
     "fantasyfurniture_bone:skeleton_painting_wide",
+    "fantasyfurniture_bone:skeleton_door_single",
+    "fantasyfurniture_bone:skeleton_door_double",
     "fantasyfurniture_bone:wither_chair",
     "fantasyfurniture_bone:wither_stool",
     "fantasyfurniture_bone:wither_bench",
@@ -37,10 +41,14 @@
     "fantasyfurniture_bone:wither_wardrobe",
     "fantasyfurniture_bone:wither_lockbox",
     "fantasyfurniture_bone:wither_oven",
+    "fantasyfurniture_bone:wither_bed_single",
+    "fantasyfurniture_bone:wither_bed_double",
     "fantasyfurniture_bone:wither_chandelier",
     "fantasyfurniture_bone:wither_floor_light",
     "fantasyfurniture_bone:wither_wall_light",
     "fantasyfurniture_bone:wither_painting_small",
-    "fantasyfurniture_bone:wither_painting_wide"
+    "fantasyfurniture_bone:wither_painting_wide",
+    "fantasyfurniture_bone:wither_door_single",
+    "fantasyfurniture_bone:wither_door_double"
   ]
 }

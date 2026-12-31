@@ -1,5 +1,13 @@
 {
   "values": {
+    "fantasyfurniture_necrolord:bed_double": {
+      "burn_odds": 30,
+      "ignite_odds": 60
+    },
+    "fantasyfurniture_necrolord:bed_single": {
+      "burn_odds": 30,
+      "ignite_odds": 60
+    },
     "fantasyfurniture_necrolord:carpet": {
       "burn_odds": 60,
       "ignite_odds": 20

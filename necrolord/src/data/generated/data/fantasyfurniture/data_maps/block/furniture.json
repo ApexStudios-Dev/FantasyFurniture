@@ -1,5 +1,13 @@
 {
   "values": {
+    "fantasyfurniture_necrolord:bed_double": {
+      "model": "fantasyfurniture_necrolord:bed_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:bed_single": {
+      "model": "fantasyfurniture_necrolord:bed_single",
+      "placement_rotation": "horizontal_opposite"
+    },
     "fantasyfurniture_necrolord:bench": {
       "model": "fantasyfurniture_necrolord:bench",
       "placement_rotation": "horizontal_opposite"
@@ -51,6 +59,14 @@
     },
     "fantasyfurniture_necrolord:desk": {
       "model": "fantasyfurniture_necrolord:desk",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:door_double": {
+      "model": "fantasyfurniture_necrolord:door_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:door_single": {
+      "model": "fantasyfurniture_necrolord:door_single",
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_necrolord:drawer": {

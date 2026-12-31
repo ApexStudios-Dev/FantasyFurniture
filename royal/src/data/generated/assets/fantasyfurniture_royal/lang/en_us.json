@@ -1,4 +1,6 @@
 {
+  "block.fantasyfurniture_royal.bed_double": "Royal Bed Double",
+  "block.fantasyfurniture_royal.bed_single": "Royal Bed Single",
   "block.fantasyfurniture_royal.bench": "Royal Bench",
   "block.fantasyfurniture_royal.bookshelf": "Royal Bookshelf",
   "block.fantasyfurniture_royal.bricks": "Royal Bricks",
@@ -9,6 +11,8 @@
   "block.fantasyfurniture_royal.counter": "Royal Counter",
   "block.fantasyfurniture_royal.cushion": "Royal Cushion",
   "block.fantasyfurniture_royal.desk": "Royal Desk",
+  "block.fantasyfurniture_royal.door_double": "Royal Door Double",
+  "block.fantasyfurniture_royal.door_single": "Royal Door Single",
   "block.fantasyfurniture_royal.drawer": "Royal Drawer",
   "block.fantasyfurniture_royal.dresser": "Royal Dresser",
   "block.fantasyfurniture_royal.fence": "Royal Fence",

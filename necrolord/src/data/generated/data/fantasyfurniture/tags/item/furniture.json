@@ -16,10 +16,14 @@
     "fantasyfurniture_necrolord:wardrobe",
     "fantasyfurniture_necrolord:lockbox",
     "fantasyfurniture_necrolord:oven",
+    "fantasyfurniture_necrolord:bed_single",
+    "fantasyfurniture_necrolord:bed_double",
     "fantasyfurniture_necrolord:chandelier",
     "fantasyfurniture_necrolord:floor_light",
     "fantasyfurniture_necrolord:wall_light",
     "fantasyfurniture_necrolord:painting_small",
-    "fantasyfurniture_necrolord:painting_wide"
+    "fantasyfurniture_necrolord:painting_wide",
+    "fantasyfurniture_necrolord:door_single",
+    "fantasyfurniture_necrolord:door_double"
   ]
 }

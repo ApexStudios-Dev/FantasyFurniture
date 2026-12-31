@@ -1,5 +1,13 @@
 {
   "values": {
+    "fantasyfurniture_venthyr:bed_double": {
+      "model": "fantasyfurniture_venthyr:bed_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_venthyr:bed_single": {
+      "model": "fantasyfurniture_venthyr:bed_single",
+      "placement_rotation": "horizontal_opposite"
+    },
     "fantasyfurniture_venthyr:bench": {
       "model": "fantasyfurniture_venthyr:bench",
       "placement_rotation": "horizontal_opposite"
@@ -191,6 +199,14 @@
     },
     "fantasyfurniture_venthyr:desk": {
       "model": "fantasyfurniture_venthyr:desk",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_venthyr:door_double": {
+      "model": "fantasyfurniture_venthyr:door_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_venthyr:door_single": {
+      "model": "fantasyfurniture_venthyr:door_single",
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_venthyr:drawer": {

@@ -7,7 +7,11 @@
     "fantasyfurniture_necrolord:dresser",
     "fantasyfurniture_necrolord:bookshelf",
     "fantasyfurniture_necrolord:wardrobe",
+    "fantasyfurniture_necrolord:bed_single",
+    "fantasyfurniture_necrolord:bed_double",
     "fantasyfurniture_necrolord:floor_light",
-    "fantasyfurniture_necrolord:painting_wide"
+    "fantasyfurniture_necrolord:painting_wide",
+    "fantasyfurniture_necrolord:door_single",
+    "fantasyfurniture_necrolord:door_double"
   ]
 }

@@ -73,6 +73,26 @@ public interface FurnitureTemplates {
                             .lightLevel(state -> state.getValueOrElse(BlockStateProperties.LIT, false) ? 13 : 0)
             )
             .with(
+                    FurnitureKeys.BED_SINGLE,
+                    FurnitureRegistrar.block(),
+                    properties -> FurnitureRegistry.PROPERTIES_MODIFIER.apply(properties)
+                            .sound(BlockSoundSets.WOOD)
+                            .strength(.2F)
+                            .bounceRestitution(.75F)
+                            .fallDistanceReduction(.5F)
+                            .pushReaction(PushReaction.POPPED)
+            )
+            .with(
+                    FurnitureKeys.BED_DOUBLE,
+                    FurnitureRegistrar.block(),
+                    properties -> FurnitureRegistry.PROPERTIES_MODIFIER.apply(properties)
+                            .sound(BlockSoundSets.WOOD)
+                            .strength(.2F)
+                            .bounceRestitution(.75F)
+                            .fallDistanceReduction(.5F)
+                            .pushReaction(PushReaction.POPPED)
+            )
+            .with(
                     FurnitureKeys.CHANDELIER,
                     FurnitureRegistrar.block(),
                     properties -> FurnitureRegistry.PROPERTIES_MODIFIER.apply(properties)
@@ -118,6 +138,12 @@ public interface FurnitureTemplates {
             .baseWoodType(WoodType.OAK)
             .withTemplate(CORE_FURNITURE)
             .withTemplate(buildingBlocks(FurnitureKeys.PLANKS))
+            .overrideBlockProperties(FurnitureKeys.DOOR_SINGLE, props -> props.strength(3F))
+            .overrideBlockProperties(FurnitureKeys.DOOR_DOUBLE, props -> props.strength(3F))
+            .overrideItemProperties(FurnitureKeys.DOOR_SINGLE, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE))
+            .overrideItemProperties(FurnitureKeys.DOOR_DOUBLE, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE))
+            .overrideItemProperties(FurnitureKeys.BED_SINGLE, props -> props.stacksTo(1))
+            .overrideItemProperties(FurnitureKeys.BED_DOUBLE, props -> props.stacksTo(1))
             .overrideBlockProperties(FurnitureKeys.TRAPDOOR, props -> props.strength(3F))
             .overrideItemProperties(FurnitureKeys.SLAB, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS))
             .overrideItemProperties(FurnitureKeys.SIGN, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE))
@@ -136,6 +162,10 @@ public interface FurnitureTemplates {
             .baseWoodType(new WoodType("stone", BlockSetType.STONE, BlockSoundSets.STONE, BlockSoundSets.STONE, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN))
             .withTemplate(CORE_FURNITURE)
             .withTemplate(buildingBlocks(FurnitureKeys.BRICKS))
+            .overrideBlockProperties(FurnitureKeys.DOOR_SINGLE, props -> props.strength(5F))
+            .overrideBlockProperties(FurnitureKeys.DOOR_DOUBLE, props -> props.strength(5F))
+            .overrideItemProperties(FurnitureKeys.BED_SINGLE, props -> props.stacksTo(1))
+            .overrideItemProperties(FurnitureKeys.BED_DOUBLE, props -> props.stacksTo(1))
             .overrideAllBlockProperties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
             .withTemplate(WOOL)
             .build();
@@ -163,6 +193,18 @@ public interface FurnitureTemplates {
     static FurnitureSetTemplate buildingBlocks(FurnitureKey<FurnitureEntry.Simple<Block>> baseKey) {
         return FurnitureSetTemplate.builder()
                 .with(baseKey, FurnitureRegistrar.simple(Block::new))
+                .with(
+                        FurnitureKeys.DOOR_SINGLE,
+                        FurnitureRegistrar.block(),
+                        properties -> FurnitureRegistry.PROPERTIES_MODIFIER.apply(properties)
+                                .pushReaction(PushReaction.POPPED)
+                )
+                .with(
+                        FurnitureKeys.DOOR_DOUBLE,
+                        FurnitureRegistrar.block(),
+                        properties -> FurnitureRegistry.PROPERTIES_MODIFIER.apply(properties)
+                                .pushReaction(PushReaction.POPPED)
+                )
                 .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.STAIRS,
                         FurnitureRegistrar.simple(properties -> new StairBlock(context.requireBlock(baseKey).defaultBlockState(), properties)),
@@ -200,13 +242,13 @@ public interface FurnitureTemplates {
                 .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.SIGN,
                         FurnitureRegistrar.sign(context.woodType()),
-                        properties -> properties.forceSolidOn().noCollision().strength(.5F),
+                        properties -> properties.forceSolidOn().noCollision().strength(1F),
                         props -> props.stacksTo(16).signText()
                 ))
                 .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.HANGING_SIGN,
                         FurnitureRegistrar.hangingSign(context.woodType()),
-                        properties -> properties.forceSolidOn().noCollision().strength(.5F),
+                        properties -> properties.forceSolidOn().noCollision().strength(1F),
                         props -> props.stacksTo(16).signText()
                 ))
                 .build();

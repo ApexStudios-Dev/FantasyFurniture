@@ -1,5 +1,13 @@
 {
   "values": {
+    "fantasyfurniture_royal:bed_double": {
+      "model": "fantasyfurniture_royal:bed_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_royal:bed_single": {
+      "model": "fantasyfurniture_royal:bed_single",
+      "placement_rotation": "horizontal_opposite"
+    },
     "fantasyfurniture_royal:bench": {
       "model": "fantasyfurniture_royal:bench",
       "placement_rotation": "horizontal_opposite"
@@ -111,6 +119,14 @@
     },
     "fantasyfurniture_royal:desk": {
       "model": "fantasyfurniture_royal:desk",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_royal:door_double": {
+      "model": "fantasyfurniture_royal:door_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_royal:door_single": {
+      "model": "fantasyfurniture_royal:door_single",
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_royal:drawer": {
