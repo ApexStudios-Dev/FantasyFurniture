@@ -11,7 +11,7 @@ import net.neoforged.fml.common.Mod;
 @Mod(value = RoyalFurnitureSet.ID, dist = Dist.CLIENT)
 public final class RoyalDataEntryPoint {
     static {
-        FurnitureDatagenTemplates.WOODEN
+        FurnitureDatagenTemplates.STONE
                 .derive()
                 .addParticle(
                         FurnitureKeys.FLOOR_LIGHT,

@@ -2,6 +2,6 @@
   "parent": "minecraft:block/template_wall_sign",
   "textures": {
     "all": "fantasyfurniture_royal:block/sign",
-    "particle": "fantasyfurniture_royal:block/planks"
+    "particle": "fantasyfurniture_royal:block/bricks"
   }
 }
