@@ -2,6 +2,6 @@
   "parent": "minecraft:block/template_sign_rot_1",
   "textures": {
     "all": "fantasyfurniture_necrolord:block/sign",
-    "particle": "fantasyfurniture_necrolord:block/planks"
+    "particle": "fantasyfurniture_necrolord:block/bricks"
   }
 }

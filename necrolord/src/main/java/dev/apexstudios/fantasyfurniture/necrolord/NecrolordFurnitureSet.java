@@ -10,7 +10,7 @@ import net.neoforged.fml.common.Mod;
 public class NecrolordFurnitureSet {
     public static final String ID = "fantasyfurniture_necrolord";
     public static final Registree REGISTREE = Registree.create(ID);
-    public static final FurnitureSet FURNITURE_SET = FurnitureTemplates.WOODEN.bake(REGISTREE, "necrolord");
+    public static final FurnitureSet FURNITURE_SET = FurnitureTemplates.STONE.bake(REGISTREE, "necrolord");
 
     public NecrolordFurnitureSet(IEventBus modBus) {
         REGISTREE.register(modBus);

@@ -2,6 +2,6 @@
   "parent": "minecraft:block/template_hanging_sign_rot_3",
   "textures": {
     "all": "fantasyfurniture_necrolord:block/hanging_sign",
-    "particle": "fantasyfurniture_necrolord:block/planks"
+    "particle": "fantasyfurniture_necrolord:block/bricks"
   }
 }
