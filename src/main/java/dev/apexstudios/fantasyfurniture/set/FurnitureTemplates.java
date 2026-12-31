@@ -3,6 +3,7 @@ package dev.apexstudios.fantasyfurniture.set;
 import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
 import java.util.function.Function;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -103,7 +105,62 @@ public interface FurnitureTemplates {
             )
             .build();
 
-    static FurnitureSetTemplate buildingBlocks(FurnitureKey<FurnitureEntry.Simple<Block>> baseKey, WoodType woodType) {
+    FurnitureSetTemplate WOODEN = FurnitureSetTemplate.builder()
+            .baseBlockProperties(props -> props
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2F, 3F)
+                    .sound(BlockSoundSets.WOOD)
+                    .ignitedByLava()
+            )
+            .baseItemProperties(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS))
+            .baseBlockSetType(BlockSetType.DEFAULT_WOOD)
+            .baseWoodType(WoodType.OAK)
+            .withTemplate(CORE_FURNITURE)
+            .withTemplate(buildingBlocks(FurnitureKeys.PLANKS))
+            .overrideItemProperties(FurnitureKeys.SLAB, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS))
+            .overrideItemProperties(FurnitureKeys.SIGN, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE))
+            .overrideItemProperties(FurnitureKeys.HANGING_SIGN, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS))
+            .withTemplate(WOOL)
+            .build();
+
+    FurnitureSetTemplate STONE = FurnitureSetTemplate.builder()
+            .baseBlockProperties(properties -> properties
+                    .mapColor(MapColor.STONE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(1.5F, 6F)
+                    .sound(BlockSoundSets.STONE)
+                    .requiresCorrectToolForDrops()
+            )
+            .baseBlockSetType(BlockSetType.STONE)
+            .baseWoodType(new WoodType("stone", BlockSetType.STONE, BlockSoundSets.STONE, BlockSoundSets.STONE, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN))
+            .withTemplate(CORE_FURNITURE)
+            .withTemplate(buildingBlocks(FurnitureKeys.BRICKS))
+            .withTemplate(WOOL)
+            .build();
+
+    FurnitureSetTemplate BONE = STONE
+            .derive()
+            .replaceBaseBlockProperties(props -> props
+                    .mapColor(MapColor.SAND)
+                    .instrument(NoteBlockInstrument.XYLOPHONE)
+                    .strength(2F, 2F)
+                    .sound(BlockSoundSets.BONE_BLOCK)
+                    .requiresCorrectToolForDrops()
+            )
+            .baseBlockSetType(new BlockSetType(
+                    true, true, true,
+                    BlockSetType.PressurePlateSensitivity.EVERYTHING,
+                    BlockSoundSets.BONE_BLOCK,
+                    SoundEvents.WOODEN_DOOR_CLOSE, SoundEvents.WOODEN_DOOR_OPEN,
+                    SoundEvents.WOODEN_TRAPDOOR_CLOSE, SoundEvents.WOODEN_TRAPDOOR_OPEN,
+                    SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_OFF, SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_ON,
+                    SoundEvents.WOODEN_BUTTON_CLICK_OFF, SoundEvents.WOODEN_BUTTON_CLICK_ON
+            ))
+            .modifyWoodType(w -> new WoodType(w.name(), w.setType(), BlockSoundSets.BONE_BLOCK, BlockSoundSets.BONE_BLOCK, SoundEvents.FENCE_GATE_CLOSE, SoundEvents.FENCE_GATE_OPEN))
+            .build();
+
+    static FurnitureSetTemplate buildingBlocks(FurnitureKey<FurnitureEntry.Simple<Block>> baseKey) {
         return FurnitureSetTemplate.builder()
                 .with(baseKey, FurnitureRegistrar.simple(Block::new))
                 .withContextual(context -> new FurnitureSetTemplate.Spec<>(
@@ -122,80 +179,36 @@ public interface FurnitureTemplates {
                         FurnitureRegistrar.simple(FenceBlock::new),
                         BlockBehaviour.Properties::forceSolidOn
                 )
-                .with(
+                .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.FENCE_GATE,
-                        FurnitureRegistrar.simple(properties -> new FenceGateBlock(woodType, properties)),
-                        BlockBehaviour.Properties::forceSolidOn
-                )
-                .with(
+                        FurnitureRegistrar.simple(properties -> new FenceGateBlock(context.woodType(), properties)),
+                        BlockBehaviour.Properties::forceSolidOn,
+                        Function.identity()
+                ))
+                .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.TRAPDOOR,
-                        FurnitureRegistrar.simple(properties -> new TrapDoorBlock(woodType.setType(), properties)),
-                        props -> props.noOcclusion().isValidSpawn(Blocks::never)
-                )
-                .with(
+                        FurnitureRegistrar.simple(properties -> new TrapDoorBlock(context.blockSetType(), properties)),
+                        props -> props.noOcclusion().isValidSpawn(Blocks::never),
+                        Function.identity()
+                ))
+                .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.PRESSURE_PLATE,
-                        FurnitureRegistrar.simple(properties -> new PressurePlateBlock(woodType.setType(), properties)),
-                        props -> props.forceSolidOn().noCollision().pushReaction(PushReaction.POPPED)
-                )
-                .with(
+                        FurnitureRegistrar.simple(properties -> new PressurePlateBlock(context.blockSetType(), properties)),
+                        props -> props.forceSolidOn().noCollision().pushReaction(PushReaction.POPPED),
+                        Function.identity()
+                ))
+                .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.SIGN,
-                        FurnitureRegistrar.sign(woodType),
+                        FurnitureRegistrar.sign(context.woodType()),
                         properties -> properties.forceSolidOn().noCollision(),
                         props -> props.stacksTo(16).signText()
-                )
-                .with(
+                ))
+                .withContextual(context -> new FurnitureSetTemplate.Spec<>(
                         FurnitureKeys.HANGING_SIGN,
-                        FurnitureRegistrar.hangingSign(woodType),
+                        FurnitureRegistrar.hangingSign(context.woodType()),
                         properties -> properties.forceSolidOn().noCollision(),
                         props -> props.stacksTo(16).signText()
-                )
-                .build();
-    }
-
-    static FurnitureSetTemplate wooden(WoodType woodType) {
-        return FurnitureSetTemplate.builder()
-                .baseBlockProperties(props -> props
-                        .mapColor(MapColor.WOOD)
-                        .instrument(NoteBlockInstrument.BASS)
-                        .strength(2F, 3F)
-                        .sound(BlockSoundSets.WOOD)
-                        .ignitedByLava()
-                )
-                .baseItemProperties(properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS))
-                .withTemplate(CORE_FURNITURE)
-                .withTemplate(buildingBlocks(FurnitureKeys.PLANKS, woodType))
-                .overrideItemProperties(FurnitureKeys.SLAB, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS))
-                .overrideItemProperties(FurnitureKeys.SIGN, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE))
-                .overrideItemProperties(FurnitureKeys.HANGING_SIGN, properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS))
-                .withTemplate(WOOL)
-                .build();
-    }
-
-    static FurnitureSetTemplate stoneLike(WoodType woodType) {
-        return FurnitureSetTemplate.builder()
-                .baseBlockProperties(properties -> properties
-                        .mapColor(MapColor.STONE)
-                        .instrument(NoteBlockInstrument.BASEDRUM)
-                        .strength(1.5F, 6F)
-                        .sound(BlockSoundSets.STONE)
-                        .requiresCorrectToolForDrops()
-                )
-                .withTemplate(CORE_FURNITURE)
-                .withTemplate(buildingBlocks(FurnitureKeys.BRICKS, woodType))
-                .withTemplate(WOOL)
-                .build();
-    }
-
-    static FurnitureSetTemplate bone(WoodType woodType) {
-        return stoneLike(woodType)
-                .derive()
-                .replaceBaseBlockProperties(props -> props
-                        .mapColor(MapColor.SAND)
-                        .instrument(NoteBlockInstrument.XYLOPHONE)
-                        .strength(2F, 2F)
-                        .sound(BlockSoundSets.BONE_BLOCK)
-                        .requiresCorrectToolForDrops()
-                )
+                ))
                 .build();
     }
 }

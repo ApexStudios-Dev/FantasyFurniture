@@ -7,6 +7,8 @@ import java.util.Optional;
 import java.util.Set;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
 
 public final class FurnitureVariants {
     private final Map<String, FurnitureSet> sets;
@@ -29,6 +31,14 @@ public final class FurnitureVariants {
 
     public Optional<ResourceKey<CreativeModeTab>> creativeModeTab(String variant) {
         return set(variant).map(FurnitureSet::creativeModeTab);
+    }
+
+    public Optional<WoodType> woodType(String variant) {
+        return set(variant).map(FurnitureSet::woodType);
+    }
+
+    public Optional<BlockSetType> blockSetType(String variant) {
+        return set(variant).map(FurnitureSet::blockSetType);
     }
 
     public <TEntry extends FurnitureEntry> Optional<TEntry> get(String variant, FurnitureKey<TEntry> key) {
