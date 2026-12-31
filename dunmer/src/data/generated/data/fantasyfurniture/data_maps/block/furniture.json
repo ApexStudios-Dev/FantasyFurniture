@@ -13,7 +13,89 @@
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_dunmer:chandelier": {
-      "model": "fantasyfurniture_dunmer:chandelier"
+      "model": "fantasyfurniture_dunmer:chandelier",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            3.125,
+            11.0,
+            3.125
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            3.125,
+            11.0,
+            12.375
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            12.375,
+            11.0,
+            12.375
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            12.375,
+            11.0,
+            3.125
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            3.125,
+            11.0,
+            3.125
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            3.125,
+            11.0,
+            12.375
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            12.375,
+            11.0,
+            12.375
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            12.375,
+            11.0,
+            3.125
+          ]
+        }
+      ]
     },
     "fantasyfurniture_dunmer:chest": {
       "model": "fantasyfurniture_dunmer:chest",
@@ -47,7 +129,29 @@
           0
         ]
       ],
-      "model": "fantasyfurniture_dunmer:floor_light"
+      "model": "fantasyfurniture_dunmer:floor_light",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            7.75,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            7.75,
+            29.0,
+            7.75
+          ]
+        }
+      ]
     },
     "fantasyfurniture_dunmer:lockbox": {
       "model": "fantasyfurniture_dunmer:lockbox",

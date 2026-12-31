@@ -265,7 +265,7 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
             return;
         }
 
-        if(blockState.hasProperty(BlockStateProperties.LIT) && blockState.getValue(BlockStateProperties.LIT)) {
+        if(blockState.hasProperty(BlockStateProperties.LIT) && !blockState.getValue(BlockStateProperties.LIT)) {
             return;
         }
 

@@ -41,7 +41,6 @@ public interface FurnitureDatagenTemplates {
             .defaultLoot(FurnitureDatagenActions.dropSelf())
             .defaultFlammable(new Flammable(FireBlock.BURN_HARD, FireBlock.IGNITE_HARD))
             .addLightCell(FurnitureKeys.FLOOR_LIGHT, new BlockPos(0, 1, 0))
-            .overrideModel(FurnitureKeys.CHANDELIER, FurnitureDatagenActions.furnitureSimple())
             .overridePlacementRotation(FurnitureKeys.CHANDELIER, PlacementRotation.NONE)
             .overridePlacementRotation(FurnitureKeys.FLOOR_LIGHT, PlacementRotation.NONE)
             .withTemplate(buildingBlocks(FurnitureKeys.PLANKS))

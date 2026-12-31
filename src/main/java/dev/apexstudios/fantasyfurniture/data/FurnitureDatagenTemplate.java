@@ -201,6 +201,9 @@ public final class FurnitureDatagenTemplate {
             blockItemTags.putAll(parent.blockItemTags);
             blockTags.putAll(parent.blockTags);
             itemTags.putAll(parent.itemTags);
+            defaultFlammable = parent.defaultFlammable;
+            flammableOverrides.putAll(parent.flammableOverrides);
+            particles.putAll(parent.particles);
             lightCells.putAll(parent.lightCells);
             defaultPlacementRotation = parent.defaultPlacementRotation;
             placementRotationOverrides.putAll(parent.placementRotationOverrides);
@@ -220,9 +223,14 @@ public final class FurnitureDatagenTemplate {
             pieceNames.putAll(other.pieceNames);
             models.merge(other.models);
             lootTables.merge(other.lootTables);
+            globalBlockItemTags.addAll(other.globalBlockItemTags);
+            globalBlockTags.addAll(other.globalBlockTags);
+            globalItemTags.addAll(other.globalItemTags);
             blockItemTags.putAll(other.blockItemTags);
             blockTags.putAll(other.blockTags);
             itemTags.putAll(other.itemTags);
+            flammableOverrides.putAll(other.flammableOverrides);
+            particles.putAll(other.particles);
             lightCells.putAll(other.lightCells);
             placementRotationOverrides.putAll(other.placementRotationOverrides);
             return this;

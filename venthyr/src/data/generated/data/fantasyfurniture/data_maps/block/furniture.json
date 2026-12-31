@@ -13,7 +13,169 @@
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_venthyr:chandelier": {
-      "model": "fantasyfurniture_venthyr:chandelier"
+      "model": "fantasyfurniture_venthyr:chandelier",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            2.75,
+            7.0,
+            2.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            2.75,
+            7.0,
+            12.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            12.75,
+            7.0,
+            12.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            12.75,
+            7.0,
+            2.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            4.75,
+            10.0,
+            4.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            4.75,
+            10.0,
+            10.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            10.75,
+            10.0,
+            10.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            10.75,
+            10.0,
+            4.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            2.75,
+            7.0,
+            2.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            2.75,
+            7.0,
+            12.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            12.75,
+            7.0,
+            12.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            12.75,
+            7.0,
+            2.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            4.75,
+            10.0,
+            4.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            4.75,
+            10.0,
+            10.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            10.75,
+            10.0,
+            10.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            10.75,
+            10.0,
+            4.75
+          ]
+        }
+      ]
     },
     "fantasyfurniture_venthyr:chest": {
       "model": "fantasyfurniture_venthyr:chest",
@@ -47,7 +209,89 @@
           0
         ]
       ],
-      "model": "fantasyfurniture_venthyr:floor_light"
+      "model": "fantasyfurniture_venthyr:floor_light",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            4.375,
+            28.75,
+            4.4
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            4.375,
+            28.75,
+            11.15
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            11.125,
+            28.75,
+            11.15
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            11.125,
+            28.75,
+            4.4
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            4.375,
+            28.75,
+            4.4
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            4.375,
+            28.75,
+            11.15
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            11.125,
+            28.75,
+            11.15
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            11.125,
+            28.75,
+            4.4
+          ]
+        }
+      ]
     },
     "fantasyfurniture_venthyr:lockbox": {
       "model": "fantasyfurniture_venthyr:lockbox",
@@ -83,6 +327,48 @@
     },
     "fantasyfurniture_venthyr:wall_light": {
       "model": "fantasyfurniture_venthyr:wall_light",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            5.5,
+            11.0,
+            12.0
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            10.0,
+            11.0,
+            12.0
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            5.5,
+            11.0,
+            12.0
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            10.0,
+            11.0,
+            12.0
+          ]
+        }
+      ],
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_venthyr:wardrobe": {

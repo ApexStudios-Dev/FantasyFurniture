@@ -31,7 +31,7 @@ public final class FurnitureVariants {
         return set(variant).map(FurnitureSet::creativeModeTab);
     }
 
-    public <TEntry extends FurnitureEntry> Optional<TEntry> creativeModeTab(String variant, FurnitureKey<TEntry> key) {
+    public <TEntry extends FurnitureEntry> Optional<TEntry> get(String variant, FurnitureKey<TEntry> key) {
         return set(variant).flatMap(set -> set.get(key));
     }
 }

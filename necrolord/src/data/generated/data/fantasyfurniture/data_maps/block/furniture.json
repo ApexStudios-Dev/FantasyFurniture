@@ -13,7 +13,29 @@
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_necrolord:chandelier": {
-      "model": "fantasyfurniture_necrolord:chandelier"
+      "model": "fantasyfurniture_necrolord:chandelier",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            7.75,
+            8.5,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            7.75,
+            8.5,
+            7.75
+          ]
+        }
+      ]
     },
     "fantasyfurniture_necrolord:chest": {
       "model": "fantasyfurniture_necrolord:chest",
@@ -47,7 +69,69 @@
           0
         ]
       ],
-      "model": "fantasyfurniture_necrolord:floor_light"
+      "model": "fantasyfurniture_necrolord:floor_light",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            2.5,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            13.0,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            7.75,
+            30.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            2.5,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            13.0,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            7.75,
+            30.0,
+            7.75
+          ]
+        }
+      ]
     },
     "fantasyfurniture_necrolord:lockbox": {
       "model": "fantasyfurniture_necrolord:lockbox",
@@ -83,6 +167,28 @@
     },
     "fantasyfurniture_necrolord:wall_light": {
       "model": "fantasyfurniture_necrolord:wall_light",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            7.75,
+            14.5,
+            9.25
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            7.75,
+            14.5,
+            9.25
+          ]
+        }
+      ],
       "placement_rotation": "horizontal_opposite"
     },
     "fantasyfurniture_necrolord:wardrobe": {

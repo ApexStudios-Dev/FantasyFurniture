@@ -9,8 +9,8 @@
       "ignite_odds": 5
     },
     "fantasyfurniture_venthyr:carpet": {
-      "burn_odds": 5,
-      "ignite_odds": 5
+      "burn_odds": 60,
+      "ignite_odds": 20
     },
     "fantasyfurniture_venthyr:chair": {
       "burn_odds": 5,
@@ -133,8 +133,8 @@
       "ignite_odds": 5
     },
     "fantasyfurniture_venthyr:wool": {
-      "burn_odds": 5,
-      "ignite_odds": 5
+      "burn_odds": 30,
+      "ignite_odds": 60
     }
   }
 }
