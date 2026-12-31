@@ -52,9 +52,9 @@ public final class FurnitureShapeDeriver {
         for(var element : elements) {
             var bounds = element.rotatedBounds();
 
-            var minX = Mth.floor(bounds.minX / 16D);
-            var minY = Mth.floor(bounds.minY / 16D);
-            var minZ = Mth.floor(bounds.minZ / 16D);
+            var minX = Mth.floor((bounds.maxX == bounds.minX && bounds.minX > 0D ? bounds.minX - Mth.EPSILON : bounds.minX) / 16D);
+            var minY = Mth.floor((bounds.maxY == bounds.minY && bounds.minY > 0D ? bounds.minY - Mth.EPSILON : bounds.minY) / 16D);
+            var minZ = Mth.floor((bounds.maxZ == bounds.minZ && bounds.minZ > 0D ? bounds.minZ - Mth.EPSILON : bounds.minZ) / 16D);
 
             var maxX = Math.max(minX, Mth.ceil(bounds.maxX / 16D) - 1);
             var maxY = Math.max(minY, Mth.ceil(bounds.maxY / 16D) - 1);

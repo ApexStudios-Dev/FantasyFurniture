@@ -75,12 +75,12 @@ public class FurnitureBlock extends Block implements FurnitureBase {
 
     @Override
     protected VoxelShape getShape(BlockState blockState, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return FurnitureBase.getShape(level, pos, blockState, false);
+        return FurnitureBase.getShape(level, pos, blockState, context, false);
     }
 
     @Override
     protected VoxelShape getCollisionShape(BlockState blockState, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return FurnitureBase.getShape(level, pos, blockState, true);
+        return FurnitureBase.getShape(level, pos, blockState, context, true);
     }
 
     @Override

@@ -3,7 +3,7 @@ package dev.apexstudios.fantasyfurniture.data;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import org.jspecify.annotations.Nullable;
 
@@ -33,7 +33,7 @@ public enum PlacementRotation implements StringRepresentable {
         };
     }
 
-    public Direction resolveFacing(@Nullable LivingEntity entity) {
+    public Direction resolveFacing(@Nullable Entity entity) {
         if(entity == null) {
             return Direction.NORTH;
         }

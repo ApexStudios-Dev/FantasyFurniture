@@ -310,6 +310,10 @@ public final class FurnitureModelSlicer {
 
     private static boolean overlapsAxis(float from, float to, float cellMin, float cellMax) {
         if(Math.abs(to - from) < EPSILON) {
+            if(Math.abs(from - cellMax) < EPSILON && cellMax > 0F) {
+                return true;
+            }
+
             return from >= cellMin - EPSILON && from < cellMax - EPSILON;
         }
 

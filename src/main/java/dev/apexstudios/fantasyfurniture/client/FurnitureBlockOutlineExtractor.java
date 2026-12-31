@@ -43,7 +43,7 @@ interface FurnitureBlockOutlineExtractor {
 
         var outline = FurnitureDataMaps.getOutline(masterBlockState.getBlock());
 
-        if(outline == null || outline.rotatedBoxes().isEmpty()) {
+        if(outline == null) {
             return;
         }
 

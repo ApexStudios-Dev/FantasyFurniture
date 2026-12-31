@@ -37,6 +37,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.extensions.IBlockExtension;
 import net.neoforged.neoforge.common.util.BlockRelocability;
@@ -176,11 +178,18 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
         FurnitureBlockHelper.destroyAllCells(level, pos, masterPos, masterBlockState, !movedByPiston);
     }
 
-    static VoxelShape getShape(BlockGetter level, BlockPos pos, BlockState blockState, boolean outline) {
+    static VoxelShape getShape(BlockGetter level, BlockPos pos, BlockState blockState, CollisionContext context, boolean outline) {
         var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
 
         if(blockEntity == null) {
-            return FurnitureDataMaps.getShape(blockState.getBlock(), BlockPos.ZERO, Direction.NORTH, outline);
+            var facing = Direction.NORTH;
+            var furniture = FurnitureDataMaps.get(blockState);
+
+            if(furniture != null && context instanceof EntityCollisionContext entityContext) {
+                facing = furniture.placementRotation().resolveFacing(entityContext.getEntity());
+            }
+
+            return FurnitureDataMaps.getShape(blockState.getBlock(), BlockPos.ZERO, facing, outline);
         }
 
         var masterPos = blockEntity.getMasterPos();
