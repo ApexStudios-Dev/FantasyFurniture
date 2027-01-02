@@ -1,7 +1,0 @@
-{
-	"parent": "fantasyfurniture_bone:block/counter_single",
-	"textures": {
-		"counter": "fantasyfurniture_bone_skeleton:block/counter",
-		"particle": "fantasyfurniture_bone_skeleton:block/particle"
-	}
-}

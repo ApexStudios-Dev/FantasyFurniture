@@ -8,13 +8,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "fantasyfurniture_venthyr:bed_single",
-            "state": {
-              "part": "head"
-            }
-          },
           "name": "fantasyfurniture_venthyr:bed_single"
         }
       ],

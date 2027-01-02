@@ -8,13 +8,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "fantasyfurniture_royal:bed_single",
-            "state": {
-              "part": "head"
-            }
-          },
           "name": "fantasyfurniture_royal:bed_single"
         }
       ],

@@ -8,13 +8,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "fantasyfurniture_venthyr:door_single",
-            "state": {
-              "half": "lower"
-            }
-          },
           "name": "fantasyfurniture_venthyr:door_single"
         }
       ],

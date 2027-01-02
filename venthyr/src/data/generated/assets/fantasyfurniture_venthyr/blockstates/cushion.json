@@ -1,19 +1,7 @@
 {
   "variants": {
-    "facing=east": {
-      "model": "fantasyfurniture_venthyr:block/cushion",
-      "y": 90
-    },
-    "facing=north": {
-      "model": "fantasyfurniture_venthyr:block/cushion"
-    },
-    "facing=south": {
-      "model": "fantasyfurniture_venthyr:block/cushion",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "fantasyfurniture_venthyr:block/cushion",
-      "y": 270
+    "": {
+      "type": "fantasyfurniture:furniture"
     }
   }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "fantasyfurniture_bone:block/skeleton_wool"
+  }
+}

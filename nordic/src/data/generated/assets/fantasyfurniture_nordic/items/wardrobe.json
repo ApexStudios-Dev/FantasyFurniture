@@ -1,6 +1,5 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "fantasyfurniture_nordic:item/wardrobe"
+    "type": "fantasyfurniture:furniture"
   }
 }

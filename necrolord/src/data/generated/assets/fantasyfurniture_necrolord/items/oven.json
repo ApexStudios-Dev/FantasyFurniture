@@ -1,6 +1,5 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "fantasyfurniture_necrolord:block/oven"
+    "type": "fantasyfurniture:furniture"
   }
 }

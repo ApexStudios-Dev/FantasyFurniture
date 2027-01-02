@@ -1,0 +1,213 @@
+{
+  "values": {
+    "fantasyfurniture_dunmer:bed_double": {
+      "model": "fantasyfurniture_dunmer:bed_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:bed_single": {
+      "model": "fantasyfurniture_dunmer:bed_single",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:bench": {
+      "model": "fantasyfurniture_dunmer:bench",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:bookshelf": {
+      "model": "fantasyfurniture_dunmer:bookshelf",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:chair": {
+      "model": "fantasyfurniture_dunmer:chair",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:chandelier": {
+      "model": "fantasyfurniture_dunmer:chandelier",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            3.125,
+            11.0,
+            3.125
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            3.125,
+            11.0,
+            12.375
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            12.375,
+            11.0,
+            12.375
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            12.375,
+            11.0,
+            3.125
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            3.125,
+            11.0,
+            3.125
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            3.125,
+            11.0,
+            12.375
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            12.375,
+            11.0,
+            12.375
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            12.375,
+            11.0,
+            3.125
+          ]
+        }
+      ]
+    },
+    "fantasyfurniture_dunmer:chest": {
+      "model": "fantasyfurniture_dunmer:chest",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:counter": {
+      "model": "fantasyfurniture_dunmer:counter",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:cushion": {
+      "model": "fantasyfurniture_dunmer:cushion",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:desk": {
+      "model": "fantasyfurniture_dunmer:desk",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:door_double": {
+      "model": "fantasyfurniture_dunmer:door_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:door_single": {
+      "model": "fantasyfurniture_dunmer:door_single",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:drawer": {
+      "model": "fantasyfurniture_dunmer:drawer",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:dresser": {
+      "model": "fantasyfurniture_dunmer:dresser",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:floor_light": {
+      "lit_cells": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "model": "fantasyfurniture_dunmer:floor_light",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            7.75,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            7.75,
+            29.0,
+            7.75
+          ]
+        }
+      ]
+    },
+    "fantasyfurniture_dunmer:lockbox": {
+      "model": "fantasyfurniture_dunmer:lockbox",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:oven": {
+      "model": "fantasyfurniture_dunmer:oven",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:painting_small": {
+      "model": "fantasyfurniture_dunmer:painting_small",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:painting_wide": {
+      "model": "fantasyfurniture_dunmer:painting_wide",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:shelf": {
+      "model": "fantasyfurniture_dunmer:shelf",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:sofa": {
+      "model": "fantasyfurniture_dunmer:sofa",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:stool": {
+      "model": "fantasyfurniture_dunmer:stool",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:table": {
+      "model": "fantasyfurniture_dunmer:table",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:wall_light": {
+      "model": "fantasyfurniture_dunmer:wall_light",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_dunmer:wardrobe": {
+      "model": "fantasyfurniture_dunmer:wardrobe",
+      "placement_rotation": "horizontal_opposite"
+    }
+  }
+}

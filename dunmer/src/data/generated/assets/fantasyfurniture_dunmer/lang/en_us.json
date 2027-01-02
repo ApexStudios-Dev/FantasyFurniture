@@ -9,8 +9,7 @@
   "block.fantasyfurniture_dunmer.chest": "Dunmer Chest",
   "block.fantasyfurniture_dunmer.counter": "Dunmer Counter",
   "block.fantasyfurniture_dunmer.cushion": "Dunmer Cushion",
-  "block.fantasyfurniture_dunmer.desk_left": "Dunmer Desk Left",
-  "block.fantasyfurniture_dunmer.desk_right": "Dunmer Desk Right",
+  "block.fantasyfurniture_dunmer.desk": "Dunmer Desk",
   "block.fantasyfurniture_dunmer.door_double": "Dunmer Door Double",
   "block.fantasyfurniture_dunmer.door_single": "Dunmer Door Single",
   "block.fantasyfurniture_dunmer.drawer": "Dunmer Drawer",
@@ -33,10 +32,8 @@
   "block.fantasyfurniture_dunmer.stool": "Dunmer Stool",
   "block.fantasyfurniture_dunmer.table": "Dunmer Table",
   "block.fantasyfurniture_dunmer.trapdoor": "Dunmer Trapdoor",
-  "block.fantasyfurniture_dunmer.wall_hanging_sign": "Dunmer Wall Hanging Sign",
   "block.fantasyfurniture_dunmer.wall_light": "Dunmer Wall Light",
-  "block.fantasyfurniture_dunmer.wall_sign": "Dunmer Wall Sign",
   "block.fantasyfurniture_dunmer.wardrobe": "Dunmer Wardrobe",
   "block.fantasyfurniture_dunmer.wool": "Dunmer Wool",
-  "itemGroup.fantasyfurniture_dunmer.furniture_set": "Fantasy's Furniture - Dunmer"
+  "itemGroup.fantasyfurniture_dunmer.items": "Dunmer"
 }

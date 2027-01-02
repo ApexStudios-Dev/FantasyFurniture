@@ -10,8 +10,7 @@
   "block.fantasyfurniture_necrolord.chest": "Necrolord Chest",
   "block.fantasyfurniture_necrolord.counter": "Necrolord Counter",
   "block.fantasyfurniture_necrolord.cushion": "Necrolord Cushion",
-  "block.fantasyfurniture_necrolord.desk_left": "Necrolord Desk Left",
-  "block.fantasyfurniture_necrolord.desk_right": "Necrolord Desk Right",
+  "block.fantasyfurniture_necrolord.desk": "Necrolord Desk",
   "block.fantasyfurniture_necrolord.door_double": "Necrolord Door Double",
   "block.fantasyfurniture_necrolord.door_single": "Necrolord Door Single",
   "block.fantasyfurniture_necrolord.drawer": "Necrolord Drawer",
@@ -33,10 +32,8 @@
   "block.fantasyfurniture_necrolord.stool": "Necrolord Stool",
   "block.fantasyfurniture_necrolord.table": "Necrolord Table",
   "block.fantasyfurniture_necrolord.trapdoor": "Necrolord Trapdoor",
-  "block.fantasyfurniture_necrolord.wall_hanging_sign": "Necrolord Wall Hanging Sign",
   "block.fantasyfurniture_necrolord.wall_light": "Necrolord Wall Light",
-  "block.fantasyfurniture_necrolord.wall_sign": "Necrolord Wall Sign",
   "block.fantasyfurniture_necrolord.wardrobe": "Necrolord Wardrobe",
   "block.fantasyfurniture_necrolord.wool": "Necrolord Wool",
-  "itemGroup.fantasyfurniture_necrolord.furniture_set": "Fantasy's Furniture - Necrolord"
+  "itemGroup.fantasyfurniture_necrolord.items": "Necrolord"
 }

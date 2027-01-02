@@ -1,6 +1,5 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "fantasyfurniture_necrolord:item/bed_double"
+    "type": "fantasyfurniture:furniture"
   }
 }

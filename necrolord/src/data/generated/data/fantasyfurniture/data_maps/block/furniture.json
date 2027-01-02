@@ -1,0 +1,216 @@
+{
+  "values": {
+    "fantasyfurniture_necrolord:bed_double": {
+      "model": "fantasyfurniture_necrolord:bed_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:bed_single": {
+      "model": "fantasyfurniture_necrolord:bed_single",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:bench": {
+      "model": "fantasyfurniture_necrolord:bench",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:bookshelf": {
+      "model": "fantasyfurniture_necrolord:bookshelf",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:chair": {
+      "model": "fantasyfurniture_necrolord:chair",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:chandelier": {
+      "model": "fantasyfurniture_necrolord:chandelier",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            7.75,
+            8.5,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            7.75,
+            8.5,
+            7.75
+          ]
+        }
+      ]
+    },
+    "fantasyfurniture_necrolord:chest": {
+      "model": "fantasyfurniture_necrolord:chest",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:counter": {
+      "model": "fantasyfurniture_necrolord:counter",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:cushion": {
+      "model": "fantasyfurniture_necrolord:cushion",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:desk": {
+      "model": "fantasyfurniture_necrolord:desk",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:door_double": {
+      "model": "fantasyfurniture_necrolord:door_double",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:door_single": {
+      "model": "fantasyfurniture_necrolord:door_single",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:drawer": {
+      "model": "fantasyfurniture_necrolord:drawer",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:dresser": {
+      "model": "fantasyfurniture_necrolord:dresser",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:floor_light": {
+      "lit_cells": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "model": "fantasyfurniture_necrolord:floor_light",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            2.5,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            13.0,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            7.75,
+            30.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            2.5,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            13.0,
+            29.0,
+            7.75
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            7.75,
+            30.0,
+            7.75
+          ]
+        }
+      ],
+      "placement_rotation": "horizontal_axis"
+    },
+    "fantasyfurniture_necrolord:lockbox": {
+      "model": "fantasyfurniture_necrolord:lockbox",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:oven": {
+      "model": "fantasyfurniture_necrolord:oven",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:painting_small": {
+      "model": "fantasyfurniture_necrolord:painting_small",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:painting_wide": {
+      "model": "fantasyfurniture_necrolord:painting_wide",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:shelf": {
+      "model": "fantasyfurniture_necrolord:shelf",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:sofa": {
+      "model": "fantasyfurniture_necrolord:sofa",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:stool": {
+      "model": "fantasyfurniture_necrolord:stool",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:table": {
+      "model": "fantasyfurniture_necrolord:table",
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:wall_light": {
+      "model": "fantasyfurniture_necrolord:wall_light",
+      "particles": [
+        {
+          "particle": {
+            "type": "minecraft:flame"
+          },
+          "position": [
+            7.75,
+            14.5,
+            9.25
+          ]
+        },
+        {
+          "particle": {
+            "type": "minecraft:smoke"
+          },
+          "position": [
+            7.75,
+            14.5,
+            9.25
+          ]
+        }
+      ],
+      "placement_rotation": "horizontal_opposite"
+    },
+    "fantasyfurniture_necrolord:wardrobe": {
+      "model": "fantasyfurniture_necrolord:wardrobe",
+      "placement_rotation": "horizontal_opposite"
+    }
+  }
+}

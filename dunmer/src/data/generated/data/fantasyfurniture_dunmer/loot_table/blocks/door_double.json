@@ -8,13 +8,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "fantasyfurniture_dunmer:door_double",
-            "state": {
-              "half": "lower"
-            }
-          },
           "name": "fantasyfurniture_dunmer:door_double"
         }
       ],

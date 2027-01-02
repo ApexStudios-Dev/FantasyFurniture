@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "fantasyfurniture_venthyr:block/chandelier"
+      "type": "fantasyfurniture:furniture"
     }
   }
 }

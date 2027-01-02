@@ -1,0 +1,7 @@
+{
+  "parent": "fantasyfurniture_bone:sofa",
+  "textures": {
+    "particle": "fantasyfurniture_bone:block/skeleton_particle",
+    "sofa": "fantasyfurniture_bone:block/skeleton_sofa"
+  }
+}

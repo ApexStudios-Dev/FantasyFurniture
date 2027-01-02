@@ -1,7 +1,0 @@
-{
-	"parent": "fantasyfurniture_bone:block/dresser_right",
-	"textures": {
-		"dresser": "fantasyfurniture_bone_skeleton:block/dresser",
-		"particle": "fantasyfurniture_bone_skeleton:block/particle"
-	}
-}

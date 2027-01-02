@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "fantasyfurniture_necrolord:block/chandelier"
+      "type": "fantasyfurniture:furniture"
     }
   }
 }
