@@ -2,6 +2,7 @@ package dev.apexstudios.fantasyfurniture.necrolord.data;
 
 import dev.apexstudios.fantasyfurniture.data.FurnitureDatagenTemplates;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDefinition;
+import dev.apexstudios.fantasyfurniture.data.PlacementRotation;
 import dev.apexstudios.fantasyfurniture.necrolord.NecrolordFurnitureSet;
 import dev.apexstudios.fantasyfurniture.set.FurnitureKeys;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,6 +14,7 @@ public final class NecrolordDataEntryPoint {
     static {
         FurnitureDatagenTemplates.STONE
                 .derive()
+                .overridePlacementRotation(FurnitureKeys.FLOOR_LIGHT, PlacementRotation.HORIZONTAL_AXIS)
                 .addParticle(
                         FurnitureKeys.FLOOR_LIGHT,
                         new FurnitureDefinition.ParticleEmitter(ParticleTypes.FLAME, 2.5, 29, 7.75),

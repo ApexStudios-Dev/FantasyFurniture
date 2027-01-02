@@ -2,6 +2,7 @@ package dev.apexstudios.fantasyfurniture.dunmer.data;
 
 import dev.apexstudios.fantasyfurniture.data.FurnitureDatagenTemplates;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDefinition;
+import dev.apexstudios.fantasyfurniture.data.PlacementRotation;
 import dev.apexstudios.fantasyfurniture.dunmer.DunmerFurnitureSet;
 import dev.apexstudios.fantasyfurniture.set.FurnitureKeys;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,6 +14,7 @@ public final class DunmerDataEntryPoint {
     static {
         FurnitureDatagenTemplates.WOODEN
                 .derive()
+                .overridePlacementRotation(FurnitureKeys.FLOOR_LIGHT, PlacementRotation.NONE)
                 .addParticle(
                         FurnitureKeys.FLOOR_LIGHT,
                         new FurnitureDefinition.ParticleEmitter(ParticleTypes.FLAME, 7.75, 29, 7.75),

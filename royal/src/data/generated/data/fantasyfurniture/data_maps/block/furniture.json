@@ -208,7 +208,7 @@
           ]
         }
       ],
-      "placement_rotation": "horizontal_opposite"
+      "placement_rotation": "horizontal_axis"
     },
     "fantasyfurniture_royal:lockbox": {
       "model": "fantasyfurniture_royal:lockbox",

@@ -2,6 +2,7 @@ package dev.apexstudios.fantasyfurniture.venthyr.data;
 
 import dev.apexstudios.fantasyfurniture.data.FurnitureDatagenTemplates;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDefinition;
+import dev.apexstudios.fantasyfurniture.data.PlacementRotation;
 import dev.apexstudios.fantasyfurniture.set.FurnitureKeys;
 import dev.apexstudios.fantasyfurniture.venthyr.VenthyrFurnitureSet;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,6 +14,7 @@ public final class VenthyrDataEntryPoint {
     static {
         FurnitureDatagenTemplates.WOODEN
                 .derive()
+                .overridePlacementRotation(FurnitureKeys.FLOOR_LIGHT, PlacementRotation.NONE)
                 .addParticle(
                         FurnitureKeys.FLOOR_LIGHT,
                         new FurnitureDefinition.ParticleEmitter(ParticleTypes.FLAME, 4.375, 28.75, 4.4),

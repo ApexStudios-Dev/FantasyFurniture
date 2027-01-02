@@ -148,7 +148,7 @@
           ]
         }
       ],
-      "placement_rotation": "horizontal_opposite"
+      "placement_rotation": "horizontal_axis"
     },
     "fantasyfurniture_necrolord:lockbox": {
       "model": "fantasyfurniture_necrolord:lockbox",

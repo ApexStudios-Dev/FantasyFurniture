@@ -10,7 +10,8 @@ import org.jspecify.annotations.Nullable;
 public enum PlacementRotation implements StringRepresentable {
     NONE("none"),
     HORIZONTAL("horizontal"),
-    HORIZONTAL_OPPOSITE("horizontal_opposite");
+    HORIZONTAL_OPPOSITE("horizontal_opposite"),
+    HORIZONTAL_AXIS("horizontal_axis");
 
     public static final Codec<PlacementRotation> CODEC = StringRepresentable.fromEnum(PlacementRotation::values);
 
@@ -30,6 +31,7 @@ public enum PlacementRotation implements StringRepresentable {
             case NONE -> Direction.NORTH;
             case HORIZONTAL -> context.getHorizontalDirection();
             case HORIZONTAL_OPPOSITE -> context.getHorizontalDirection().getOpposite();
+            case HORIZONTAL_AXIS -> context.getHorizontalDirection().getAxis() == Direction.Axis.X ? Direction.EAST : Direction.NORTH;
         };
     }
 
@@ -42,6 +44,7 @@ public enum PlacementRotation implements StringRepresentable {
             case NONE -> Direction.NORTH;
             case HORIZONTAL -> entity.getDirection();
             case HORIZONTAL_OPPOSITE -> entity.getDirection().getOpposite();
+            case HORIZONTAL_AXIS -> entity.getDirection().getAxis() == Direction.Axis.X ? Direction.EAST : Direction.NORTH;
         };
     }
 }

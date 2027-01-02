@@ -208,7 +208,7 @@
           ]
         }
       ],
-      "placement_rotation": "horizontal_opposite"
+      "placement_rotation": "horizontal_axis"
     },
     "fantasyfurniture_bone:skeleton_lockbox": {
       "model": "fantasyfurniture_bone:skeleton_lockbox",
@@ -480,7 +480,7 @@
           ]
         }
       ],
-      "placement_rotation": "horizontal_opposite"
+      "placement_rotation": "horizontal_axis"
     },
     "fantasyfurniture_bone:wither_lockbox": {
       "model": "fantasyfurniture_bone:wither_lockbox",
