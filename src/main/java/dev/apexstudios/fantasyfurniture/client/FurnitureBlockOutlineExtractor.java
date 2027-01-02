@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBase;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBlockEntity;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBlockHelper;
-import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
+import dev.apexstudios.fantasyfurniture.data.FurnitureModelData;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -15,9 +15,9 @@ import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.CustomBlockOutlineRenderer;
 import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
+import org.joml.Vector3f;
 
 interface FurnitureBlockOutlineExtractor {
     static void extract(ExtractBlockOutlineRenderStateEvent event) {
@@ -37,8 +37,14 @@ interface FurnitureBlockOutlineExtractor {
             masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
         }
 
+        var modelId = FurnitureBase.resolveModelId(level, masterPos, masterBlockState);
+
+        if(modelId == null) {
+            return;
+        }
+
         var facing = FurnitureBlockHelper.getFacing(level, masterPos);
-        var edges = FurnitureDataMaps.getOutlineEdges(masterBlockState.getBlock(), facing);
+        var edges = FurnitureModelData.getOutlineEdges(modelId, facing);
 
         if(edges != null && !edges.isEmpty()) {
             event.addCustomRenderer(new Renderer(masterPos, edges));
@@ -47,7 +53,7 @@ interface FurnitureBlockOutlineExtractor {
 
     record Renderer(
             BlockPos masterPos,
-            List<FurnitureDataMaps.LineSegment> edges
+            List<FurnitureModelData.LineSegment> edges
     ) implements CustomBlockOutlineRenderer {
         @Override
         public boolean render(BlockOutlineRenderState renderState, SubmitNodeCollector submitNodeCollector, PoseStack poseStack, LevelRenderState levelRenderState) {
@@ -72,32 +78,30 @@ interface FurnitureBlockOutlineExtractor {
         private static void submitEdges(
                 SubmitNodeCollector nodeCollector,
                 PoseStack poseStack,
-                List<FurnitureDataMaps.LineSegment> edges,
+                List<FurnitureModelData.LineSegment> edges,
                 RenderType renderType,
                 int color,
                 float lineWidth
         ) {
             nodeCollector.submitCustomGeometry(poseStack, renderType, (pose, consumer) -> {
                 for(var edge : edges) {
-                    var dx = edge.x2() - edge.x1();
-                    var dy = edge.y2() - edge.y1();
-                    var dz = edge.z2() - edge.z1();
-                    var len = Mth.sqrt(dx * dx + dy * dy + dz * dz);
+                    var d = edge.end().sub(edge.start(), new Vector3f());
+                    var len = d.length();
 
                     if(len < 1.0E-5F) {
                         continue;
                     }
 
-                    var nx = dx / len;
-                    var ny = dy / len;
-                    var nz = dz / len;
+                    var nx = d.x() / len;
+                    var ny = d.y() / len;
+                    var nz = d.z() / len;
 
-                    consumer.addVertex(pose, edge.x1(), edge.y1(), edge.z1())
+                    consumer.addVertex(pose, edge.start())
                             .setColor(color)
                             .setNormal(pose, nx, ny, nz)
                             .setLineWidth(lineWidth);
 
-                    consumer.addVertex(pose, edge.x2(), edge.y2(), edge.z2())
+                    consumer.addVertex(pose, edge.end())
                             .setColor(color)
                             .setNormal(pose, nx, ny, nz)
                             .setLineWidth(lineWidth);

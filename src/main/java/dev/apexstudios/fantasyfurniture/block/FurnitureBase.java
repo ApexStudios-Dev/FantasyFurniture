@@ -2,8 +2,8 @@ package dev.apexstudios.fantasyfurniture.block;
 
 import com.mojang.datafixers.util.Function3;
 import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
-import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDefinition;
+import dev.apexstudios.fantasyfurniture.data.FurnitureModelData;
 import dev.apexstudios.fantasyfurniture.data.PlacementRotation;
 import java.util.Optional;
 import java.util.function.BiFunction;
@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,6 +47,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.extensions.IBlockExtension;
 import net.neoforged.neoforge.common.util.BlockRelocability;
@@ -55,6 +57,10 @@ import org.jspecify.annotations.Nullable;
 
 public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlockExtension {
     BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+
+    default @Nullable Identifier getFurnitureModelId(BlockState blockState) {
+        return Optionull.map(blockState.getData(FurnitureRegistry.DATA_MAP), FurnitureDefinition::model);
+    }
 
     @Override
     default BlockEntity newBlockEntity(BlockPos pos, BlockState blockState) {
@@ -326,15 +332,16 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
     }
 
     static @Nullable BlockState getStateForPlacement(BlockPlaceContext context, BlockState blockState) {
-        var block = blockState.getBlock();
-        var facing = FurnitureBlockHelper.getPlacementFacing(block, context);
+        var facing = FurnitureBlockHelper.getPlacementFacing(blockState, context);
 
-        if(!FurnitureBlockHelper.canPlaceAll(block, context, facing)) {
+        var isWater = context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER);
+        blockState = blockState.setValue(WATERLOGGED, isWater);
+
+        if(!FurnitureBlockHelper.canPlaceAll(blockState, context, facing)) {
             return null;
         }
 
-        var isWater = context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER);
-        return blockState.setValue(WATERLOGGED, isWater);
+        return blockState;
     }
 
     static FluidState getFluidState(BlockState blockState) {
@@ -378,16 +385,20 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
                 level,
                 pos,
                 blockState,
-                (masterPos, masterBlockState, blockEntity) -> FurnitureDataMaps.getShape(masterBlockState.getBlock(), blockEntity.getLocalOffset(), blockEntity.getFacing(), outline),
+                (masterPos, masterBlockState, blockEntity) -> {
+                    var modelId = resolveModelId(level, masterPos, masterBlockState);
+                    return modelId == null ? Shapes.block() : FurnitureModelData.getShape(modelId, blockEntity.getLocalOffset(), blockEntity.getFacing(), outline);
+                },
                 () -> {
                     var facing = Direction.NORTH;
-                    var furniture = FurnitureDataMaps.get(blockState);
+                    var furniture = blockState.getData(FurnitureRegistry.DATA_MAP);
 
                     if(furniture != null && context instanceof EntityCollisionContext entityContext) {
                         facing = furniture.placementRotation().resolveFacing(entityContext.getEntity());
                     }
 
-                    return FurnitureDataMaps.getShape(blockState.getBlock(), BlockPos.ZERO, facing, outline);
+                    var modelId = resolveModelId(level, pos, blockState);
+                    return modelId == null ? Shapes.block() : FurnitureModelData.getShape(modelId, BlockPos.ZERO, facing, outline);
                 }
         );
     }
@@ -416,8 +427,7 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
             return;
         }
 
-        var block = blockState.getBlock();
-        var furniture = FurnitureDataMaps.get(block);
+        var furniture = blockState.getData(FurnitureRegistry.DATA_MAP);
         var facing = Optionull.mapOrDefault(furniture, FurnitureDefinition::placementRotation, PlacementRotation.NONE)
                 .resolveFacing(by);
 
@@ -425,13 +435,15 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
             blockEntity.setup(pos, BlockPos.ZERO, facing);
         }
 
-        if(level.isClientSide() || furniture == null) {
+        var modelId = resolveModelId(level, pos, blockState);
+
+        if(level.isClientSide() || modelId == null) {
             return;
         }
 
         var partBlockState = FurnitureRegistry.PART_BLOCK.value().defaultBlockState();
 
-        for(var cell : FurnitureDataMaps.getCells(block)) {
+        for(var cell : FurnitureModelData.getCells(modelId)) {
             if(cell.equals(BlockPos.ZERO)) {
                 continue;
             }
@@ -465,7 +477,7 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
             return;
         }
 
-        var furniture = FurnitureDataMaps.get(blockState);
+        var furniture = blockState.getData(FurnitureRegistry.DATA_MAP);
 
         if(furniture == null || furniture.particles().isEmpty()) {
             return;
@@ -512,7 +524,7 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
             return false;
         }
 
-        return FurnitureDataMaps.get(blockState) != null;
+        return blockState.getData(FurnitureRegistry.DATA_MAP) != null;
     }
 
     static boolean isValidCell(BlockGetter level, BlockPos pos, BlockState blockState) {
@@ -538,15 +550,14 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
             return false;
         }
 
-        var cells = FurnitureDataMaps.getCells(masterBlockState.getBlock());
+        var modelId = resolveModelId(level, masterPos, masterBlockState);
 
-        if(cells.size() == 1) {
-            return false;
-        } else if(!cells.contains(blockEntity.getLocalOffset())) {
+        if(modelId == null) {
             return false;
         }
 
-        return FurnitureDataMaps.get(masterBlockState) != null;
+        var cells = FurnitureModelData.getCells(modelId);
+        return cells.size() > 1 && cells.contains(blockEntity.getLocalOffset());
     }
 
     static void spawnDestroyByEntityParticles(Level level, @Nullable Entity entity, BlockPos pos, BlockState blockState) {
@@ -559,7 +570,13 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
             level.levelEvent(entity, LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, pos, Block.getId(blockState));
         }
 
-        for(var cell : FurnitureDataMaps.getCells(masterBlockState.getBlock())) {
+        var modelId = resolveModelId(level, masterPos, masterBlockState);
+
+        if(modelId == null) {
+            return;
+        }
+
+        for(var cell : FurnitureModelData.getCells(modelId)) {
             var cellPos = masterPos.offset(FurnitureBlockHelper.rotateOffset(cell, facing));
 
             if(!cellPos.equals(pos) || blockState.is(FurnitureRegistry.PART_BLOCK)) {
@@ -600,5 +617,44 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
         var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
 
         return masterGetter.apply(masterPos, masterBlockState, blockEntity);
+    }
+
+    static @Nullable Identifier resolveModelId(BlockGetter level, BlockPos pos, BlockState blockState) {
+        var targetBlockState = blockState;
+
+        if(blockState.is(FurnitureRegistry.PART_BLOCK)) {
+            var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
+
+            if(blockEntity == null) {
+                return null;
+            }
+
+            targetBlockState = level.getBlockState(blockEntity.getMasterPos());
+        }
+
+        if(targetBlockState.getBlock() instanceof FurnitureBase furniture) {
+            return furniture.getFurnitureModelId(targetBlockState);
+        }
+
+        return Optionull.map(targetBlockState.getData(FurnitureRegistry.DATA_MAP), FurnitureDefinition::model);
+    }
+
+    static void notifyAllCells(Level level, BlockPos masterPos, BlockState masterBlockState) {
+        var modelId = resolveModelId(level, masterPos, masterBlockState);
+
+        if(modelId == null) {
+            return;
+        }
+
+        var facing = FurnitureBlockHelper.getFacing(level, masterPos);
+
+        for(var cell : FurnitureModelData.getCells(modelId)) {
+            var cellPos = masterPos.offset(FurnitureBlockHelper.rotateOffset(cell, facing));
+            var blockEntity = FurnitureBlockHelper.getBlockEntity(level, cellPos);
+
+            if(blockEntity != null) {
+                blockEntity.notifyClients();
+            }
+        }
     }
 }

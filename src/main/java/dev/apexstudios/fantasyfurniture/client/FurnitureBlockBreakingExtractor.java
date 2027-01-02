@@ -1,7 +1,8 @@
 package dev.apexstudios.fantasyfurniture.client;
 
+import dev.apexstudios.fantasyfurniture.block.FurnitureBase;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBlockHelper;
-import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
+import dev.apexstudios.fantasyfurniture.data.FurnitureModelData;
 import java.util.ArrayList;
 import net.minecraft.client.renderer.state.level.BlockBreakingRenderState;
 import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
@@ -27,7 +28,13 @@ public interface FurnitureBlockBreakingExtractor {
 
             var masterPos = blockEntity.getMasterPos();
             var masterBlockState = level.getBlockState(masterPos);
-            var cells = FurnitureDataMaps.getCells(masterBlockState.getBlock());
+            var modelId = FurnitureBase.resolveModelId(level, masterPos, masterBlockState);
+
+            if(modelId == null) {
+                continue;
+            }
+
+            var cells = FurnitureModelData.getCells(modelId);
 
             if(cells.size() <= 1) {
                 continue;

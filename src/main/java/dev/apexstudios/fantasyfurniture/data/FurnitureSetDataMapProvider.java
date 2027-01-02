@@ -1,5 +1,6 @@
 package dev.apexstudios.fantasyfurniture.data;
 
+import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBlock;
 import dev.apexstudios.fantasyfurniture.set.FurnitureSet;
 import dev.apexstudios.fantasyfurniture.util.FurnitureModelHelper;
@@ -38,7 +39,7 @@ final class FurnitureSetDataMapProvider extends DataMapProvider {
                 for(var block : entry.blocks()) {
                     if(block.value() instanceof FurnitureBlock) {
                         var modelId = FurnitureModelHelper.getModelId(block);
-                        builder(FurnitureDataMaps.FURNITURE).add(block, new FurnitureDefinition(modelId, placementRotation, particles, lightCells), false);
+                        builder(FurnitureRegistry.DATA_MAP).add(block, new FurnitureDefinition(modelId, placementRotation, particles, lightCells), false);
                     }
 
                     if(flammable != null) {

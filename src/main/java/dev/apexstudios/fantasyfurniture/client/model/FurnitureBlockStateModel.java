@@ -3,8 +3,8 @@ package dev.apexstudios.fantasyfurniture.client.model;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
+import dev.apexstudios.fantasyfurniture.block.FurnitureBase;
 import dev.apexstudios.fantasyfurniture.block.FurnitureBlockEntity;
-import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
 import java.util.List;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -48,36 +48,40 @@ public class FurnitureBlockStateModel implements BlockStateModel {
         }
 
         var targetBlockState = blockState;
+        var targetPos = pos;
 
         if(blockState.is(FurnitureRegistry.PART_BLOCK)) {
             if(level.getBlockEntity(pos) instanceof FurnitureBlockEntity blockEntity) {
-                targetBlockState = level.getBlockState(blockEntity.getMasterPos());
+                targetPos = blockEntity.getMasterPos();
+                targetBlockState = level.getBlockState(targetPos);
             } else {
                 for(var dir : Direction.values()) {
                     var neighborPos = pos.relative(dir);
                     var neighborBlockState = level.getBlockState(neighborPos);
 
-                    if(FurnitureDataMaps.get(neighborBlockState) != null) {
+                    if(FurnitureBase.resolveModelId(level, neighborPos, neighborBlockState) != null) {
+                        targetPos = neighborPos;
                         targetBlockState = neighborBlockState;
                         break;
                     }
 
                     if(level.getBlockEntity(neighborPos) instanceof FurnitureBlockEntity blockEntity) {
-                        targetBlockState = level.getBlockState(blockEntity.getMasterPos());
+                        targetPos = blockEntity.getMasterPos();
+                        targetBlockState = level.getBlockState(targetPos);
                         break;
                     }
                 }
             }
         }
 
-        var furniture = FurnitureDataMaps.get(targetBlockState);
+        var modelId = FurnitureBase.resolveModelId(level, targetPos, targetBlockState);
 
-        if(furniture == null) {
+        if(modelId == null) {
             return null;
         }
 
         var activeModelState = FurnitureModelSlicer.getPartModelState(facing);
-        return new GeometryKey(furniture.model(), localOffset.asLong(), activeModelState);
+        return new GeometryKey(modelId, localOffset.asLong(), activeModelState);
     }
 
     private BlockStateModelPart getOrBakePart(@Nullable GeometryKey key) {

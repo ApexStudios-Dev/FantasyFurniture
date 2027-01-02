@@ -4,7 +4,7 @@ import com.mojang.math.Transformation;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.apexstudios.fantasyfurniture.FantasyFurniture;
-import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
+import dev.apexstudios.fantasyfurniture.block.FurnitureBase;
 import dev.apexstudios.registree.api.util.Registrations;
 import java.util.List;
 import java.util.Map;
@@ -66,14 +66,21 @@ public final class FurnitureItemModel implements ItemModel {
             return;
         }
 
-        var furniture = FurnitureDataMaps.get(blockItem.getBlock());
+        var block = blockItem.getBlock();
 
-        if(furniture == null) {
+        if(!(block instanceof FurnitureBase base)) {
             fallback.update(output, itemStack, resolver, displayContext, level, owner, seed);
             return;
         }
 
-        var key = new CacheKey(furniture.model(), transformation);
+        var modelId = base.getFurnitureModelId(block.defaultBlockState());
+
+        if(modelId == null) {
+            fallback.update(output, itemStack, resolver, displayContext, level, owner, seed);
+            return;
+        }
+
+        var key = new CacheKey(modelId, transformation);
         var wrapped = getOrBake(key);
 
         if(wrapped == null) {

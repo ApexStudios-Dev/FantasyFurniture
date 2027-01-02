@@ -1,8 +1,8 @@
 package dev.apexstudios.fantasyfurniture.block;
 
 import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
-import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDefinition;
+import dev.apexstudios.fantasyfurniture.data.FurnitureModelData;
 import dev.apexstudios.fantasyfurniture.data.PlacementRotation;
 import net.minecraft.Optionull;
 import net.minecraft.core.BlockPos;
@@ -28,8 +28,8 @@ public interface FurnitureBlockHelper {
         return Optionull.mapOrDefault(getBlockEntity(level, pos), FurnitureBlockEntity::getFacing, Direction.NORTH);
     }
 
-    static Direction getPlacementFacing(Block block, BlockPlaceContext context) {
-        var mode = Optionull.mapOrDefault(FurnitureDataMaps.get(block), FurnitureDefinition::placementRotation, PlacementRotation.NONE);
+    static Direction getPlacementFacing(BlockState blockState, BlockPlaceContext context) {
+        var mode = Optionull.mapOrDefault(blockState.getData(FurnitureRegistry.DATA_MAP), FurnitureDefinition::placementRotation, PlacementRotation.NONE);
         return mode.resolveFacing(context);
     }
 
@@ -42,11 +42,16 @@ public interface FurnitureBlockHelper {
         };
     }
 
-    static boolean canPlaceAll(Block block, BlockPlaceContext context, Direction facing) {
+    static boolean canPlaceAll(BlockState blockState, BlockPlaceContext context, Direction facing) {
         var level = context.getLevel();
         var origin = context.getClickedPos();
+        var modelId = FurnitureBase.resolveModelId(level, origin, blockState);
 
-        for(var cell : FurnitureDataMaps.getCells(block)) {
+        if(modelId == null) {
+            return false;
+        }
+
+        for(var cell : FurnitureModelData.getCells(modelId)) {
             var targetPos = origin.offset(rotateOffset(cell, facing));
 
             if(!level.isInWorldBounds(targetPos)) {
@@ -62,10 +67,10 @@ public interface FurnitureBlockHelper {
     }
 
     static void destroyAllCells(Level level, BlockPos sourcePos, BlockPos masterPos, BlockState masterBlockState, Direction facing, boolean dropItems) {
-        var furniture = FurnitureDataMaps.get(masterBlockState);
+        var modelId = FurnitureBase.resolveModelId(level, masterPos, masterBlockState);
 
-        if(furniture != null) {
-            for(var cell : FurnitureDataMaps.getCells(masterBlockState.getBlock())) {
+        if(modelId != null) {
+            for(var cell : FurnitureModelData.getCells(modelId)) {
                 if(cell.equals(BlockPos.ZERO)) {
                     continue;
                 }

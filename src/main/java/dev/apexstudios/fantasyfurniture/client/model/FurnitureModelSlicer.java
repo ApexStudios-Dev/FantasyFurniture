@@ -3,7 +3,8 @@ package dev.apexstudios.fantasyfurniture.client.model;
 import com.mojang.math.OctahedralGroup;
 import com.mojang.math.Quadrant;
 import dev.apexstudios.fantasyfurniture.FantasyFurniture;
-import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
+import dev.apexstudios.fantasyfurniture.block.FurnitureBase;
+import dev.apexstudios.fantasyfurniture.data.FurnitureModelData;
 import dev.apexstudios.fantasyfurniture.data.FurnitureShapeDeriver;
 import dev.apexstudios.fantasyfurniture.util.FurnitureModelHelper;
 import dev.apexstudios.registree.api.util.Registrations;
@@ -64,14 +65,18 @@ public final class FurnitureModelSlicer {
 
     public static void preBakeAll(ModelBaker baker, ModelState modelState) {
         for(var block : BuiltInRegistries.BLOCK) {
-            var furniture = FurnitureDataMaps.get(block);
-
-            if(furniture == null) {
+            if(!(block instanceof FurnitureBase base)) {
                 continue;
             }
 
-            for(var cell : FurnitureDataMaps.getCells(block)) {
-                var key = new FurnitureBlockStateModel.GeometryKey(furniture.model(), cell.asLong(), modelState);
+            var modelId = base.getFurnitureModelId(block.defaultBlockState());
+
+            if(modelId == null) {
+                continue;
+            }
+
+            for(var cell : FurnitureModelData.getCells(modelId)) {
+                var key = new FurnitureBlockStateModel.GeometryKey(modelId, cell.asLong(), modelState);
                 PART_CACHE.computeIfAbsent(key, k -> bakePart(baker, k));
             }
         }
@@ -155,7 +160,7 @@ public final class FurnitureModelSlicer {
         var master = resolved.model;
         var textureSlots = resolved.textureSlots;
         var cellOffset = new Vector3i(offset.getX(), offset.getY(), offset.getZ());
-        var cells = FurnitureDataMaps.getCells(modelId);
+        var cells = FurnitureModelData.getCells(modelId);
 
         var cellMin = new Vector3f(
                 cells.contains(offset.west()) ? cellOffset.x() * 16F : cellOffset.x() * 16F - (float) FurnitureShapeDeriver.CELL_TOLERANCE,
