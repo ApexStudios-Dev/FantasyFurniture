@@ -1,10 +1,13 @@
 package dev.apexstudios.fantasyfurniture.block;
 
+import com.mojang.datafixers.util.Function3;
 import dev.apexstudios.fantasyfurniture.FurnitureRegistry;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDefinition;
 import dev.apexstudios.fantasyfurniture.data.PlacementRotation;
 import java.util.Optional;
+import java.util.function.BiFunction;
+import java.util.function.Supplier;
 import net.minecraft.Optionull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,9 +15,12 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -24,7 +30,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
@@ -36,13 +41,16 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.extensions.IBlockExtension;
 import net.neoforged.neoforge.common.util.BlockRelocability;
 import net.neoforged.neoforge.event.EventHooks;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlockExtension {
@@ -65,63 +73,238 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
 
     @Override
     default Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState blockState, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-        var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
-
-        if(blockEntity == null) {
-            return Optional.empty();
-        }
-
-        var masterPos = blockEntity.getMasterPos();
-        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
-
-        return IBlockExtension.super.getSounds(masterBlockState, level, masterPos, entity);
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getSounds(masterBlockState, level, masterPos, entity),
+                Optional.empty()
+        );
     }
 
     @Override
     default float getExplosionResistance(BlockState blockState, BlockGetter level, BlockPos pos, Explosion explosion) {
-        var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getExplosionResistance(masterBlockState, level, masterPos, explosion),
+                0F
+        );
+    }
 
-        if(blockEntity == null) {
-            return 0F;
-        }
-
-        var masterPos = blockEntity.getMasterPos();
-        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
-
-        return IBlockExtension.super.getExplosionResistance(masterBlockState, level, masterPos, explosion);
+    @Override
+    default boolean hasDynamicLightEmission(BlockState blockState) {
+        return true;
     }
 
     @Override
     default int getLightEmission(BlockState blockState, BlockGetter level, BlockPos pos) {
-        var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
-
-        if(blockEntity == null) {
-            return 0;
-        }
-
-        var masterPos = blockEntity.getMasterPos();
-        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
-        var furniture = FurnitureDataMaps.get(masterBlockState);
-
-        if(furniture == null || furniture.isLitCell(blockEntity.getLocalOffset())) {
-            return IBlockExtension.super.getLightEmission(masterBlockState, level, masterPos);
-        }
-
-        return 0;
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getLightEmission(masterBlockState, level, masterPos),
+                0
+        );
     }
 
     @Override
     default ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState blockState, boolean includeData, Player player) {
-        var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getCloneItemStack(level, masterPos, masterBlockState, includeData, player),
+                ItemStack.EMPTY
+        );
+    }
 
-        if(blockEntity == null) {
-            return ItemStack.EMPTY;
-        }
+    @Override
+    default MapColor getMapColor(BlockState blockState, BlockGetter level, BlockPos pos, MapColor defaultColor) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getMapColor(masterBlockState, level, masterPos, defaultColor),
+                defaultColor
+        );
+    }
 
-        var masterPos = blockEntity.getMasterPos();
-        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
+    @Override
+    default float getFriction(BlockState blockState, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getFriction(masterBlockState, level, masterPos, entity),
+                .6F
+        );
+    }
 
-        return IBlockExtension.super.getCloneItemStack(level, masterPos, masterBlockState, includeData, player);
+    @Override
+    default boolean ignitedByLava(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.ignitedByLava(masterBlockState, level, masterPos, direction),
+                false
+        );
+    }
+
+    @Override
+    default boolean isLadder(BlockState blockState, LevelReader level, BlockPos pos, LivingEntity entity) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.isLadder(masterBlockState, level, masterPos, entity),
+                false
+        );
+    }
+
+    @Override
+    default boolean canHarvestBlock(BlockState blockState, BlockGetter level, BlockPos pos, Player player) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.canHarvestBlock(masterBlockState, level, masterPos, player),
+                false
+        );
+    }
+
+    @Override
+    default Optional<ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState blockState, EntityType<?> type, LevelReader level, BlockPos pos, float orientation) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getRespawnPosition(masterBlockState, type, level, masterPos, orientation),
+                Optional.empty()
+        );
+    }
+
+    @Override
+    default float getEnchantPowerBonus(BlockState blockState, BlockGetter level, BlockPos pos) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getEnchantPowerBonus(masterBlockState, level, masterPos),
+                0F
+        );
+    }
+
+    @Override
+    default @Nullable PathType getBlockPathType(BlockState blockState, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getBlockPathType(masterBlockState, level, masterPos, mob),
+                null
+        );
+    }
+
+    @Override
+    default @Nullable PathType getAdjacentBlockPathType(BlockState blockState, BlockGetter level, BlockPos pos, @Nullable Mob mob, PathType originalType) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getAdjacentBlockPathType(masterBlockState, level, masterPos, mob, originalType),
+                originalType
+        );
+    }
+
+    @Override
+    default boolean isFlammable(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.isFlammable(masterBlockState, level, masterPos, direction),
+                false
+        );
+    }
+
+    @Override
+    default int getIgniteOdds(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getIgniteOdds(masterBlockState, level, masterPos, direction),
+                0
+        );
+    }
+
+    @Override
+    default int getBurnOdds(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getBurnOdds(masterBlockState, level, masterPos, direction),
+                0
+        );
+    }
+
+    @Override
+    default boolean isFireSource(BlockState blockState, LevelReader level, BlockPos pos, Direction direction) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.isFireSource(masterBlockState, level, masterPos, direction),
+                false
+        );
+    }
+
+    @Override
+    default boolean canEntityDestroy(BlockState blockState, BlockGetter level, BlockPos pos, Entity entity) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.canEntityDestroy(masterBlockState, level, masterPos, entity),
+                true
+        );
+    }
+
+    @Override
+    default boolean canDropFromExplosion(BlockState blockState, BlockGetter level, BlockPos pos, Explosion explosion) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.canDropFromExplosion(masterBlockState, level, masterPos, explosion),
+                true
+        );
+    }
+
+    @Override
+    default boolean collisionExtendsVertically(BlockState blockState, BlockGetter level, BlockPos pos, Entity collidingEntity) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.collisionExtendsVertically(masterBlockState, level, masterPos, collidingEntity),
+                false
+        );
+    }
+
+    @Override
+    default float getBounceRestitution(Level level, BlockPos pos, BlockState blockState, Entity entity) {
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> IBlockExtension.super.getBounceRestitution(level, masterPos, masterBlockState, entity),
+                0F
+        );
     }
 
     static BlockState registerDefaultBlockState(BlockState blockState) {
@@ -133,6 +316,10 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
     }
 
     static void updateShape(BlockState blockState, LevelReader level, ScheduledTickAccess ticks, BlockPos pos) {
+        if(!isValid(level, pos, blockState)) {
+            return;
+        }
+
         if(blockState.getValue(WATERLOGGED)) {
             ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
@@ -159,6 +346,10 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
     }
 
     static void playerWillDestroy(Level level, BlockPos pos, BlockState blockState, Player player) {
+        if(!isValid(level, pos, blockState)) {
+            return;
+        }
+
         var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
 
         if(blockEntity == null) {
@@ -171,6 +362,10 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
     }
 
     static void affectNeighborsAfterRemoval(BlockState blockState, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        if(!isValid(level, pos, blockState)) {
+            return;
+        }
+
         var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
 
         var masterPos = Optionull.mapOrDefault(blockEntity, FurnitureBlockEntity::getMasterPos, pos);
@@ -179,43 +374,41 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
     }
 
     static VoxelShape getShape(BlockGetter level, BlockPos pos, BlockState blockState, CollisionContext context, boolean outline) {
-        var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState, blockEntity) -> FurnitureDataMaps.getShape(masterBlockState.getBlock(), blockEntity.getLocalOffset(), blockEntity.getFacing(), outline),
+                () -> {
+                    var facing = Direction.NORTH;
+                    var furniture = FurnitureDataMaps.get(blockState);
 
-        if(blockEntity == null) {
-            var facing = Direction.NORTH;
-            var furniture = FurnitureDataMaps.get(blockState);
+                    if(furniture != null && context instanceof EntityCollisionContext entityContext) {
+                        facing = furniture.placementRotation().resolveFacing(entityContext.getEntity());
+                    }
 
-            if(furniture != null && context instanceof EntityCollisionContext entityContext) {
-                facing = furniture.placementRotation().resolveFacing(entityContext.getEntity());
-            }
-
-            return FurnitureDataMaps.getShape(blockState.getBlock(), BlockPos.ZERO, facing, outline);
-        }
-
-        var masterPos = blockEntity.getMasterPos();
-        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
-
-        return FurnitureDataMaps.getShape(masterBlockState.getBlock(), blockEntity.getLocalOffset(), blockEntity.getFacing(), outline);
+                    return FurnitureDataMaps.getShape(blockState.getBlock(), BlockPos.ZERO, facing, outline);
+                }
+        );
     }
 
     static float getDestroyProgress(BlockState blockState, Player player, BlockGetter level, BlockPos pos) {
-        var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
+        return fromMaster(
+                level,
+                pos,
+                blockState,
+                (masterPos, masterBlockState) -> {
+                    var destroySpeed = masterBlockState.getDestroySpeed(level, masterPos);
 
-        if(blockEntity == null) {
-            return Block.INSTANT;
-        }
+                    if(destroySpeed == Block.INDESTRUCTIBLE) {
+                        return Block.INSTANT;
+                    }
 
-        var masterPos = blockEntity.getMasterPos();
-        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
-
-        var destroySpeed = masterBlockState.getDestroySpeed(level, masterPos);
-
-        if(destroySpeed == Block.INDESTRUCTIBLE) {
-            return Block.INSTANT;
-        }
-
-        var modifier = EventHooks.doPlayerHarvestCheck(player, masterBlockState, level, masterPos) ? 30 : 100;
-        return player.getDestroySpeed(masterBlockState, masterPos) / destroySpeed / modifier;
+                    var modifier = EventHooks.doPlayerHarvestCheck(player, masterBlockState, level, masterPos) ? 30 : 100;
+                    return player.getDestroySpeed(masterBlockState, masterPos) / destroySpeed / modifier;
+                },
+                Block.INSTANT
+        );
     }
 
     static void setPlacedBy(Level level, BlockPos pos, BlockState blockState, @Nullable LivingEntity by, ItemStack itemStack) {
@@ -255,9 +448,13 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
 
     static void animateTick(BlockState blockState, Level level, BlockPos pos, RandomSource random) {
         if(blockState.is(FurnitureRegistry.PART_BLOCK)) {
-            if(!isValid(level, pos)) {
+            if(!isValid(level, pos, blockState)) {
+                var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
+                var masterPos = Optionull.mapOrDefault(blockEntity, FurnitureBlockEntity::getMasterPos, pos);
+                var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
+
                 level.addParticle(
-                        new BlockParticleOption(ParticleTypes.BLOCK_MARKER, Blocks.BARRIER.defaultBlockState()),
+                        new BlockParticleOption(ParticleTypes.BLOCK_MARKER, masterBlockState),
                         pos.getX() + .5D,
                         pos.getY() + .5D,
                         pos.getZ() + .5D,
@@ -300,7 +497,29 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
         }
     }
 
-    static boolean isValid(BlockGetter level, BlockPos pos) {
+    static boolean isValid(BlockGetter level, BlockPos pos, BlockState blockState) {
+        return isValidMaster(level, pos, blockState) || isValidCell(level, pos, blockState);
+    }
+
+    static boolean isValidMaster(BlockGetter level, BlockPos pos, BlockState blockState) {
+        if(blockState.is(FurnitureRegistry.PART_BLOCK)) {
+            return false;
+        }
+
+        var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
+
+        if(blockEntity == null) {
+            return false;
+        }
+
+        return FurnitureDataMaps.get(blockState) != null;
+    }
+
+    static boolean isValidCell(BlockGetter level, BlockPos pos, BlockState blockState) {
+        if(!blockState.is(FurnitureRegistry.PART_BLOCK)) {
+            return false;
+        }
+
         var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
 
         if(blockEntity == null) {
@@ -315,7 +534,15 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
 
         var masterBlockState = level.getBlockState(masterPos);
 
-        if(!(masterBlockState.getBlock() instanceof FurnitureBase)) {
+        if(!isValidMaster(level, masterPos, masterBlockState)) {
+            return false;
+        }
+
+        var cells = FurnitureDataMaps.getCells(masterBlockState.getBlock());
+
+        if(cells.size() == 1) {
+            return false;
+        } else if(!cells.contains(blockEntity.getLocalOffset())) {
             return false;
         }
 
@@ -339,5 +566,39 @@ public interface FurnitureBase extends EntityBlock, SimpleWaterloggedBlock, IBlo
                 level.addDestroyBlockEffect(cellPos, masterBlockState);
             }
         }
+    }
+
+    static <T extends @Nullable Object> T fromMaster(BlockGetter level, BlockPos pos, BlockState blockState, BiFunction<BlockPos, BlockState, T> masterGetter, T defaultValue) {
+        if(!isValid(level, pos, blockState)) {
+            return defaultValue;
+        }
+
+        var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
+
+        if(blockEntity == null) {
+            return defaultValue;
+        }
+
+        var masterPos = blockEntity.getMasterPos();
+        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
+
+        return masterGetter.apply(masterPos, masterBlockState);
+    }
+
+    static <T extends @Nullable Object> T fromMaster(BlockGetter level, BlockPos pos, BlockState blockState, Function3<BlockPos, BlockState, FurnitureBlockEntity, @NonNull T> masterGetter, Supplier<T> defaultValue) {
+        if(!isValid(level, pos, blockState)) {
+            return defaultValue.get();
+        }
+
+        var blockEntity = FurnitureBlockHelper.getBlockEntity(level, pos);
+
+        if(blockEntity == null) {
+            return defaultValue.get();
+        }
+
+        var masterPos = blockEntity.getMasterPos();
+        var masterBlockState = masterPos.equals(pos) ? blockState : level.getBlockState(masterPos);
+
+        return masterGetter.apply(masterPos, masterBlockState, blockEntity);
     }
 }

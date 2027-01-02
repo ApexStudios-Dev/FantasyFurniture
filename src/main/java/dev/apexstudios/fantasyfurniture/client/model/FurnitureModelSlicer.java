@@ -4,6 +4,7 @@ import com.mojang.math.OctahedralGroup;
 import com.mojang.math.Quadrant;
 import dev.apexstudios.fantasyfurniture.FantasyFurniture;
 import dev.apexstudios.fantasyfurniture.data.FurnitureDataMaps;
+import dev.apexstudios.fantasyfurniture.data.FurnitureShapeDeriver;
 import dev.apexstudios.fantasyfurniture.util.FurnitureModelHelper;
 import dev.apexstudios.registree.api.util.Registrations;
 import java.util.ArrayList;
@@ -153,10 +154,21 @@ public final class FurnitureModelSlicer {
 
         var master = resolved.model;
         var textureSlots = resolved.textureSlots;
-
         var cellOffset = new Vector3i(offset.getX(), offset.getY(), offset.getZ());
-        var cellMin = new Vector3f(cellOffset).mul(16F);
-        var cellMax = new Vector3f(cellMin).add(16F, 16F, 16F);
+        var cells = FurnitureDataMaps.getCells(modelId);
+
+        var cellMin = new Vector3f(
+                cells.contains(offset.west()) ? cellOffset.x() * 16F : cellOffset.x() * 16F - (float) FurnitureShapeDeriver.CELL_TOLERANCE,
+                cells.contains(offset.below()) ? cellOffset.y() * 16F : cellOffset.y() * 16F - (float) FurnitureShapeDeriver.CELL_TOLERANCE,
+                cells.contains(offset.north()) ? cellOffset.z() * 16F : cellOffset.z() * 16F - (float) FurnitureShapeDeriver.CELL_TOLERANCE
+        );
+
+        var cellMax = new Vector3f(
+                cells.contains(offset.east()) ? (cellOffset.x() + 1) * 16F : (cellOffset.x() + 1) * 16F + (float) FurnitureShapeDeriver.CELL_TOLERANCE,
+                cells.contains(offset.above()) ? (cellOffset.y() + 1) * 16F : (cellOffset.y() + 1) * 16F + (float) FurnitureShapeDeriver.CELL_TOLERANCE,
+                cells.contains(offset.south()) ? (cellOffset.z() + 1) * 16F : (cellOffset.z() + 1) * 16F + (float) FurnitureShapeDeriver.CELL_TOLERANCE
+        );
+
         var slicedElements = new ArrayList<CuboidModelElement>();
 
         for(var element : elements) {
@@ -187,6 +199,7 @@ public final class FurnitureModelSlicer {
         var from = element.from();
         var to = element.to();
         var originalRotation = element.rotation();
+        var cellOrigin = new Vector3f(offset).mul(16F);
 
         if(originalRotation != null) {
             var center = from.add(to, new Vector3f()).mul(.5F);
@@ -205,8 +218,8 @@ public final class FurnitureModelSlicer {
                 return null;
             }
 
-            var shiftedFrom = from.sub(cellMin, new Vector3f());
-            var shiftedTo = to.sub(cellMin, new Vector3f());
+            var shiftedFrom = from.sub(cellOrigin, new Vector3f());
+            var shiftedTo = to.sub(cellOrigin, new Vector3f());
             var shiftedOrigin = originalRotation.origin().sub(new Vector3f(offset), new Vector3f());
             var shiftedRotation = new CuboidRotation(shiftedOrigin, originalRotation.value(), originalRotation.rescale(), originalRotation.transform());
 
@@ -265,8 +278,8 @@ public final class FurnitureModelSlicer {
         }
 
         return new CuboidModelElement(
-                clampedFrom.sub(cellMin),
-                clampedTo.sub(cellMin),
+                clampedFrom.sub(cellOrigin),
+                clampedTo.sub(cellOrigin),
                 Collections.unmodifiableMap(slicedFaces),
                 null,
                 element.shadeDirectionOverride(),

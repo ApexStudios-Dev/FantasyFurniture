@@ -22,6 +22,8 @@ import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 public final class FurnitureShapeDeriver {
+    public static final double CELL_TOLERANCE = 3D;
+
     private static final Comparator<BlockPos> CELL_ORDER = Comparator
             .<BlockPos>comparingInt(pos -> Math.abs(pos.getX()) + Math.abs(pos.getY()) + Math.abs(pos.getZ()))
             .thenComparingInt(BlockPos::getY)
@@ -52,13 +54,17 @@ public final class FurnitureShapeDeriver {
         for(var element : elements) {
             var bounds = element.rotatedBounds();
 
-            var minX = Mth.floor((bounds.maxX == bounds.minX && bounds.minX > 0D ? bounds.minX - Mth.EPSILON : bounds.minX) / 16D);
-            var minY = Mth.floor((bounds.maxY == bounds.minY && bounds.minY > 0D ? bounds.minY - Mth.EPSILON : bounds.minY) / 16D);
-            var minZ = Mth.floor((bounds.maxZ == bounds.minZ && bounds.minZ > 0D ? bounds.minZ - Mth.EPSILON : bounds.minZ) / 16D);
+            var tolX = Math.clamp((bounds.maxX - bounds.minX) * .49D, 1.0E-5D, CELL_TOLERANCE);
+            var tolY = Math.clamp((bounds.maxY - bounds.minY) * .49D, 1.0E-5D, CELL_TOLERANCE);
+            var tolZ = Math.clamp((bounds.maxZ - bounds.minZ) * .49D, 1.0E-5D, CELL_TOLERANCE);
 
-            var maxX = Math.max(minX, Mth.ceil(bounds.maxX / 16D) - 1);
-            var maxY = Math.max(minY, Mth.ceil(bounds.maxY / 16D) - 1);
-            var maxZ = Math.max(minZ, Mth.ceil(bounds.maxZ / 16D) - 1);
+            var minX = cellIndex(bounds.minX, bounds.maxX, true);
+            var minY = cellIndex(bounds.minY, bounds.maxY, true);
+            var minZ = cellIndex(bounds.minZ, bounds.maxZ, true);
+
+            var maxX = Math.max(minX, cellIndex(bounds.minX, bounds.maxX, false));
+            var maxY = Math.max(minY, cellIndex(bounds.minY, bounds.maxY, false));
+            var maxZ = Math.max(minZ, cellIndex(bounds.minZ, bounds.maxZ, false));
 
             for(var bx = minX; bx <= maxX; bx++) {
                 var localMinX = Math.clamp(bounds.minX - bx * 16D, 0D, 16D);
@@ -115,6 +121,23 @@ public final class FurnitureShapeDeriver {
                 .toList();
 
         return new DerivedModel(cells, unrotatedNorth.optimize(), List.copyOf(rotatedBoxes));
+    }
+
+    private static int cellIndex(double min, double max, boolean isMin) {
+        var span = max - min;
+
+        if(span <= 1.0E-5D) {
+            var pos = min > 0D ? min - 1.0E-5D : min;
+            return Mth.floor(pos / 16D);
+        }
+
+        if(isMin) {
+            var insetMin = Math.min(min + CELL_TOLERANCE, max - 1.0E-5D);
+            return Mth.floor(insetMin / 16D);
+        }
+
+        var insetMax = Math.max(max - CELL_TOLERANCE, min + 1.0E-5D);
+        return Mth.ceil(insetMax / 16D) - 1;
     }
 
     private static List<VoxelBox> resolveElements(Function<Identifier, @Nullable JsonObject> jsonLoader, Identifier modelId, int depth) {
