@@ -54,10 +54,6 @@ public final class FurnitureShapeDeriver {
         for(var element : elements) {
             var bounds = element.rotatedBounds();
 
-            var tolX = Math.clamp((bounds.maxX - bounds.minX) * .49D, 1.0E-5D, CELL_TOLERANCE);
-            var tolY = Math.clamp((bounds.maxY - bounds.minY) * .49D, 1.0E-5D, CELL_TOLERANCE);
-            var tolZ = Math.clamp((bounds.maxZ - bounds.minZ) * .49D, 1.0E-5D, CELL_TOLERANCE);
-
             var minX = cellIndex(bounds.minX, bounds.maxX, true);
             var minY = cellIndex(bounds.minY, bounds.maxY, true);
             var minZ = cellIndex(bounds.minZ, bounds.maxZ, true);
