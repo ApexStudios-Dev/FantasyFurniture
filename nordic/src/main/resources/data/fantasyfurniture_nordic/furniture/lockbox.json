@@ -2,8 +2,8 @@
     "format_version": "26.3",
     "texture_size": [64, 64],
     "textures": {
-        "particle": "fantasyfurniture_nordic:block/lockbox",
-        "lockbox": "fantasyfurniture_nordic:block/lockbox"
+        "lockbox": "fantasyfurniture_nordic:block/lockbox",
+        "particle": "fantasyfurniture_nordic:block/particle"
     },
     "elements": [
         {
