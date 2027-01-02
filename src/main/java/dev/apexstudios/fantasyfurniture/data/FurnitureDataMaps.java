@@ -8,9 +8,9 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -48,18 +48,23 @@ public final class FurnitureDataMaps {
         FantasyFurniture.REGISTREE.events().addListener(RegisterDataMapTypesEvent.class, event -> event.register(FURNITURE));
 
         NeoForge.EVENT_BUS.addListener(DataMapsUpdatedEvent.class, event -> event.ifRegistry(Registries.BLOCK, registry -> {
-            var newCellCache = new HashMap<Block, List<BlockPos>>();
-            var newCollisionCache = new HashMap<Block, Long2ObjectMap<Map<Direction, VoxelShape>>>();
-            var newMasterCache = new HashMap<Block, Map<Direction, VoxelShape>>();
-            var newOutlineCache = new HashMap<Block, Map<Direction, List<LineSegment>>>();
-            var newModelCellCache = new HashMap<Identifier, List<BlockPos>>();
+            var newCellCache = new ConcurrentHashMap<Block, List<BlockPos>>();
+            var newCollisionCache = new ConcurrentHashMap<Block, Long2ObjectMap<Map<Direction, VoxelShape>>>();
+            var newMasterCache = new ConcurrentHashMap<Block, Map<Direction, VoxelShape>>();
+            var newOutlineCache = new ConcurrentHashMap<Block, Map<Direction, List<LineSegment>>>();
+            var newModelCellCache = new ConcurrentHashMap<Identifier, List<BlockPos>>();
 
+            var entries = new ArrayList<Map.Entry<Block, FurnitureDefinition>>();
             registry.getDataMap(FURNITURE).forEach((key, definition) -> {
                 var block = registry.getValue(key);
-
-                if(block == null) {
-                    return;
+                if(block != null) {
+                    entries.add(Map.entry(block, definition));
                 }
+            });
+
+            entries.parallelStream().forEach(entry -> {
+                var block = entry.getKey();
+                var definition = entry.getValue();
 
                 var derivedModel = FurnitureShapeDeriver.deriveFromResourceManager(definition.model());
                 var derivedCells = derivedModel.cells();
@@ -163,6 +168,8 @@ public final class FurnitureDataMaps {
     ) {
         var unrotatedAabbs = unrotatedNorth.toAabbs();
         var northEdges = new ArrayList<LineSegment>();
+        var preparedBoxes = rotatedBoxes.stream().map(PreparedRotatedBox::of).toList();
+        var scratch = new Vector3f();
 
         unrotatedNorth.forAllEdges((x1, y1, z1, x2, y2, z2) -> {
             var a = new Vector3f((float) x1, (float) y1, (float) z1);
@@ -171,7 +178,7 @@ public final class FurnitureDataMaps {
             if(rotatedBoxes.isEmpty()) {
                 northEdges.add(new LineSegment(a.x(), a.y(), a.z(), b.x(), b.y(), b.z()));
             } else {
-                clipSegment(a, b, List.of(), rotatedBoxes, -1, northEdges);
+                clipSegment(a, b, List.of(), preparedBoxes, -1, scratch, northEdges);
             }
         });
 
@@ -185,7 +192,7 @@ public final class FurnitureDataMaps {
             var corners = computeCorners(rotatedBoxes.get(boxIndex));
 
             for(var pair : edgeIndices) {
-                clipSegment(corners[pair[0]], corners[pair[1]], unrotatedAabbs, rotatedBoxes, boxIndex, northEdges);
+                clipSegment(corners[pair[0]], corners[pair[1]], unrotatedAabbs, preparedBoxes, boxIndex, scratch, northEdges);
             }
         }
 
@@ -260,14 +267,15 @@ public final class FurnitureDataMaps {
             Vector3f a,
             Vector3f b,
             List<AABB> unrotatedAabbs,
-            List<FurnitureShapeDeriver.VoxelBox> rotatedBoxes,
+            List<PreparedRotatedBox> preparedBoxes,
             int selfIndex,
+            Vector3f scratch,
             List<LineSegment> out
     ) {
         var steps = 64;
         var eps = -1.0E-5F;
         Vector3f segStart = null;
-        var prevOccluded = isPointOccluded(a.x(), a.y(), a.z(), unrotatedAabbs, rotatedBoxes, selfIndex, eps);
+        var prevOccluded = isPointOccluded(a.x(), a.y(), a.z(), unrotatedAabbs, preparedBoxes, selfIndex, scratch, eps);
 
         if(!prevOccluded) {
             segStart = new Vector3f(a);
@@ -279,10 +287,10 @@ public final class FurnitureDataMaps {
             var px = Mth.lerp(tCurr, a.x(), b.x());
             var py = Mth.lerp(tCurr, a.y(), b.y());
             var pz = Mth.lerp(tCurr, a.z(), b.z());
-            var currOccluded = isPointOccluded(px, py, pz, unrotatedAabbs, rotatedBoxes, selfIndex, eps);
+            var currOccluded = isPointOccluded(px, py, pz, unrotatedAabbs, preparedBoxes, selfIndex, scratch, eps);
 
             if(currOccluded != prevOccluded) {
-                var tHit = refineBoundary(a, b, tPrev, tCurr, prevOccluded, unrotatedAabbs, rotatedBoxes, selfIndex, eps);
+                var tHit = refineBoundary(a, b, tPrev, tCurr, prevOccluded, unrotatedAabbs, preparedBoxes, selfIndex, scratch, eps);
                 var hitPoint = new Vector3f(
                         Mth.lerp(tHit, a.x(), b.x()),
                         Mth.lerp(tHit, a.y(), b.y()),
@@ -312,8 +320,9 @@ public final class FurnitureDataMaps {
             float tEnd,
             boolean startOccluded,
             List<AABB> unrotatedAabbs,
-            List<FurnitureShapeDeriver.VoxelBox> rotatedBoxes,
+            List<PreparedRotatedBox> preparedBoxes,
             int selfIndex,
+            Vector3f scratch,
             float eps
     ) {
         var lo = tOccludedOrClearStart;
@@ -325,7 +334,7 @@ public final class FurnitureDataMaps {
             var my = Mth.lerp(mid, a.y(), b.y());
             var mz = Mth.lerp(mid, a.z(), b.z());
 
-            if(isPointOccluded(mx, my, mz, unrotatedAabbs, rotatedBoxes, selfIndex, eps) == startOccluded) {
+            if(isPointOccluded(mx, my, mz, unrotatedAabbs, preparedBoxes, selfIndex, scratch, eps) == startOccluded) {
                 lo = mid;
             } else {
                 hi = mid;
@@ -340,8 +349,9 @@ public final class FurnitureDataMaps {
             float py,
             float pz,
             List<AABB> unrotatedAabbs,
-            List<FurnitureShapeDeriver.VoxelBox> rotatedBoxes,
+            List<PreparedRotatedBox> preparedBoxes,
             int selfIndex,
+            Vector3f scratch,
             float eps
     ) {
         for(var aabb : unrotatedAabbs) {
@@ -352,53 +362,17 @@ public final class FurnitureDataMaps {
             }
         }
 
-        for(var j = 0; j < rotatedBoxes.size(); j++) {
+        for(var j = 0; j < preparedBoxes.size(); j++) {
             if(j == selfIndex) {
                 continue;
             }
 
-            if(isInsideRotatedBox(rotatedBoxes.get(j), px, py, pz, eps)) {
+            if(preparedBoxes.get(j).contains(scratch, px, py, pz, eps)) {
                 return true;
             }
         }
 
         return false;
-    }
-
-    private static boolean isInsideRotatedBox(FurnitureShapeDeriver.VoxelBox box, float px, float py, float pz, float eps) {
-        var pt = new Vector3f(px, py, pz);
-        var rot = box.rotation();
-
-        if(rot != null && rot.angle() != 0F) {
-            var ox = (float) (rot.originX() / 16D);
-            var oy = (float) (rot.originY() / 16D);
-            var oz = (float) (rot.originZ() / 16D);
-            var inv = new Matrix4f().translate(ox, oy, oz);
-            var rad = (float) Math.toRadians(rot.angle());
-
-            switch(rot.axis()) {
-                case X -> inv.rotateX(-rad);
-                case Y -> inv.rotateY(-rad);
-                case Z -> inv.rotateZ(-rad);
-            }
-
-            if(rot.rescale()) {
-                var scale = (float) Math.cos(rad);
-
-                switch(rot.axis()) {
-                    case X -> inv.scale(1F, scale, scale);
-                    case Y -> inv.scale(scale, 1F, scale);
-                    case Z -> inv.scale(scale, scale, 1F);
-                }
-            }
-
-            inv.translate(-ox, -oy, -oz);
-            inv.transformPosition(pt);
-        }
-
-        return pt.x() > box.minX() / 16D + eps && pt.x() < box.maxX() / 16D - eps &&
-                pt.y() > box.minY() / 16D + eps && pt.y() < box.maxY() / 16D - eps &&
-                pt.z() > box.minZ() / 16D + eps && pt.z() < box.maxZ() / 16D - eps;
     }
 
     public record LineSegment(float x1, float y1, float z1, float x2, float y2, float z2) {
@@ -409,6 +383,60 @@ public final class FurnitureDataMaps {
                 case WEST -> new LineSegment(z1, y1, 1F - x1, z2, y2, 1F - x2);
                 default -> this;
             };
+        }
+    }
+
+    private record PreparedRotatedBox(
+            @Nullable Matrix4f inverseTransform,
+            double minX, double minY, double minZ,
+            double maxX, double maxY, double maxZ
+    ) {
+        static PreparedRotatedBox of(FurnitureShapeDeriver.VoxelBox box) {
+            var rot = box.rotation();
+            Matrix4f inv = null;
+
+            if(rot != null && rot.angle() != 0F) {
+                var ox = (float) (rot.originX() / 16D);
+                var oy = (float) (rot.originY() / 16D);
+                var oz = (float) (rot.originZ() / 16D);
+                inv = new Matrix4f().translate(ox, oy, oz);
+                var rad = (float) Math.toRadians(rot.angle());
+
+                switch(rot.axis()) {
+                    case X -> inv.rotateX(-rad);
+                    case Y -> inv.rotateY(-rad);
+                    case Z -> inv.rotateZ(-rad);
+                }
+
+                if(rot.rescale()) {
+                    var scale = (float) Math.cos(rad);
+                    switch(rot.axis()) {
+                        case X -> inv.scale(1F, scale, scale);
+                        case Y -> inv.scale(scale, 1F, scale);
+                        case Z -> inv.scale(scale, scale, 1F);
+                    }
+                }
+
+                inv.translate(-ox, -oy, -oz);
+            }
+
+            return new PreparedRotatedBox(
+                    inv,
+                    box.minX() / 16D, box.minY() / 16D, box.minZ() / 16D,
+                    box.maxX() / 16D, box.maxY() / 16D, box.maxZ() / 16D
+            );
+        }
+
+        boolean contains(Vector3f scratch, float px, float py, float pz, float eps) {
+            scratch.set(px, py, pz);
+
+            if(inverseTransform != null) {
+                inverseTransform.transformPosition(scratch);
+            }
+
+            return scratch.x() > minX + eps && scratch.x() < maxX - eps &&
+                    scratch.y() > minY + eps && scratch.y() < maxY - eps &&
+                    scratch.z() > minZ + eps && scratch.z() < maxZ - eps;
         }
     }
 }
